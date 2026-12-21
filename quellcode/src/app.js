@@ -10,7 +10,8 @@ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; 
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], updated:null}; }
+function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], updated:null}; }
+function fixState(st){ ['akten','avatars','clues'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
 function save(){ S.updated = new Date().toISOString(); lsSet(KEY+S.code, JSON.stringify(S)); lsSet(KEY+'last', S.code); sync(); }
 function sync(){
   if(!SYNC_URL) return;
@@ -63,7 +64,7 @@ function izzy(lines){
   const arr = Array.isArray(lines)?lines:[lines];
   return `<div class="izzy"><div class="face">${avatarSVG('izzy',true)}</div><div><div class="who">IZZY</div>${arr.map(l=>`<p>${l}</p>`).join('')}</div></div>`;
 }
-function merkBox(m){ return `<div class="merk"><h3>${m.title}</h3><ul>${m.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`; }
+function merkBox(m){ if(Array.isArray(m)) return m.map(merkBox).join(''); return `<div class="merk"><h3>${m.title}</h3><ul>${m.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`; }
 function back(to,label){ return `<div class="back"><button class="btn ghost small" data-act="go" data-arg="${to}">‹ ${label||'Zurück'}</button></div>`; }
 function chip(pid){ return `<span class="mini">${avatarSVG(pid,true)}</span>${PERSONS[pid].name}`; }
 
@@ -82,6 +83,7 @@ function render(){
   else if(v==='board') h=viewBoard();
   else if(v==='figs') h=viewFigs();
   else if(v==='avatars') h=viewAvatars();
+  else if(v==='timeline') h=viewTimeline();
   app().innerHTML = h + (T.modal||'');
   window.scrollTo(0,0);
 }
@@ -105,9 +107,10 @@ function viewHub(){
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`;
   }).join('');
-  tiles += `<div class="tile locked"><span class="t">Akte 2 · Kapitel 2</span><span class="s">Folgt bald</span></div>`;
+  tiles += `<div class="tile locked"><span class="t">Akte ${AKTEN.length} · Kapitel ${AKTEN.length}</span><span class="s">Folgt bald</span></div>`;
   const ex = `<button class="tile" data-act="go" data-arg="board"><span class="t">Indizienbrett</span><span class="s">${Object.values(S.clues).reduce((n,l)=>n+l.length,0)} Indizien gesichert</span></button>
   <button class="tile" data-act="go" data-arg="figs"><span class="t">Figurenkonstellation</span><span class="s">${S.rels.length} Beziehungen bekannt</span></button>
+  <button class="tile" data-act="go" data-arg="timeline"><span class="t">Zeitleiste</span><span class="s">${S.timeline.length} Kapitel eingeordnet</span></button>
   <button class="tile" data-act="go" data-arg="avatars"><span class="t">Avatar-Baukasten</span><span class="s">${Object.keys(S.avatars).length} Personen gebaut</span></button>`;
   return topBar()+`<h2>Akten</h2><div class="grid" style="margin-bottom:26px">${tiles}</div><h2>Ermittlung</h2><div class="grid">${ex}</div>`;
 }
@@ -152,6 +155,8 @@ function viewTask(aid,tid){
   if(t.type==='clues') return head+viewClues(aid,t);
   if(t.type==='rels') return head+viewRels(aid,t);
   if(t.type==='build') return head+viewBuildList(aid,t);
+  if(t.type==='time') return head+viewTime(aid,t);
+  if(t.type==='link') return head+viewLink(aid,t);
   return head;
 }
 function viewSteps(aid,t){
@@ -170,7 +175,7 @@ function viewSummary(aid,t){
   const checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Die wichtigsten Ereignisse in der richtigen Reihenfolge','Im Präsens geschrieben','Keine wörtliche Rede','Keine eigene Meinung'];
   if(!ts.checks) ts.checks=[];
   return izzy('Jetzt bist du dran. Schreibe eine Inhaltsangabe zu diesem Kapitel in dein Heft. Nutze die 7 Handlungsschritte als Orientierung.')+
-  merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>Im ersten Kapitel des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
+  merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>In ${A(aid).sub} des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe im Heft das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Gib deine Inhaltsangabe bei deiner Lehrkraft ab.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Im Heft fertig</button>`}`;
@@ -212,6 +217,30 @@ function viewBuild(pid,aid,tid){
   return topBar()+back(aid?`task:${aid}:${tid}`:'avatars')+`<h1>${PERSONS[pid].name} bauen</h1>`+izzy(`Lies die Beschreibung auf ${r.p}. Baue ${PERSONS[pid].name} so, wie es im Text steht.`)+
   `<div class="builder"><div class="stage"><div style="width:200px;height:316px">${avatarSVG(pid,false,T.draft)}</div><div style="font-weight:800;letter-spacing:.1em;margin-top:6px">${PERSONS[pid].name.toUpperCase()}</div></div><div>${rows}${T.buildFb}<button class="btn" data-act="finishAv" data-arg="${pid}:${aid||''}:${tid||''}">Fertig</button></div></div>`;
 }
+
+function viewTime(aid,t){
+  const ts=TS(aid,t.id);
+  if(ts.done) return `<div class="fb ok">Eingeordnet.</div><button class="btn" data-act="go" data-arg="timeline">Zur Zeitleiste</button>`;
+  if(!T.torder || T.ti!==aid+t.id){ T.torder=shuffle(t.o.map((_,k)=>k)); T.ti=aid+t.id; T.twrong=[]; }
+  const opts=T.torder.map(k=>`<button class="opt ${T.twrong.includes(k)?'wrong':''}" ${T.twrong.includes(k)?'disabled':`data-act="timeAns" data-arg="${aid}:${t.id}:${k}"`}>${t.o[k]}</button>`).join('');
+  return izzy(t.izzy)+`<p class="q">${t.q}</p><div class="opts">${opts}</div>${T.twrong.length?`<div class="fb no"><b>Noch nicht.</b> Schau dir den Anfang des Kapitels noch einmal an (${t.p}).</div>`:''}`;
+}
+function viewLink(aid,t){
+  const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
+  if(ts.done) return `<div class="fb ok">Alle Spuren verbunden. Du findest sie auf dem Indizienbrett.</div><div class="merk"><h3>Denk nach</h3><p>Was bedeuten diese Verbindungen? Notiere deine Vermutung in dein Heft.</p></div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`;
+  const item=t.items[ts.i];
+  if(!T.lorder || T.li!==aid+t.id+ts.i){ T.lorder=shuffle(item.o.map((_,k)=>k)); T.li=aid+t.id+ts.i; T.lwrong=[]; T.lsolved=false; }
+  const opts=T.lorder.map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="linkAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
+  let fb='';
+  if(T.lsolved) fb=`<div class="fb ok"><b>Verbunden.</b> ${item.x}</div><button class="btn" data-act="linkNext" data-arg="${aid}:${t.id}">Weiter</button>`;
+  else if(T.lwrong.length) fb=`<div class="fb no"><b>Passt nicht.</b> Lies die Spuren noch einmal genau. Welches Wort taucht in beiden auf?</div>`;
+  return izzy(t.izzy)+`<div class="prog">Verbindung ${ts.i+1} von ${t.items.length}</div><div class="panel"><div class="prog">Neue Spur (${item.src})</div><p class="q" style="margin:0">${item.q}</p></div><p>Welche frühere Spur passt dazu?</p><div class="opts">${opts}</div>${fb}`;
+}
+function viewTimeline(){
+  const known=S.timeline.slice().sort((a,b)=>a.t-b.t);
+  const rows=known.map(e=>`<div class="card placed"><span class="num" style="width:auto;padding:0 10px;border-radius:14px;flex:0 0 auto">${e.when}</span><span><b>${e.kap}</b><br>${e.label}</span></div>`).join('');
+  return topBar()+back('hub','Alle Akten')+`<h1>Zeitleiste</h1><p class="muted">Von früh nach spät. Tag 0 ist die Fahrt mit der Yacht nach Sparrow Island.</p><div class="cards">${rows||'<p class="muted">Noch nichts eingeordnet.</p>'}</div>`;
+}
 function viewAvatars(){
   const b=buildable();
   const cards=knownPersons().filter(p=>p!=='unbekannt').map(p=>{
@@ -222,16 +251,17 @@ function viewAvatars(){
 }
 function viewBoard(){
   const groups=Object.keys(PERSONS).filter(p=>(S.clues[p]||[]).length).map(p=>`<div class="grp panel"><h3><span style="width:40px;height:40px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h3>${S.clues[p].map(c=>`<div class="clue">${c.t} <small>(${c.a}, ${c.p})</small></div>`).join('')}</div>`).join('');
-  return topBar()+back('hub','Alle Akten')+`<h1>Indizienbrett</h1><div class="board">${groups||'<p class="muted">Noch keine Indizien. Löse zuerst einen Lesecheck.</p>'}</div>`;
+  const links=S.links.length?`<div class="panel"><h3>Verbundene Spuren</h3>${S.links.map(l=>`<div class="clue">${l.a} <b>↔</b> ${l.b}</div>`).join('')}</div>`:'';
+  return topBar()+back('hub','Alle Akten')+`<h1>Indizienbrett</h1>${links}<div class="board">${groups||'<p class="muted">Noch keine Indizien. Löse zuerst einen Lesecheck.</p>'}</div>`;
 }
 function viewFigs(){
   const ps=knownPersons().filter(p=>p!=='unbekannt');
   const W=900,H=690;
-  const pos={kassidy:[450,320],blaine:[450,90],fergus:[760,180],ellison:[770,450],marlowe:[480,590],chloe:[150,450],izzy:[170,170],unbekannt:[790,580]};
+  const pos={kassidy:[450,320],blaine:[450,90],fergus:[760,180],ellison:[770,450],marlowe:[150,450],chloe:[480,590],izzy:[170,170],unbekannt:[790,580]};
   const colr={g:'#3ddc84',y:'#ffd23d',r:'#ff5d6a'};
-  const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colr[r.c]}" stroke-width="5" stroke-linecap="round"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
-  const nodes=[...ps, ...(knownPersons().includes('unbekannt')?['unbekannt']:[])].map(p=>{ const [x,y]=pos[p]; return `<g data-act="figInfo" data-arg="${p}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="#22262e" stroke="${PERSONS[p].color}" stroke-width="3" ${p==='unbekannt'?'stroke-dasharray="6 6"':''}/><svg x="${x-40}" y="${y-40}" width="80" height="80">${avatarSVG(p,true)}</svg><text x="${x}" y="${y+66}" text-anchor="middle" font-size="19" font-weight="800" fill="#e9edf2" letter-spacing="1.5">${PERSONS[p].name.toUpperCase()}</text></g>`; }).join('');
-  return topBar()+back('hub','Alle Akten')+`<h1>Figurenkonstellation</h1><div class="legend"><span><i style="background:#3ddc84"></i>gutes Verhältnis</span><span><i style="background:#ffd23d"></i>mittel</span><span><i style="background:#ff5d6a"></i>schlechtes Verhältnis</span></div><svg class="figsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figurenkonstellation">${edges}${nodes}</svg><p class="muted">Tippe eine Person an, um ihre Indizien zu sehen.</p>`;
+  const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c9d1db" stroke-width="5" stroke-linecap="round"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
+  const nodes=[...ps, ...(knownPersons().includes('unbekannt')?['unbekannt']:[])].map(p=>{ const [x,y]=pos[p]; return `<g data-act="figInfo" data-arg="${p}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="#22262e" stroke="${PERSONS[p].color}" stroke-width="3" ${p==='unbekannt'?'stroke-dasharray="6 6"':''}/><svg x="${x-40}" y="${y-40}" width="80" height="80">${avatarSVG(p,true)}</svg><text x="${x}" y="${y+66}" text-anchor="middle" font-size="19" font-weight="800" fill="#e9edf2" letter-spacing="1.5" stroke="#1b1e25" stroke-width="7" paint-order="stroke">${PERSONS[p].name.toUpperCase()}</text></g>`; }).join('');
+  return topBar()+back('hub','Alle Akten')+`<h1>Figurenkonstellation</h1><p class="muted">Die Linien zeigen, wie die Personen zueinander stehen. Die Farben (gut, mittel, schlecht) legt ihr später gemeinsam fest.</p><svg class="figsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figurenkonstellation">${edges}${nodes}</svg><p class="muted">Tippe eine Person an, um ihre Indizien zu sehen.</p>`;
 }
 
 // ---------- Aktionen ----------
@@ -282,6 +312,19 @@ const ACT = {
     save(); render();
   },
   relNext(arg){ const [aid,tid]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  timeAns(arg){
+    const [aid,tid,k]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid);
+    if(+k===0){ ts.done=true; if(!S.timeline.find(e=>e.kap===t.kap)) S.timeline.push({kap:t.kap,label:t.label,when:t.when,t:t.t}); }
+    else { T.twrong.push(+k); ts.fails++; }
+    save(); render();
+  },
+  linkAns(arg){
+    const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid), item=A(aid).tasks.find(x=>x.id===tid).items[ts.i];
+    if(+k===0){ T.lsolved=true; if(!S.links.find(l=>l.a===item.q)) S.links.push({a:item.q,b:item.o[0]}); }
+    else { T.lwrong.push(+k); ts.fails++; }
+    save(); render();
+  },
+  linkNext(arg){ const [aid,tid]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
   setAv(arg){ const [g,k]=arg.split(':'); T.draft[g]=k; T.buildFb=''; render(); },
   finishAv(arg){
     const [pid,aid,tid]=arg.split(':'); const r=AV_REQ[pid];
@@ -310,6 +353,6 @@ document.addEventListener('submit', e=>{
   if(!m){ T.loginErr='Der Code sieht so aus: M-417. Frag deine Lehrkraft.'; render(); return; }
   c=m[1]+'-'+m[2]; T={};
   let st=null; try{ st=JSON.parse(lsGet(KEY+c)||'null'); }catch(err){}
-  S=st||newState(c); save(); V=S.intro?'hub':'intro'; render();
+  S=st?fixState(st):newState(c); save(); V=S.intro?'hub':'intro'; render();
 });
 render();

@@ -52,7 +52,10 @@ const AKTEN = [
      {t:'Kennt Blaine aus einem Apartmenthaus', a:'unbekannt', p:'S. 8'},
      {t:'Hat rote Haare und Sommersprossen', a:'blaine', p:'S. 8'},
      {t:'Hat jemandem vor Wochen ein Geheimnis anvertraut', a:'kassidy', p:'S. 8'}
-    ]}
+    ]},
+   {type:'time', id:'z0', title:'Zeitleiste', izzy:'Wann passiert das, was im Prolog steht? Lies genau, wo das „Ich“ ist.',
+    q:'Wann spielt der Prolog?', o:['Während der Woche auf Ashwood Manor','Vor der Abschlussfeier','Viele Jahre später'], p:'S. 7',
+    kap:'Prolog', label:'Jemand schleicht mit einem Messer zu Blaines Badezimmer. Der genaue Tag ist noch unklar.', when:'Woche auf Ashwood Manor', t:5}
   ]},
  {id:'a1', title:'Akte 1', sub:'Kapitel 1', pages:'S. 9–18', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
   izzy:['Jetzt geht es los. Wir sind auf Kassidys Yacht. Ich habe einen Rucksack dabei.','Was darin ist? Lies selbst.'],
@@ -77,6 +80,9 @@ const AKTEN = [
    {q:'Wie lautet das Schulmotto auf Deutsch?', o:['Den Mutigen hilft das Glück.','Wissen ist Macht.','Gemeinsam sind wir stark.'], p:'S. 11', x:'Das Motto heißt „Fortes Fortuna adiuvat“: Den Mutigen hilft das Glück.'}
   ],
   tasks:[
+   {type:'time', id:'z1', title:'Zeitleiste', izzy:'Wann sind wir auf der Yacht? Denk an die Abschlussfeier.',
+    q:'Wann spielt Kapitel 1?', o:['Am Tag der Abschlussfeier','Drei Tage vor der Abschlussfeier','Ein Jahr nach der Abschlussfeier'], p:'S. 11',
+    kap:'Kapitel 1', label:'Fahrt mit Kassidys Yacht nach Sparrow Island, wenige Stunden nach der Abschlussfeier.', when:'Tag 0', t:0},
    {type:'steps', id:'s1', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:[
      'Auf der Yacht lästert Kassidy über Chloes Rede. Izzy ist seekrank.',
@@ -107,6 +113,73 @@ const AKTEN = [
      {a:'kassidy', b:'chloe', q:'Wie stehen Kassidy und Chloe zueinander?', o:['Kassidy lästert über Chloe und funkelt sie böse an.','Sie sind beste Freundinnen.','Chloe ist Kassidys Schwester.'], c:'r', l:'angespannt', p:'S. 9 und 15'}
     ]},
    {type:'build', id:'b1', title:'Avatar-Baukasten', persons:['fergus','chloe','blaine','kassidy','izzy']}
+  ]},
+ {id:'a2', title:'Akte 2', sub:'Kapitel 2', pages:'S. 19–29', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Jetzt springt die Geschichte zurück. Drei Tage vor der Fahrt mit der Yacht.','Und diesmal erzähle nicht ich.'],
+  merk:[
+   {title:'Merkkasten: Erzählperspektiven', items:[
+    '<b>Ich-Erzähler:</b> Eine Figur erzählt selbst. <em>Ich rücke das Armband zurecht.</em> (Kapitel 1, Izzy) Wir wissen nur, was diese Figur sieht, denkt und fühlt.',
+    '<b>Er/Sie-Erzähler:</b> Jemand von außen erzählt über die Figuren. <em>Kassidy und Izzy saßen im Heimkino.</em> (Kapitel 2) Der Erzähler ist keine Figur in der Geschichte.',
+    '<b>So erkennst du es:</b> Steht in den Sätzen ohne wörtliche Rede <em>ich</em>, ist es ein Ich-Erzähler. Steht dort <em>er</em> oder <em>sie</em> und ein Name, ist es ein Er/Sie-Erzähler.',
+    '<b>Achtung:</b> In diesem Buch wechselt die Erzählperspektive. Achte bei jedem Kapitel darauf!']},
+   {title:'Merkkasten: Zeitsprung', items:[
+    'Über Kapitel 2 steht: <em>Kassidys Haus – Vor drei Tagen</em>.',
+    'Die Handlung springt also <b>zurück</b>. Das nennt man <b>Rückblende</b>.',
+    'Kapitel 2 spielt drei Tage <b>vor</b> der Fahrt mit der Yacht.',
+    'Achte bei jedem Kapitel auf die Überschrift: Wo und wann spielt es?']}
+  ],
+  quiz:[
+   {q:'Wann spielt der erste Teil von Kapitel 2?', o:['Drei Tage vor der Fahrt mit der Yacht','Am selben Tag wie Kapitel 1','Eine Woche nach Kapitel 1'], p:'S. 19', x:'Über dem Kapitel steht: „Vor drei Tagen“.'},
+   {q:'Wer erzählt in Kapitel 2?', o:['Ein Erzähler von außen, in der Er/Sie-Form','Izzy in der Ich-Form','Kassidy in der Ich-Form'], p:'S. 19', x:'Hier steht „Kassidy und Izzy saßen …“. Ein Erzähler von außen erzählt.'},
+   {q:'Was machen Kassidy und Izzy jeden Mittwoch?', o:['Sie schauen alte Filme in Kassidys Heimkino.','Sie spielen Tennis.','Sie lernen für die Schule.'], p:'S. 19', x:'Jeden Mittwoch nach der Schule sehen sie alte Filme im Heimkino.'},
+   {q:'Wie heißt ihr Lieblingsfilm?', o:['„The Secret of the Ruby Dagger“','„Almost, Maine“','„Querida Luna“'], p:'S. 19–20', x:'Im Hintergrund läuft „The Secret of the Ruby Dagger“, ihr Lieblingsfilm.'},
+   {q:'Was ist Kassidys Geschenk zum Schulabschluss?', o:['Eine Woche auf Ashwood Manor','Eine Reise nach Paris','Ein Motorrad'], p:'S. 23', x:'Sie übernachten eine Woche lang auf Ashwood Manor.'},
+   {q:'Warum dürfen sie dort wohnen?', o:['Kassidys Eltern haben viel Geld für die Renovierung gespendet.','Das Haus gehört Kassidys Eltern.','Izzy hat einen Wettbewerb gewonnen.'], p:'S. 23', x:'Die Eltern haben so viel gespendet, dass man ihnen einen Gefallen schuldet.'},
+   {q:'Warum ist die Insel für Izzy besonders?', o:['Dort wurde ihr Lieblingsfilm gedreht.','Dort wohnt ihr Vater.','Dort war sie als Kind im Urlaub.'], p:'S. 24', x:'Auf der Insel wurde ihr allerliebster Lieblingsfilm gedreht.'},
+   {q:'Welchen Gast verrät Kassidy zuerst?', o:['Marlowe','Blaine','Nestor'], p:'S. 22', x:'Kassidy sagt zuerst: „Ich habe Marlowe nach Ashwood Manor eingeladen.“'},
+   {q:'Warum kommt Nestor nicht mit?', o:['Er fliegt mit seinen Eltern nach Monaco.','Er ist krank.','Er mag Kassidy nicht.'], p:'S. 24', x:'Nestor fliegt nach der Abschlussfeier mit seinen Eltern zu seinen Großeltern nach Monaco.'},
+   {q:'Was fühlt Izzy für Marlowe?', o:['Sie ist in ihn verliebt, will es aber nicht zugeben.','Sie hasst ihn.','Sie kennt ihn gar nicht.'], p:'S. 23', x:'Izzy hat versucht zu ignorieren, dass sie in Marlowe verliebt ist – erfolglos.'},
+   {q:'Wer kümmert sich um Caye, während Izzy weg ist?', o:['Izzys Mutter','Kassidy','Eine Nachbarin'], p:'S. 24', x:'Kassidy sagt: Izzys Mom kümmert sich um Caye.'},
+   {q:'Wo wohnt Izzy?', o:['In einer kleinen Wohnung in einem Apartmenthaus am Stadtrand','In einer Villa','Im Internat'], p:'S. 26', x:'Kassidys Fahrer bringt Izzy zu dem Apartmenthaus am Stadtrand.'},
+   {q:'Wo schläft Izzy zu Hause?', o:['Auf dem Ausziehsofa im Wohnzimmer','In ihrem eigenen Zimmer','Bei Caye im Zimmer'], p:'S. 29', x:'Die Wohnung hat nur zwei Schlafzimmer. Izzy schläft auf dem Ausziehsofa.'},
+   {q:'Was hat Izzy für das College bekommen?', o:['Ein Stipendium für die Brown University','Ein Auto','Einen Job in Paris'], p:'S. 29', x:'Ihr Stipendium für die Brown University enthält sogar ein Einzelzimmer.'},
+   {q:'Wie nennt Izzys Mutter sie?', o:['Isadora','Izz','Bella'], p:'S. 27', x:'Ihre Mutter ruft: „Isadora, hörst du mir zu?“'}
+  ],
+  tasks:[
+   {type:'time', id:'z2', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 2?', o:['Drei Tage vor Kapitel 1','Am selben Tag wie Kapitel 1','Eine Woche nach Kapitel 1'], p:'S. 19',
+    kap:'Kapitel 2', label:'Kassidy schenkt Izzy die Woche auf Ashwood Manor. Abends ist Izzy zu Hause bei Caye.', when:'Tag −3', t:-3},
+   {type:'steps', id:'s2', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:[
+     'Kassidy und Izzy schauen im Heimkino ihren Lieblingsfilm.',
+     'Kassidy kündigt ein Geschenk an und lässt Izzy raten.',
+     'Kassidy verrät, dass sie Marlowe nach Ashwood Manor eingeladen hat.',
+     'Izzy erfährt: Sie bleiben eine Woche, und auch Blaine, Chloe, Fergus und Ellison kommen mit.',
+     'Izzy denkt, dass sie Blaine auf der Insel von den anderen trennen könnte.',
+     'Zu Hause bringt Izzy ihre Schwester Caye ins Bett.',
+     'Auf dem Sofa beschließt Izzy, alles zu tun, um aus der Wohnung herauszukommen.'
+    ]},
+   {type:'summary', id:'w2', title:'Inhaltsangabe schreiben', needs:'s2'},
+   {type:'clues', id:'c2', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Verschweigt ihrer besten Freundin ein Geheimnis', a:'izzy', p:'S. 22'},
+     {t:'Hofft, Blaine auf der Insel von den anderen zu trennen', a:'izzy', p:'S. 25'},
+     {t:'Wohnt in einem Apartmenthaus am Stadtrand', a:'izzy', p:'S. 26'},
+     {t:'Für sie ist die Woche „die Lösung“ – wenn sie den Mut hat', a:'izzy', p:'S. 29'},
+     {t:'Ihre Eltern schreien sich an. Sie sagt nur: „Nur Drama bei Dads Arbeit.“', a:'kassidy', p:'S. 26'}
+    ]},
+   {type:'link', id:'l2', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 2, S. 26', q:'Izzy wohnt in einem Apartmenthaus am Stadtrand.', o:['Prolog: Das „Ich“ kennt Blaine aus einem Apartmenthaus.','Prolog: Blaine hat rote Haare und Sommersprossen.','Kapitel 1: Chloe flirtet mit Ellison.'], x:'In beiden Spuren geht es um ein Apartmenthaus.'},
+     {src:'Kapitel 1, S. 11', q:'Izzy hat ein Messer im Rucksack.', o:['Prolog: Das „Ich“ hält ein Messer mit goldener Klinge.','Kapitel 1: Kassidy plant eine Überraschung.','Kapitel 1: Fergus beobachtet Ellison und Chloe verbittert.'], x:'In beiden Spuren geht es um ein Messer.'},
+     {src:'Kapitel 2, S. 29', q:'Für Izzy ist die Woche „die Lösung“ – wenn sie den Mut hat.', o:['Kapitel 1: Izzy fragt sich, ob sie mutig genug sein wird.','Kapitel 1: Ellison trainiert für Olympia.','Prolog: Kassidy hat ein Geheimnis anvertraut.'], x:'In beiden Spuren geht es um Izzys Mut.'}
+    ]},
+   {type:'rels', id:'r2', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Jede richtige Antwort kommt in die Figurenkonstellation.',
+    items:[
+     {a:'izzy', b:'marlowe', q:'Was fühlt Izzy für Marlowe?', o:['Sie ist heimlich in ihn verliebt.','Sie sind Geschwister.','Sie sind Feinde.'], c:'n', l:'heimlich verliebt', p:'S. 23'},
+     {a:'kassidy', b:'marlowe', q:'Wie steht Kassidy zu Marlowe?', o:['Sie mag ihn nicht.','Sie ist in ihn verliebt.','Er ist ihr Bruder.'], c:'n', l:'mag ihn nicht', p:'S. 24'}
+    ]}
   ]}
 ];
 
