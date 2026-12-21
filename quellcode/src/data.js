@@ -22,7 +22,7 @@ const HOWTO = [
   'Zuerst kommt der Lesecheck. Erst wenn du ihn schaffst, öffnen sich die anderen Aufgaben.',
   'Sammle Indizien und ordne sie den Personen zu.',
   'Baue die Personen im Avatar-Baukasten.',
-  'Schreibaufträge erledigst du im Heft.'
+  'Inhaltsangaben und Schreibaufträge schreibst du auf Papier. Sie kommen in deine Mappe.'
 ];
 
 // Antwortmöglichkeiten: die ERSTE ist immer richtig (wird beim Anzeigen gemischt).

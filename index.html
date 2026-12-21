@@ -113,7 +113,7 @@ const HOWTO = [
   'Zuerst kommt der Lesecheck. Erst wenn du ihn schaffst, öffnen sich die anderen Aufgaben.',
   'Sammle Indizien und ordne sie den Personen zu.',
   'Baue die Personen im Avatar-Baukasten.',
-  'Schreibaufträge erledigst du im Heft.'
+  'Inhaltsangaben und Schreibaufträge schreibst du auf Papier. Sie kommen in deine Mappe.'
 ];
 
 // Antwortmöglichkeiten: die ERSTE ist immer richtig (wird beim Anzeigen gemischt).
@@ -474,11 +474,11 @@ function viewSummary(aid,t){
   const ts=TS(aid,t.id), steps=A(aid).tasks.find(x=>x.id===t.needs);
   const checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Die wichtigsten Ereignisse in der richtigen Reihenfolge','Im Präsens geschrieben','Keine wörtliche Rede','Keine eigene Meinung'];
   if(!ts.checks) ts.checks=[];
-  return izzy('Jetzt bist du dran. Schreibe eine Inhaltsangabe zu diesem Kapitel in dein Heft. Nutze die 7 Handlungsschritte als Orientierung.')+
+  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die 7 Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+
   merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>In ${A(aid).sub} des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
-  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe im Heft das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
-  ${ts.done?'<div class="fb ok">Erledigt. Gib deine Inhaltsangabe bei deiner Lehrkraft ab.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Im Heft fertig</button>`}`;
+  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${ts.done?'<div class="fb ok">Erledigt. Heft das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
 }
 function viewClues(aid,t){
   const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
@@ -527,7 +527,7 @@ function viewTime(aid,t){
 }
 function viewLink(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
-  if(ts.done) return `<div class="fb ok">Alle Spuren verbunden. Du findest sie auf dem Indizienbrett.</div><div class="merk"><h3>Denk nach</h3><p>Was bedeuten diese Verbindungen? Notiere deine Vermutung in dein Heft.</p></div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`;
+  if(ts.done) return `<div class="fb ok">Alle Spuren verbunden. Du findest sie auf dem Indizienbrett.</div><div class="merk"><h3>Denk nach</h3><p>Was bedeuten diese Verbindungen? Notiere deine Vermutung in deiner Mappe.</p></div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`;
   const item=t.items[ts.i];
   if(!T.lorder || T.li!==aid+t.id+ts.i){ T.lorder=shuffle(item.o.map((_,k)=>k)); T.li=aid+t.id+ts.i; T.lwrong=[]; T.lsolved=false; }
   const opts=T.lorder.map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="linkAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
