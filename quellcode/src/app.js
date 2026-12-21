@@ -29,7 +29,7 @@ function quizItems(a){
 }
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
-  if(L==='av') return a.tasks.filter(t=>t.type==='build');
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -310,7 +310,7 @@ function viewCloze(aid,t){
 function viewKurz(aid){
   const a=A(aid), av=LEVELS[aid].av;
   if(!T.wk) T.wk=[];
-  return topBar()+back('akte:'+aid,a.title)+`<h1>Kurzfassung · ${a.sub}</h1><div class="panel" style="font-size:21px;line-height:1.6"><ol style="margin:0;padding-left:26px">${av.kurz.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ol></div><h3>Wortkarten</h3><p class="muted">Tippe auf ein Wort.</p><div class="cards" style="margin-bottom:18px">${av.words.map(([w,e],i)=>`<button class="card" data-act="wk" data-arg="${i}"><b>${w}</b>${T.wk.includes(i)?`<br><span class="muted">${e}</span>`:''}</button>`).join('')}</div><button class="btn" data-act="kurzDone" data-arg="${aid}">Ich habe die Kurzfassung gelesen</button>`;
+  return topBar()+back('akte:'+aid,a.title)+`<h1>Kurzfassung · ${a.sub}</h1><div class="panel" style="font-size:21px;line-height:1.6"><ol style="margin:0;padding-left:26px">${av.kurz.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ol></div><h3>Wortkarten</h3><p class="muted">Tippe auf ein Wort.</p><div class="cards" style="margin-bottom:18px">${av.words.map(([w,e],i)=>`<button class="card" data-act="wk" data-arg="${i}"><b>${w}</b>${T.wk.includes(i)?`<br><span class="muted">${e}</span>`:''}</button>`).join('')}</div><div class="panel"><h3>In deine Sprache übersetzen</h3><p class="muted">Die Kurzfassung öffnet sich im Google-Übersetzer. Wähle dort deine Sprache.</p><a class="btn ghost" href="https://translate.google.com/?sl=de&op=translate&text=${encodeURIComponent(av.kurz.join('\n'))}" target="_blank" rel="noopener">Übersetzen</a></div><button class="btn" data-act="kurzDone" data-arg="${aid}">Ich habe die Kurzfassung gelesen</button>`;
 }
 function viewAvatars(){
   const b=buildable();
