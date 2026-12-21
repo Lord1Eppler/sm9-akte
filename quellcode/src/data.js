@@ -253,8 +253,66 @@ const AKTEN = [
      {t:'Gibt ihren Rucksack nicht aus der Hand', a:'verhalten', p:'S. 37'},
      {t:'Kassidy ist ihre beste Freundin', a:'bez', p:'S. 23'}
     ]}
+  ]},
+ {id:'a4', title:'Akte 4', sub:'Kapitel 4', pages:'S. 38–50', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Wir sind drin. Ashwood Manor ist wie eine Zeitreise.','Und Kassidy hat noch mehr Überraschungen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 4?', o:['Izzy in der Ich-Form','Ein Er/Sie-Erzähler','Kassidy in der Ich-Form'], p:'S. 38', x:'Hier steht „ich“: Izzy erzählt selbst, im Präsens.'},
+   {q:'Wie wirkt das Haus von innen?', o:['Warm und einladend','Kalt und leer','Ganz modern'], p:'S. 38', x:'Anders als die Fassade wirkt das Haus innen warm und einladend.'},
+   {q:'Womit hat Theodore Ashwood sein Geld verdient?', o:['Mit dem Verkauf von Alkohol während der Prohibition','Mit Filmen','Mit Fischfang'], p:'S. 40', x:'Er baute das Haus 1926 mit Geld aus dem Alkoholverkauf während der Prohibition.'},
+   {q:'Wer war Cara Ashwood?', o:['Theodores Tochter. Sie wollte Schauspielerin werden.','Theodores Frau','Theodores Haushälterin'], p:'S. 40', x:'Cara, genannt „Sparrow“, war Theodores Tochter und wollte Schauspielerin werden.'},
+   {q:'Was wurde aus Cara?', o:['Sie lief weg und starb allein in einem Motel in Boston.','Sie wurde ein berühmter Filmstar.','Sie heiratete den Regisseur.'], p:'S. 40–41', x:'Cara lief weg, begann zu trinken und starb allein in einem Motel in Boston.'},
+   {q:'Was ist Kassidys Überraschung für alle?', o:['Eine Mottoparty wie in den 1920er-Jahren','Eine Bootstour','Ein Konzert'], p:'S. 41', x:'Die ganze Woche wird eine Mottoparty: Alle leben wie in den 1920er-Jahren.'},
+   {q:'Was müssen alle abgeben?', o:['Ihre Handys und ihre normale Kleidung','Ihr Geld','Ihre Zimmerschlüssel'], p:'S. 42', x:'Butler Mr Jimenez schickt Handys und Kleidung mit den Fahrern aufs Festland.'},
+   {q:'Wie reagiert Blaine?', o:['Er will sein Handy und seine teure Uhr nicht abgeben.','Er freut sich sehr.','Er fährt sofort nach Hause.'], p:'S. 43–44', x:'Blaine sagt: „Auf keinen Fall gebe ich mein Handy her.“ Auch seine Uhr will er behalten.'},
+   {q:'Wie können die Eltern sie erreichen?', o:['Über eine Festnetznummer, nur im Notfall','Per E-Mail','Gar nicht'], p:'S. 43', x:'Kassidy hat den Eltern eine Festnetznummer gegeben, nur für Notfälle.'},
+   {q:'An wen denkt Izzy in der Nachricht an ihre Mutter?', o:['An Caye','An Marlowe','An ihren Vater'], p:'S. 44', x:'Izzy schreibt: „Sag Caye, dass ich sie ♥ und bald wieder da bin.“'},
+   {q:'Wie fühlt sich Izzy, als ihr Handy weg ist?', o:['Erleichtert: Ihre Mutter kann sie nicht erreichen.','Traurig','Wütend'], p:'S. 44', x:'Izzy fällt ein Stein vom Herzen. Zum ersten Mal kann ihre Mutter sie nicht erreichen.'},
+   {q:'Mit wem teilt Izzy das Zimmer?', o:['Mit Kassidy','Mit Chloe','Mit niemandem'], p:'S. 45', x:'Kassidy sagt: „Izzy, wir teilen uns ein Zimmer.“'},
+   {q:'Warum hat Kassidy Chloe eingeladen?', o:['Ihr Vater hat sie gezwungen, wegen eines Geschäfts mit Chloes Mutter.','Chloe ist ihre beste Freundin.','Blaine wollte es so.'], p:'S. 48', x:'Kassidys Vater arbeitet an einem Deal mit Chloes Mutter. Chloe soll glauben, dass sie befreundet sind.'},
+   {q:'Was vermutet Kassidy über Blaine?', o:['Dass er vielleicht wieder eine andere hat','Dass er krank ist','Dass er abreisen will'], p:'S. 47', x:'Kassidy zeichnet ein Herz mit einem Riss und sagt: „Vielleicht hat er wieder eine andere.“'},
+   {q:'Was schenkt Kassidy Izzy?', o:['Das Kleid von Marla Nevercross aus dem Film','Eine Perlenkette','Ein neues Handy'], p:'S. 49–50', x:'Es ist das grüne Kleid, das Marla Nevercross im Film getragen hat.'}
+  ],
+  tasks:[
+   {type:'time', id:'z4', title:'Zeitleiste', izzy:'Wann sind wir hier? Denk an die Ankunft.',
+    q:'Wann spielt Kapitel 4?', o:['Am Abend der Ankunft, wie Kapitel 3','Drei Tage vor Kapitel 1','Am letzten Tag der Woche'], p:'S. 38',
+    kap:'Kapitel 4', label:'Kassidy verkündet die Mottoparty. Alle geben ihre Handys ab.', when:'Tag 0', t:0.7},
+   {type:'steps', id:'s4', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:[
+     'Die Gruppe betritt Ashwood Manor.',
+     'Kassidy erzählt die Geschichte von Theodore und Cara Ashwood.',
+     'Kassidy verkündet die 1920er-Mottoparty.',
+     'Alle müssen ihre Handys abgeben.',
+     'Izzy und Kassidy beziehen ihr gemeinsames Zimmer.',
+     'Kassidy erzählt, dass ihr Vater sie gezwungen hat, Chloe einzuladen.',
+     'Kassidy schenkt Izzy das Kleid von Marla Nevercross.'
+    ]},
+   {type:'summary', id:'w4', title:'Inhaltsangabe schreiben', needs:'s4'},
+   {type:'clues', id:'c4', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Vermutet, dass Blaine „wieder eine andere“ hat', a:'kassidy', p:'S. 47'},
+     {t:'Bekommt Schuldgefühle, als es um Blaines Untreue geht', a:'izzy', p:'S. 47'},
+     {t:'Hat Chloe nur eingeladen, weil der Vater es verlangt hat', a:'kassidy', p:'S. 48'},
+     {t:'Will sein Handy und seine teure Uhr nicht abgeben', a:'blaine', p:'S. 43–44'},
+     {t:'War dieses Jahr nicht mehr unter den Jahrgangsbesten', a:'blaine', p:'S. 47'}
+    ]},
+   {type:'link', id:'l4', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 4, S. 47', q:'Izzy bekommt Schuldgefühle, als es um Blaines Untreue geht.', o:['Kapitel 2: Izzy verschweigt ihrer besten Freundin ein Geheimnis.','Kapitel 3: Marlowe kennt das Haus schon von innen.','Kapitel 1: Ellison trainiert für Olympia.'], x:'In beiden Spuren geht es um etwas, das Izzy vor Kassidy verbirgt.'},
+     {src:'Kapitel 4, S. 48', q:'Kassidy hat Chloe nur eingeladen, weil ihr Vater es verlangt hat.', o:['Kapitel 1: Kassidy lästert über Chloes Rede.','Kapitel 3: Chloe hat eine rote Ampulle.','Prolog: Blaine hat rote Haare.'], x:'Beide Spuren zeigen: Kassidy mag Chloe nicht.'}
+    ]},
+   {type:'traits', id:'f4', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Ordne jede Textstelle einem Bereich der Charakterisierung zu.',
+    items:[
+     {t:'Kommt sich in Jeans und T-Shirt schäbig vor', a:'innen', p:'S. 38'},
+     {t:'Ist erleichtert, dass ihre Mutter sie nicht erreichen kann', a:'innen', p:'S. 44'},
+     {t:'Will das teure Kleid zuerst nicht annehmen', a:'verhalten', p:'S. 50'},
+     {t:'Ist seit dem ersten Highschool-Jahr Kassidys beste Freundin', a:'bez', p:'S. 50'}
+    ]}
   ]}
 ];
+
 
 // Avatar-Baukasten: Bausteine
 const AV = {

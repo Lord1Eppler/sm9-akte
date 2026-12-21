@@ -75,3 +75,6 @@ input.codein::placeholder{font-size:20px;letter-spacing:.04em;text-transform:non
 .muted{color:var(--muted)}
 .back{margin-bottom:16px}
 @media (max-width:760px){.builder{grid-template-columns:1fr}.stage{position:static}}
+.gap{display:inline-block;min-width:120px;min-height:46px;padding:4px 14px;margin:2px 4px;border-radius:10px;background:var(--panel2);border:2px solid var(--line);border-bottom:3px solid var(--acc);font-size:19px;font-weight:700}
+.gap.empty{color:var(--muted);font-weight:400;font-style:italic}
+.gap.bad{border-color:var(--bad);background:#3a1c22}

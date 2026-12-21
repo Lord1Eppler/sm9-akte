@@ -10,8 +10,8 @@ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; 
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, updated:null}; }
-function fixState(st){ ['akten','avatars','clues','traits'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
+function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, help:[], updated:null}; }
+function fixState(st){ ['akten','avatars','clues','traits'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links','help'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
 function save(){ S.updated = new Date().toISOString(); lsSet(KEY+S.code, JSON.stringify(S)); lsSet(KEY+'last', S.code); sync(); }
 function sync(){
   if(!SYNC_URL) return;
@@ -20,10 +20,33 @@ function sync(){
 function A(id){ return AKTEN.find(a=>a.id===id); }
 function AS(id){ if(!S.akten[id]) S.akten[id]={quiz:{i:0,done:false,score:0,fails:0}, tasks:{}}; return S.akten[id]; }
 function TS(aid,tid){ const a=AS(aid); if(!a.tasks[tid]) a.tasks[tid]={done:false,fails:0}; return a.tasks[tid]; }
+function level(){ let u=null; try{ u=new URLSearchParams(location.search).get('stufe'); }catch(e){} if(u==='foerder'||u==='av') return u; return (S&&S.level)||'regel'; }
+function quizItems(a){
+  const L=level(), lv=LEVELS[a.id]||{};
+  if(L==='av' && lv.av) return lv.av.quiz;
+  if(L==='foerder' && lv.f && lv.f.quiz) return lv.f.quiz.map(i=>Object.assign({},a.quiz[i],{q:a.quiz[i].q+' ('+a.quiz[i].p+')', o:a.quiz[i].o.slice(0,2)}));
+  return a.quiz;
+}
+function tasksFor(aid){
+  const a=A(aid), L=level(), lv=LEVELS[aid]||{};
+  if(L==='av') return a.tasks.filter(t=>t.type==='build');
+  if(L!=='foerder' || !lv.f) return a.tasks;
+  const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
+  return a.tasks.map(t=>{
+    if(t.type==='steps') return pick(t,f.steps);
+    if(t.type==='summary' && f.cloze) return Object.assign({},t,{type:'cloze',cloze:f.cloze});
+    if(t.type==='clues') return pick(t,f.clues);
+    if(t.type==='traits') return pick(t,f.traits);
+    if(t.type==='link') return pick(t,f.links);
+    return t;
+  });
+}
+function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
+function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
 function akteOpen(i){ return i===0 || (AS(AKTEN[i-1].id).quiz.done); }
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function knownPersons(){ const set=[]; AKTEN.forEach((a,i)=>{ if(akteOpen(i)) a.persons.forEach(p=>{ if(!set.includes(p)) set.push(p); }); }); return set; }
-function buildable(){ const list=[]; AKTEN.forEach(a=>{ if(!AS(a.id).quiz.done) return; a.tasks.filter(t=>t.type==='build').forEach(t=>t.persons.forEach(p=>list.push({p,aid:a.id,tid:t.id}))); }); return list; }
+function buildable(){ const list=[]; AKTEN.forEach(a=>{ if(!AS(a.id).quiz.done) return; tasksFor(a.id).filter(t=>t.type==='build').forEach(t=>t.persons.forEach(p=>list.push({p,aid:a.id,tid:t.id}))); }); return list; }
 
 // ---------- Avatar ----------
 function col(group,key){ const o=AV[group].opts.find(x=>x[0]===key); return o?o[1]:null; }
@@ -58,7 +81,8 @@ function avatarSVG(pid, headOnly, draft){
 
 // ---------- Bausteine der Oberfläche ----------
 function topBar(){
-  return `<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">Code ${S.code}</span><button class="btn ghost small" data-act="askReset">Neu starten</button></div></div>`;
+  const L=level(); const pv=(L!=='regel')?`<div class="fb" style="background:#2a2440;border:1px solid #5b4a8a;margin:0 0 12px">Vorschau für die Lehrkraft: ${L==='foerder'?'Gruppe 2 (Förder)':'Gruppe 3 (AV)'}</div>`:'';
+  return pv+`<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">Code ${S.code}</span><button class="btn ghost small" data-act="askReset">Neu starten</button></div></div>`;
 }
 function izzy(lines){
   const arr = Array.isArray(lines)?lines:[lines];
@@ -85,6 +109,7 @@ function render(){
   else if(v==='avatars') h=viewAvatars();
   else if(v==='timeline') h=viewTimeline();
   else if(v==='mappe') h=viewMappe();
+  else if(v==='kurz') h=viewKurz(a1);
   app().innerHTML = h + (T.modal||'');
   window.scrollTo(0,0);
 }
@@ -103,7 +128,7 @@ function viewHowto(){
 }
 function viewHub(){
   let tiles = AKTEN.map((a,i)=>{
-    const open=akteOpen(i), st=AS(a.id), tot=a.tasks.length, d=a.tasks.filter(t=>TS(a.id,t.id).done).length;
+    const open=akteOpen(i), st=AS(a.id), tl=tasksFor(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
     let s = !open ? 'Gesperrt – erst die vorige Akte lösen' : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`;
@@ -118,12 +143,16 @@ function viewHub(){
 }
 function viewAkte(aid){
   const a=A(aid), st=AS(aid);
-  let tiles = `<button class="tile ${st.quiz.done?'done':'next'}" data-act="go" data-arg="quiz:${aid}"><span class="t">1 · Lesecheck</span><span class="s">${st.quiz.done?`Geschafft ✓ · ${st.quiz.score} Punkte`:`${a.quiz.length} Fragen · öffnet die Akte`}</span></button>`;
-  a.tasks.forEach((t,i)=>{
+  const isAV=level()==='av' && LEVELS[aid] && LEVELS[aid].av; let n0=1;
+  let tiles='';
+  if(isAV){ tiles+=`<button class="tile ${st.kurz?'done':'next'}" data-act="go" data-arg="kurz:${aid}"><span class="t">1 · Kurzfassung lesen</span><span class="s">${st.kurz?'Gelesen ✓':'Zuerst lesen'}</span></button>`; n0=2; }
+  const qLocked = isAV && !st.kurz;
+  tiles += `<button class="tile ${qLocked?'locked':(st.quiz.done?'done':'next')}" ${qLocked?'disabled':`data-act="go" data-arg="quiz:${aid}"`}><span class="t">${n0} · Lesecheck</span><span class="s">${qLocked?'Gesperrt – erst die Kurzfassung lesen':(st.quiz.done?'Geschafft ✓':`${quizItems(a).length} Fragen · öffnet die Akte`)}</span></button>`;
+  tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
     const locked = !st.quiz.done || (t.needs && !TS(aid,t.needs).done);
     const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : 'Gesperrt – erst die Handlungsschritte ordnen';
-    tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+2} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
+    tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a.izzy)+`<div class="grid">${tiles}</div>`;
 }
@@ -131,27 +160,29 @@ function viewAkte(aid){
 // ---------- Lesecheck ----------
 function viewQuiz(aid){
   const a=A(aid), q=AS(aid).quiz;
-  if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+`<div class="fb ok">Lesecheck geschafft: ${q.score} von ${a.quiz.length*2} Punkten. Fehlversuche: ${q.fails}.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
-  if(T.quizEnd){ return topBar()+`<h2>Lesecheck geschafft</h2><div class="fb ok">${q.score} von ${a.quiz.length*2} Punkten. ${a.title} ist jetzt offen.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Zu den Aufgaben</button>`; }
+  const QS=quizItems(a);
+  if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+`<div class="fb ok">Lesecheck geschafft.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
+  if(T.quizEnd){ return topBar()+`<h2>Lesecheck geschafft</h2><div class="fb ok">Du hast alle Fragen geschafft. ${a.title} ist jetzt offen.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Zu den Aufgaben</button>`; }
   if(a.merkRepeat && T.merkSeen!==aid) T.merkSeen=aid;
   if(!T.merkSeen || T.merkSeen!==aid) return topBar()+back('akte:'+aid,a.title)+merkBox(a.merk)+`<button class="btn" data-act="merkOk" data-arg="${aid}">Verstanden – los geht's</button>`;
-  const i=T.practice?T.pi:q.i, item=a.quiz[i];
-  if(!T.order || T.oi!==aid+i){ T.order=shuffle(item.o.map((_,k)=>k)); T.oi=aid+i; T.tries=0; T.wrong=[]; T.solved=false; }
-  const opts = T.order.map(k=>{
+  const i=Math.min(T.practice?T.pi:q.i, QS.length-1), item=QS[i];
+  if(!T.order || T.oi!==aid+i+level()){ T.order=shuffle(item.o.map((_,k)=>k)); T.oi=aid+i+level(); T.tries=0; T.wrong=[]; T.solved=false; T.hide=[]; T.helpNote=''; }
+  const opts = T.order.filter(k=>!(T.hide||[]).includes(k)).map(k=>{
     const cls = T.solved && k===0 ? 'right' : (T.wrong.includes(k)?'wrong':'');
     return `<button class="opt ${cls}" ${T.solved||T.wrong.includes(k)?'disabled':`data-act="answer" data-arg="${aid}:${k}"`}>${item.o[k]}</button>`;
   }).join('');
   let fb='';
   if(T.solved) fb=`<div class="fb ok"><b>Richtig.</b> ${item.x}</div><button class="btn" data-act="nextQ" data-arg="${aid}">Weiter</button>`;
-  else if(T.wrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> Lies ${item.p} noch einmal und versuche es erneut.</div>`;
-  return topBar()+`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn ghost small" data-act="go" data-arg="akte:${aid}">‹ ${a.title}</button><button class="btn ghost small" data-act="tip" data-arg="${aid}">Tipp</button></div>
-  <div class="prog">Lesecheck · Frage ${i+1} von ${a.quiz.length}</div><div class="bar"><i style="width:${(i/a.quiz.length)*100}%"></i></div>
+  else if(T.wrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> ${item.p?`Lies ${item.p} noch einmal und versuche es erneut.`:(/Seite/.test(item.q)?'Schau noch einmal im Buch nach.':'Lies die Kurzfassung noch einmal.')}</div>`;
+  if(T.helpNote && !T.solved) fb+=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a">${T.helpNote}</div>`;
+  return topBar()+`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn ghost small" data-act="go" data-arg="akte:${aid}">‹ ${a.title}</button><span class="row">${T.solved?'':`<button class="btn ghost small" data-act="askHelp" data-arg="opt:${aid}:quiz">Hilfekarte</button>`}<button class="btn ghost small" data-act="tip" data-arg="${aid}">Tipp</button></span></div>
+  <div class="prog">Lesecheck · Frage ${i+1} von ${QS.length}</div><div class="bar"><i style="width:${(i/QS.length)*100}%"></i></div>
   <p class="q">${item.q}</p><div class="opts">${opts}</div>${fb}`;
 }
 
 // ---------- Aufgaben ----------
 function viewTask(aid,tid){
-  const a=A(aid), t=a.tasks.find(x=>x.id===tid);
+  const a=A(aid), t=TK(aid,tid);
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`;
   if(t.type==='steps') return head+viewSteps(aid,t);
   if(t.type==='summary') return head+viewSummary(aid,t);
@@ -161,6 +192,7 @@ function viewTask(aid,tid){
   if(t.type==='time') return head+viewTime(aid,t);
   if(t.type==='link') return head+viewLink(aid,t);
   if(t.type==='traits') return head+viewTraits(aid,t);
+  if(t.type==='cloze') return head+viewCloze(aid,t);
   return head;
 }
 function viewSteps(aid,t){
@@ -171,11 +203,11 @@ function viewSteps(aid,t){
   const pool = T.pool.filter(k=>!T.steps.includes(k)).map(k=>`<button class="card" data-act="step" data-arg="${k}">${t.items[k]}</button>`).join('');
   return izzy(t.izzy)+`<div class="prog">Deine Reihenfolge · ${T.steps.length} von ${t.items.length}</div><div class="cards" style="margin-bottom:16px">${placed||'<p class="muted">Tippe unten die Karte an, die zuerst passiert.</p>'}</div>
   ${T.stepFb}
-  <div class="row" style="margin-bottom:16px"><button class="btn ghost small" data-act="undoStep" ${T.steps.length?'':'disabled'}>Rückgängig</button><button class="btn" data-act="checkSteps" data-arg="${aid}:${t.id}" ${T.steps.length===t.items.length?'':'disabled'}>Prüfen</button></div>
+  <div class="row" style="margin-bottom:16px"><button class="btn ghost small" data-act="undoStep" ${T.steps.length?'':'disabled'}>Rückgängig</button><button class="btn ghost small" data-act="askHelp" data-arg="step:${aid}:${t.id}">Hilfekarte</button><button class="btn" data-act="checkSteps" data-arg="${aid}:${t.id}" ${T.steps.length===t.items.length?'':'disabled'}>Prüfen</button></div>
   <div class="cards">${pool}</div>`;
 }
 function viewSummary(aid,t){
-  const ts=TS(aid,t.id), steps=A(aid).tasks.find(x=>x.id===t.needs);
+  const ts=TS(aid,t.id), steps=TK(aid,t.needs);
   const checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Die wichtigsten Ereignisse in der richtigen Reihenfolge','Im Präsens geschrieben','Keine wörtliche Rede','Keine eigene Meinung'];
   if(!ts.checks) ts.checks=[];
   return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die 7 Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+
@@ -189,19 +221,20 @@ function viewClues(aid,t){
   const open = t.items.map((c,i)=>i).filter(i=>!ts.got.includes(i));
   if(!open.length) ts.done=true;
   const cards = open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t}</button>`).join('');
-  const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null?'disabled':''}>${chip(p)}</button>`).join('');
-  return izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · Indiz antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
+  const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null||(T.chipHide||[]).includes(p)?'disabled':''} ${(T.chipHide||[]).includes(p)?'style="opacity:.25"':''}>${chip(p)}</button>`).join('');
+  return (open.length?helpBtn(`chip:${aid}:clue:${t.id}`):'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · Indiz antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
 }
 function viewRels(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
   if(ts.done) return `<div class="fb ok">Alle Beziehungen geklärt.</div><button class="btn" data-act="go" data-arg="figs">Zur Figurenkonstellation</button>`;
   const item=t.items[ts.i];
-  if(!T.rorder || T.ri!==aid+t.id+ts.i){ T.rorder=shuffle(item.o.map((_,k)=>k)); T.ri=aid+t.id+ts.i; T.rwrong=[]; T.rsolved=false; }
-  const opts=T.rorder.map(k=>`<button class="opt ${T.rsolved&&k===0?'right':(T.rwrong.includes(k)?'wrong':'')}" ${T.rsolved||T.rwrong.includes(k)?'disabled':`data-act="relAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
+  if(!T.rorder || T.ri!==aid+t.id+ts.i){ T.rorder=shuffle(item.o.map((_,k)=>k)); T.ri=aid+t.id+ts.i; T.rwrong=[]; T.rsolved=false; T.hide=[]; T.helpNote=''; }
+  const opts=T.rorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.rsolved&&k===0?'right':(T.rwrong.includes(k)?'wrong':'')}" ${T.rsolved||T.rwrong.includes(k)?'disabled':`data-act="relAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
   let fb='';
   if(T.rsolved) fb=`<div class="fb ok"><b>Richtig.</b> Die Beziehung ist jetzt in der Figurenkonstellation.</div><button class="btn" data-act="relNext" data-arg="${aid}:${t.id}">Weiter</button>`;
   else if(T.rwrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> Lies ${item.p} noch einmal.</div>`;
-  return izzy(t.izzy)+`<div class="prog">Beziehung ${ts.i+1} von ${t.items.length}</div><div class="chips"><span class="chip">${chip(item.a)}</span><span class="chip">${chip(item.b)}</span></div><p class="q">${item.q}</p><div class="opts">${opts}</div>${fb}`;
+  if(T.helpNote&&!T.rsolved) fb+=helpNoteBox();
+  return (T.rsolved?'':helpBtn(`opt:${aid}:rel:${t.id}`))+izzy(t.izzy)+`<div class="prog">Beziehung ${ts.i+1} von ${t.items.length}</div><div class="chips"><span class="chip">${chip(item.a)}</span><span class="chip">${chip(item.b)}</span></div><p class="q">${item.q}</p><div class="opts">${opts}</div>${fb}`;
 }
 function viewBuildList(aid,t){
   const ts=TS(aid,t.id); if(!ts.built) ts.built=[];
@@ -225,20 +258,21 @@ function viewBuild(pid,aid,tid){
 function viewTime(aid,t){
   const ts=TS(aid,t.id);
   if(ts.done) return `<div class="fb ok">Eingeordnet.</div><button class="btn" data-act="go" data-arg="timeline">Zur Zeitleiste</button>`;
-  if(!T.torder || T.ti!==aid+t.id){ T.torder=shuffle(t.o.map((_,k)=>k)); T.ti=aid+t.id; T.twrong=[]; }
-  const opts=T.torder.map(k=>`<button class="opt ${T.twrong.includes(k)?'wrong':''}" ${T.twrong.includes(k)?'disabled':`data-act="timeAns" data-arg="${aid}:${t.id}:${k}"`}>${t.o[k]}</button>`).join('');
-  return izzy(t.izzy)+`<p class="q">${t.q}</p><div class="opts">${opts}</div>${T.twrong.length?`<div class="fb no"><b>Noch nicht.</b> Schau dir den Anfang des Kapitels noch einmal an (${t.p}).</div>`:''}`;
+  if(!T.torder || T.ti!==aid+t.id){ T.torder=shuffle(t.o.map((_,k)=>k)); T.ti=aid+t.id; T.twrong=[]; T.hide=[]; T.helpNote=''; }
+  const opts=T.torder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.twrong.includes(k)?'wrong':''}" ${T.twrong.includes(k)?'disabled':`data-act="timeAns" data-arg="${aid}:${t.id}:${k}"`}>${t.o[k]}</button>`).join('');
+  return helpBtn(`opt:${aid}:time:${t.id}`)+izzy(t.izzy)+`<p class="q">${t.q}</p><div class="opts">${opts}</div>${T.helpNote?helpNoteBox():''}${T.twrong.length?`<div class="fb no"><b>Noch nicht.</b> Schau dir den Anfang des Kapitels noch einmal an (${t.p}).</div>`:''}`;
 }
 function viewLink(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
   if(ts.done) return `<div class="fb ok">Alle Spuren verbunden. Du findest sie auf dem Indizienbrett.</div><div class="merk"><h3>Denk nach</h3><p>Was bedeuten diese Verbindungen? Notiere deine Vermutung in deiner Mappe.</p></div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`;
   const item=t.items[ts.i];
-  if(!T.lorder || T.li!==aid+t.id+ts.i){ T.lorder=shuffle(item.o.map((_,k)=>k)); T.li=aid+t.id+ts.i; T.lwrong=[]; T.lsolved=false; }
-  const opts=T.lorder.map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="linkAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
+  if(!T.lorder || T.li!==aid+t.id+ts.i){ T.lorder=shuffle(item.o.map((_,k)=>k)); T.li=aid+t.id+ts.i; T.lwrong=[]; T.lsolved=false; T.hide=[]; T.helpNote=''; }
+  const opts=T.lorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="linkAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
   let fb='';
   if(T.lsolved) fb=`<div class="fb ok"><b>Verbunden.</b> ${item.x}</div><button class="btn" data-act="linkNext" data-arg="${aid}:${t.id}">Weiter</button>`;
   else if(T.lwrong.length) fb=`<div class="fb no"><b>Passt nicht.</b> Lies die Spuren noch einmal genau. Welches Wort taucht in beiden auf?</div>`;
-  return izzy(t.izzy)+`<div class="prog">Verbindung ${ts.i+1} von ${t.items.length}</div><div class="panel"><div class="prog">Neue Spur (${item.src})</div><p class="q" style="margin:0">${item.q}</p></div><p>Welche frühere Spur passt dazu?</p><div class="opts">${opts}</div>${fb}`;
+  if(T.helpNote&&!T.lsolved) fb+=helpNoteBox();
+  return (T.lsolved?'':helpBtn(`opt:${aid}:link:${t.id}`))+izzy(t.izzy)+`<div class="prog">Verbindung ${ts.i+1} von ${t.items.length}</div><div class="panel"><div class="prog">Neue Spur (${item.src})</div><p class="q" style="margin:0">${item.q}</p></div><p>Welche frühere Spur passt dazu?</p><div class="opts">${opts}</div>${fb}`;
 }
 function viewTimeline(){
   const known=S.timeline.slice().sort((a,b)=>a.t-b.t);
@@ -252,13 +286,31 @@ function viewTraits(aid,t){
   const open=t.items.map((c,i)=>i).filter(i=>!ts.got.includes(i));
   if(!open.length){ ts.done=true; return `<div class="fb ok">Alle Textstellen zugeordnet.</div><button class="btn" data-act="go" data-arg="mappe">Zur Figurenmappe</button>`; }
   const cards=open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t} <span class="muted">(${t.items[i].p})</span></button>`).join('');
-  const cats=TRAIT_CATS.map(([k,l])=>`<button class="chip" style="padding-left:14px" data-act="assignTrait" data-arg="${aid}:${t.id}:${k}" ${T.clueSel==null?'disabled':''}>${l}</button>`).join('');
-  return `<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn ghost small" data-act="tipMerk" data-arg="char1">Tipp</button></div>`+izzy(t.izzy)+(T.clueFb||'')+`<div class="prog">1 · Textstelle antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Bereich antippen</div><div class="chips">${cats}</div>`;
+  const cats=TRAIT_CATS.map(([k,l])=>`<button class="chip" style="padding-left:14px" data-act="assignTrait" data-arg="${aid}:${t.id}:${k}" ${T.clueSel==null||(T.chipHide||[]).includes(k)?'disabled':''} ${(T.chipHide||[]).includes(k)?'style="opacity:.25;padding-left:14px"':''}>${l}</button>`).join('');
+  return `<div class="row" style="justify-content:flex-end;margin-bottom:10px;gap:10px"><button class="btn ghost small" data-act="askHelp" data-arg="chip:${aid}:trait:${t.id}">Hilfekarte</button><button class="btn ghost small" data-act="tipMerk" data-arg="char1">Tipp</button></div>`+izzy(t.izzy)+(T.clueFb||'')+`<div class="prog">1 · Textstelle antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Bereich antippen</div><div class="chips">${cats}</div>`;
 }
 function viewMappe(){
   const ps=Object.keys(S.traits);
   const blocks=ps.map(p=>`<div class="panel"><h2 style="display:flex;align-items:center;gap:10px"><span style="width:48px;height:48px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h2><div class="grid">${TRAIT_CATS.map(([k,l])=>{ const list=(S.traits[p][k]||[]); return `<div class="tile" style="min-height:0"><span class="t">${l}</span>${list.length?list.map(x=>`<span>${x.t} <span class="muted">(${x.p})</span></span>`).join(''):'<span class="s">Noch nichts gesammelt</span>'}</div>`; }).join('')}</div></div>`).join('');
   return topBar()+back('hub','Alle Akten')+`<h1>Figurenmappen</h1><p class="muted">Hier sammelst du Belege für eine Charakterisierung.</p>${blocks||'<p class="muted">Noch keine Figurenmappe angelegt.</p>'}`;
+}
+
+function helpBtn(arg){ return `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost small" data-act="askHelp" data-arg="${arg}">Hilfekarte</button></div>`; }
+function helpNoteBox(){ return `<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a">${T.helpNote}</div>`; }
+function viewCloze(aid,t){
+  const ts=TS(aid,t.id), c=t.cloze;
+  if(T.czFor!==aid+t.id){ T.cz={sel:c.gaps.map(()=>-1), pool:shuffle(c.gaps), wrong:[], ok:false}; T.czFor=aid+t.id; }
+  const z=T.cz, parts=c.text.split(/\{(\d+)\}/);
+  const full=parts.map((x,i)=>i%2? `<b>${c.gaps[+x]}</b>` : x).join('');
+  if(ts.done) return `<div class="panel" style="font-size:20px;line-height:1.7">${full}</div><div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>`;
+  if(z.ok) return `<div class="fb ok"><b>Richtig!</b> Alle Lücken stimmen.</div><div class="panel" style="font-size:20px;line-height:1.7">${full}</div>`+izzy('Schreibe diesen Text jetzt auf dein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.')+`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">Inhaltsangabe fertig</button>`;
+  const html=parts.map((x,i)=>{ if(!(i%2)) return x; const g=+x; const w=z.sel[g]<0?'antippen':z.pool[z.sel[g]]; return `<button class="gap ${z.wrong.includes(g)?'bad':''} ${z.sel[g]<0?'empty':''}" data-act="gapTap" data-arg="${g}">${w}</button>`; }).join('');
+  return izzy('Tippe auf eine Lücke, bis das richtige Wort dasteht.')+`<div class="panel" style="font-size:20px;line-height:2.3">${html}</div>${z.wrong.length?`<div class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht. Tippe sie weiter an.</div>`:''}<button class="btn" data-act="checkCloze" data-arg="${aid}:${t.id}" ${z.sel.includes(-1)?'disabled':''}>Prüfen</button>`;
+}
+function viewKurz(aid){
+  const a=A(aid), av=LEVELS[aid].av;
+  if(!T.wk) T.wk=[];
+  return topBar()+back('akte:'+aid,a.title)+`<h1>Kurzfassung · ${a.sub}</h1><div class="panel" style="font-size:21px;line-height:1.6"><ol style="margin:0;padding-left:26px">${av.kurz.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ol></div><h3>Wortkarten</h3><p class="muted">Tippe auf ein Wort.</p><div class="cards" style="margin-bottom:18px">${av.words.map(([w,e],i)=>`<button class="card" data-act="wk" data-arg="${i}"><b>${w}</b>${T.wk.includes(i)?`<br><span class="muted">${e}</span>`:''}</button>`).join('')}</div><button class="btn" data-act="kurzDone" data-arg="${aid}">Ich habe die Kurzfassung gelesen</button>`;
 }
 function viewAvatars(){
   const b=buildable();
@@ -296,14 +348,15 @@ const ACT = {
   redoQuiz(aid){ T.practice=true; T.pi=0; T.merkSeen=aid; T.order=null; V='quiz:'+aid; render(); },
   answer(arg){
     const [aid,k]=arg.split(':'); const q=AS(aid).quiz;
-    if(+k===0){ T.solved=true; if(!T.practice){ q.score += T.tries===0?2:(T.tries===1?1:0); save(); } }
+    if(+k===0){ T.solved=true; }
     else { T.tries++; T.wrong.push(+k); if(!T.practice){ q.fails++; save(); } }
     render();
   },
   nextQ(aid){
     const a=A(aid), q=AS(aid).quiz;
-    if(T.practice){ T.pi++; if(T.pi>=a.quiz.length){ T.practice=false; V='akte:'+aid; } render(); return; }
-    q.i++; if(q.i>=a.quiz.length){ q.done=true; T.quizEnd=true; } save(); render();
+    const QS=quizItems(a);
+    if(T.practice){ T.pi++; if(T.pi>=QS.length){ T.practice=false; V='akte:'+aid; } render(); return; }
+    q.i++; if(q.i>=QS.length){ q.done=true; T.quizEnd=true; } save(); render();
   },
   step(k){ T.steps.push(+k); T.stepFb=''; render(); },
   unstep(n){ T.steps.splice(+n,1); T.stepFb=''; render(); },
@@ -317,42 +370,75 @@ const ACT = {
   },
   tick(arg){ const [aid,tid,i]=arg.split(':'); const ts=TS(aid,tid); const n=+i; ts.checks = ts.checks.includes(n)?ts.checks.filter(x=>x!==n):[...ts.checks,n]; save(); render(); },
   summaryDone(arg){ const [aid,tid]=arg.split(':'); TS(aid,tid).done=true; save(); render(); },
-  pickClue(i){ T.clueSel=+i; T.clueFb=''; render(); },
+  pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){
-    const [aid,tid,p]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid), item=t.items[T.clueSel];
-    if(item.a===p){ ts.got.push(T.clueSel); (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>Gesichert:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; if(ts.got.length===t.items.length) ts.done=true; }
+    const [aid,tid,p]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
+    if(item.a===p){ ts.got.push(T.clueSel); (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>Gesichert:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
     else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Lies ${item.p} noch einmal. Wer ist hier gemeint?</div>`; }
     save(); render();
   },
   relAns(arg){
-    const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid), item=A(aid).tasks.find(x=>x.id===tid).items[ts.i];
+    const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid), item=TK(aid,tid).items[ts.i];
     if(+k===0){ T.rsolved=true; if(!S.rels.find(r=>r.a===item.a&&r.b===item.b)) S.rels.push({a:item.a,b:item.b,c:item.c,l:item.l}); }
     else { T.rwrong.push(+k); ts.fails++; }
     save(); render();
   },
-  relNext(arg){ const [aid,tid]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  relNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
   timeAns(arg){
-    const [aid,tid,k]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid);
+    const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid);
     if(+k===0){ ts.done=true; if(!S.timeline.find(e=>e.kap===t.kap)) S.timeline.push({kap:t.kap,label:t.label,when:t.when,t:t.t}); }
     else { T.twrong.push(+k); ts.fails++; }
     save(); render();
   },
   linkAns(arg){
-    const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid), item=A(aid).tasks.find(x=>x.id===tid).items[ts.i];
+    const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid), item=TK(aid,tid).items[ts.i];
     if(+k===0){ T.lsolved=true; if(!S.links.find(l=>l.a===item.q)) S.links.push({a:item.q,b:item.o[0]}); }
     else { T.lwrong.push(+k); ts.fails++; }
     save(); render();
   },
-  linkNext(arg){ const [aid,tid]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
   traitMerkOk(k){ T.traitMerk=k; render(); },
   tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
   assignTrait(arg){
-    const [aid,tid,k]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid), item=t.items[T.clueSel];
+    const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
     const lbl=TRAIT_CATS.find(c=>c[0]===item.a)[1];
-    if(item.a===k){ ts.got.push(T.clueSel); const m=(S.traits[t.person]=S.traits[t.person]||{}); (m[k]=m[k]||[]).push({t:item.t,p:item.p}); T.clueFb=`<div class="fb ok"><b>Richtig:</b> ${item.t} → ${lbl}</div>`; T.clueSel=null; if(ts.got.length===t.items.length) ts.done=true; }
+    if(item.a===k){ ts.got.push(T.clueSel); const m=(S.traits[t.person]=S.traits[t.person]||{}); (m[k]=m[k]||[]).push({t:item.t,p:item.p}); T.clueFb=`<div class="fb ok"><b>Richtig:</b> ${item.t} → ${lbl}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
     else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Schau in den Merkkasten (Tipp): Zu welchem Bereich gehört diese Textstelle?</div>`; }
     save(); render();
   },
+  askHelp(arg){
+    if(level()==='regel'){ T.modal=`<div class="modal"><div class="panel"><h2>Hilfekarte</h2><p>Bist du dir sicher, dass du die Hilfe in Anspruch nehmen möchtest?</p><div class="row"><button class="btn" data-act="doHelp" data-arg="${arg}">Ja, Hilfe zeigen</button><button class="btn ghost" data-act="closeModal">Nein, ich versuche es allein</button></div></div></div>`; render(); return; }
+    ACT.doHelp(arg);
+  },
+  doHelp(arg){
+    T.modal='';
+    const [kind,aid,ctx,tid]=arg.split(':');
+    if(kind==='opt'){
+      let order,wrong,p;
+      if(ctx==='quiz'){ const QS=quizItems(A(aid)), q=AS(aid).quiz, i=Math.min(T.practice?T.pi:q.i,QS.length-1); order=T.order; wrong=T.wrong; p=QS[i].p; }
+      else { const t=TK(aid,tid), ts=TS(aid,tid);
+        if(ctx==='rel'){ order=T.rorder; wrong=T.rwrong; p=t.items[ts.i].p; }
+        if(ctx==='time'){ order=T.torder; wrong=T.twrong; p=t.p; }
+        if(ctx==='link'){ order=T.lorder; wrong=T.lwrong; p=null; } }
+      T.hide=T.hide||[];
+      const cand=order.filter(k=>k!==0 && !wrong.includes(k) && !T.hide.includes(k));
+      if(cand.length>1) T.hide.push(cand[Math.floor(Math.random()*cand.length)]);
+      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Welches Wort taucht in beiden auf?'}`;
+    }
+    if(kind==='step'){ const tidd=ctx; let n=0; while(n<T.steps.length && T.steps[n]===n) n++; T.steps=T.steps.slice(0,n); T.steps.push(n); T.stepFb=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Schritt ${n+1} liegt jetzt richtig.</div>`; logHelp(aid,'steps:'+tidd); render(); return; }
+    if(kind==='chip'){
+      const t=TK(aid,tid), ts=TS(aid,tid);
+      if(T.clueSel==null){ const open=t.items.map((_,i)=>i).filter(i=>!(ts.got||[]).includes(i)); T.clueSel=open[0]; }
+      const right=t.items[T.clueSel].a, all= ctx==='trait'? TRAIT_CATS.map(c=>c[0]) : t.persons;
+      const others=shuffle(all.filter(x=>x!==right)); T.chipHide=others.slice(1);
+      T.clueFb=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Nur noch zwei Möglichkeiten sind übrig. Lies noch einmal ${t.items[T.clueSel].p}.</div>`;
+    }
+    logHelp(aid, ctx+(tid?':'+tid:'')); render();
+  },
+  gapTap(i){ const z=T.cz, g=+i; z.sel[g]=(z.sel[g]+1)%z.pool.length; z.wrong=z.wrong.filter(x=>x!==g); render(); },
+  checkCloze(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), z=T.cz, ts=TS(aid,tid); z.wrong=t.cloze.gaps.map((g,i)=>z.pool[z.sel[i]]===g?-1:i).filter(i=>i>=0); if(!z.wrong.length) z.ok=true; else { ts.fails++; save(); } render(); },
+  wk(i){ const n=+i; T.wk=T.wk.includes(n)?T.wk.filter(x=>x!==n):[...T.wk,n]; render(); },
+  kurzDone(aid){ AS(aid).kurz=true; save(); V='akte:'+aid; render(); },
   setAv(arg){ const [g,k]=arg.split(':'); T.draft[g]=k; T.buildFb=''; render(); },
   finishAv(arg){
     const [pid,aid,tid]=arg.split(':'); const r=AV_REQ[pid];
@@ -360,7 +446,7 @@ const ACT = {
     const ts = aid ? TS(aid,tid) : null;
     if(wrong.length){ if(ts){ ts.fails++; save(); } T.buildFb=`<div class="fb no"><b>Noch nicht ganz.</b> Lies ${r.p} noch einmal:<ul style="margin:6px 0 0;padding-left:22px">${wrong.map(g=>`<li>${r.hint[g]}</li>`).join('')}</ul></div>`; render(); return; }
     S.avatars[pid]=Object.assign({},T.draft);
-    if(ts){ if(!ts.built) ts.built=[]; if(!ts.built.includes(pid)) ts.built.push(pid); const t=A(aid).tasks.find(x=>x.id===tid); if(t.persons.every(p=>ts.built.includes(p))) ts.done=true; }
+    if(ts){ if(!ts.built) ts.built=[]; if(!ts.built.includes(pid)) ts.built.push(pid); const t=TK(aid,tid); if(t.persons.every(p=>ts.built.includes(p))) ts.done=true; }
     save(); T.draftFor=null; V = aid?`task:${aid}:${tid}`:'avatars'; render();
   },
   figInfo(p){

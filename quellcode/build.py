@@ -17,6 +17,7 @@ html = f"""<!doctype html>
 <div id="app"></div>
 <script>
 {(src/'data.js').read_text()}
+{(src/'levels.js').read_text()}
 {(src/'app.js').read_text()}
 </script>
 </body>
