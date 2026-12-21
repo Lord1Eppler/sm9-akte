@@ -25,6 +25,23 @@ const HOWTO = [
   'Inhaltsangaben und Schreibaufträge schreibst du auf Papier. Sie kommen in deine Mappe.'
 ];
 
+
+const MERK_PERSPEKTIVE = {title:'Merkkasten: Erzählperspektiven', items:[
+    '<b>Ich-Erzähler:</b> Eine Figur erzählt selbst. <em>Ich rücke das Armband zurecht.</em> (Kapitel 1, Izzy) Wir wissen nur, was diese Figur sieht, denkt und fühlt.',
+    '<b>Er/Sie-Erzähler:</b> Jemand von außen erzählt über die Figuren. <em>Kassidy und Izzy saßen im Heimkino.</em> (Kapitel 2) Der Erzähler ist keine Figur in der Geschichte.',
+    '<b>So erkennst du es:</b> Steht in den Sätzen ohne wörtliche Rede <em>ich</em>, ist es ein Ich-Erzähler. Steht dort <em>er</em> oder <em>sie</em> und ein Name, ist es ein Er/Sie-Erzähler.',
+    '<b>Achtung:</b> In diesem Buch wechselt die Erzählperspektive. Achte bei jedem Kapitel darauf!']};
+const MERK_CHARAKTER1 = {title:'Merkkasten: Die Charakterisierung (Teil 1)', items:[
+    'Eine Charakterisierung stellt eine Figur vor: wie sie aussieht, wie sie ist und warum sie so handelt. Du sammelst dafür Angaben zu diesen Bereichen:',
+    '<b>1. Äußere Merkmale:</b> Name, Alter, Geschlecht, Aussehen (Körper, Gesicht, Haare), Kleidung',
+    '<b>2. Lebensumstände:</b> Herkunft, Wohnort, Familie, Freunde, Schule oder Beruf, soziale Lage',
+    '<b>3. Innere Merkmale:</b> Eigenschaften (z. B. mutig, schüchtern), Gefühle, Gedanken, Wünsche, Ängste',
+    '<b>4. Verhalten:</b> Wie handelt die Figur? Wie spricht sie? Wie reagiert sie in schwierigen Situationen?',
+    '<b>5. Beziehungen:</b> Wie verhält sich die Figur zu anderen? Wie sehen andere Figuren sie?',
+    '<b>6. Entwicklung:</b> Verändert sich die Figur im Laufe der Handlung? Wodurch?',
+    '<b>Tipp:</b> Nicht alles steht direkt im Text. <b>Direkt</b> = der Erzähler oder eine Figur sagt es (<em>Marlowe hat dunkle Locken.</em>). <b>Indirekt</b> = du schließt es aus dem Verhalten oder der Sprache der Figur.']};
+const TRAIT_CATS = [['aussen','Äußere Merkmale'],['leben','Lebensumstände'],['innen','Innere Merkmale'],['verhalten','Verhalten'],['bez','Beziehungen'],['entw','Entwicklung']];
+
 // Antwortmöglichkeiten: die ERSTE ist immer richtig (wird beim Anzeigen gemischt).
 const AKTEN = [
  {id:'a0', title:'Akte 0', sub:'Prolog', pages:'S. 7–8', persons:['unbekannt','blaine','kassidy'],
@@ -117,11 +134,7 @@ const AKTEN = [
  {id:'a2', title:'Akte 2', sub:'Kapitel 2', pages:'S. 19–29', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
   izzy:['Jetzt springt die Geschichte zurück. Drei Tage vor der Fahrt mit der Yacht.','Und diesmal erzähle nicht ich.'],
   merk:[
-   {title:'Merkkasten: Erzählperspektiven', items:[
-    '<b>Ich-Erzähler:</b> Eine Figur erzählt selbst. <em>Ich rücke das Armband zurecht.</em> (Kapitel 1, Izzy) Wir wissen nur, was diese Figur sieht, denkt und fühlt.',
-    '<b>Er/Sie-Erzähler:</b> Jemand von außen erzählt über die Figuren. <em>Kassidy und Izzy saßen im Heimkino.</em> (Kapitel 2) Der Erzähler ist keine Figur in der Geschichte.',
-    '<b>So erkennst du es:</b> Steht in den Sätzen ohne wörtliche Rede <em>ich</em>, ist es ein Ich-Erzähler. Steht dort <em>er</em> oder <em>sie</em> und ein Name, ist es ein Er/Sie-Erzähler.',
-    '<b>Achtung:</b> In diesem Buch wechselt die Erzählperspektive. Achte bei jedem Kapitel darauf!']},
+   MERK_PERSPEKTIVE,
    {title:'Merkkasten: Zeitsprung', items:[
     'Über Kapitel 2 steht: <em>Kassidys Haus – Vor drei Tagen</em>.',
     'Die Handlung springt also <b>zurück</b>. Das nennt man <b>Rückblende</b>.',
@@ -179,6 +192,66 @@ const AKTEN = [
     items:[
      {a:'izzy', b:'marlowe', q:'Was fühlt Izzy für Marlowe?', o:['Sie ist heimlich in ihn verliebt.','Sie sind Geschwister.','Sie sind Feinde.'], c:'n', l:'heimlich verliebt', p:'S. 23'},
      {a:'kassidy', b:'marlowe', q:'Wie steht Kassidy zu Marlowe?', o:['Sie mag ihn nicht.','Sie ist in ihn verliebt.','Er ist ihr Bruder.'], c:'n', l:'mag ihn nicht', p:'S. 24'}
+    ]}
+  ]},
+ {id:'a3', title:'Akte 3', sub:'Kapitel 3', pages:'S. 30–37', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Wir sind da. Sparrow Island. Ashwood Manor.','Und ich habe meinen Rucksack immer noch fest im Griff.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 3?', o:['Izzy in der Ich-Form','Ein Er/Sie-Erzähler','Kassidy in der Ich-Form'], p:'S. 30', x:'Hier steht wieder „ich“: Izzy erzählt selbst, im Präsens.'},
+   {q:'Was macht Blaine am Steg?', o:['Er reißt an Izzys Rucksack, und sie fällt hin.','Er schubst Kassidy ins Wasser.','Er wirft Izzys Handy weg.'], p:'S. 30', x:'Blaine ruft „Bumerang!“ und reißt an Izzys Rucksack. Izzy fällt auf den Steg.'},
+   {q:'Warum war Blaines Vater nicht bei der Abschlussfeier?', o:['Er sucht in Europa neue Basketballtalente.','Er war krank.','Er hatte Streit mit Blaine.'], p:'S. 31', x:'Kassidy sagt: Blaines Dad war zu beschäftigt, in Europa Basketballtalente zu suchen.'},
+   {q:'Was machen Chloe und Ellison am Steg?', o:['Sie schauen durch ein Fernglas.','Sie streiten sich.','Sie machen Fotos.'], p:'S. 30', x:'Chloe und Ellison betrachten irgendetwas durch ein Fernglas.'},
+   {q:'Womit fährt die Gruppe zum Haus?', o:['Mit zwei alten Rolls-Royce wie aus Izzys Lieblingsfilm','Mit Fahrrädern','Mit einem Bus'], p:'S. 32', x:'Vor der Station stehen zwei Rolls-Royce Silver Ghosts aus „The Secret of the Ruby Dagger“.'},
+   {q:'Mit wem sitzt Izzy im Auto?', o:['Mit Chloe und Marlowe','Mit Kassidy und Blaine','Allein'], p:'S. 32–33', x:'Kassidy fährt mit Blaine, Fergus und Ellison. Izzy setzt sich zu Chloe und Marlowe.'},
+   {q:'Welches Buch liest Marlowe?', o:['„Anna Karenina“','„The Secret of the Ruby Dagger“','Ein Schulbuch'], p:'S. 33', x:'Chloe liest den goldgeprägten Titel: „Anna Karenina“.'},
+   {q:'Was möchte Kassidy werden?', o:['Kostümdesignerin','Ärztin','Schauspielerin'], p:'S. 33', x:'Izzy erzählt: Kassidy liebt das Jazzzeitalter und will Kostümdesignerin werden.'},
+   {q:'Was weiß Izzy über Chloe?', o:['Sie ist Klassenbeste und spielt Lacrosse.','Sie ist Kassidys Cousine.','Sie wohnt neben Izzy.'], p:'S. 34', x:'Chloe ist seit dem ersten Jahr Klassenbeste, spielt Lacrosse, und ihre Mutter arbeitet bei einer Investmentfirma.'},
+   {q:'Was fällt aus Chloes Handtasche?', o:['Eine kleine rote Ampulle ohne Etikett','Ein Messer','Ein Brief'], p:'S. 34', x:'Neben Lippenstift und Portemonnaie rollt eine kleine rote Ampulle ohne Etikett heraus.'},
+   {q:'Warum kennt Marlowe das Haus schon von innen?', o:['Seine Mutter sitzt mit Mrs Logan im Museumsvorstand. Er hat eine Privattour bekommen.','Er hat dort als Kind gewohnt.','Er hat dort in den Ferien gearbeitet.'], p:'S. 35–36', x:'Die Eigentümerin hat Marlowe und seiner Mutter eine Privattour gegeben.'},
+   {q:'Warum fühlt Izzy sich fehl am Platz?', o:['Die Angestellten erinnern sie an ihre Eltern. Ihre Familie hat wenig Geld.','Das Haus ist ihr zu kalt.','Sie hat Streit mit Kassidy.'], p:'S. 36', x:'Die Angestellten sehen aus wie Izzys Eltern. Ihre Freunde reisen um die Welt, Izzys Familie war nur einmal im Urlaub.'},
+   {q:'Woher kommt Izzy?', o:['Aus Harker','Aus Boston','Aus Bar Harbor'], p:'S. 36', x:'Die Vorfreude ist Izzy „von Harker bis nach Sparrow Island“ gefolgt.'},
+   {q:'Richtig oder falsch? Izzys Familie war schon oft im Urlaub.', o:['Falsch','Richtig'], p:'S. 36', x:'Falsch: Die Familie war nur einmal im Urlaub, und dann wurde Caye krank.'},
+   {q:'Warum gibt Izzy ihren Rucksack nicht ab?', o:['Niemand darf das Messer sehen.','Der Rucksack ist ihr zu schwer.','Sie will dem Kofferträger kein Trinkgeld geben.'], p:'S. 37', x:'Izzy denkt: „Niemand darf das Messer sehen.“'}
+  ],
+  tasks:[
+   {type:'time', id:'z3', title:'Zeitleiste', izzy:'Wann kommen wir an? Denk an die Fahrt mit der Yacht.',
+    q:'Wann spielt Kapitel 3?', o:['Am selben Tag wie Kapitel 1, direkt danach','Drei Tage vor Kapitel 1','Eine Woche nach Kapitel 1'], p:'S. 30',
+    kap:'Kapitel 3', label:'Ankunft auf Sparrow Island und Fahrt zum Ashwood Manor.', when:'Tag 0', t:0.5},
+   {type:'steps', id:'s3', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:[
+     'Blaine reißt an Izzys Rucksack, und Izzy fällt hin.',
+     'Kassidy erklärt, warum es auf der Insel eine Fährstation gibt.',
+     'Vor der Station warten zwei alte Rolls-Royce aus Izzys Lieblingsfilm.',
+     'Im Auto unterhält sich Izzy mit Chloe und Marlowe.',
+     'Aus Chloes Tasche fällt eine kleine rote Ampulle.',
+     'Die Gruppe kommt am Ashwood Manor an.',
+     'Izzy gibt ihren Rucksack nicht ab: Niemand darf das Messer sehen.'
+    ]},
+   {type:'summary', id:'w3', title:'Inhaltsangabe schreiben', needs:'s3'},
+   {type:'clues', id:'c3', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat eine kleine rote Ampulle ohne Etikett und reißt sie Izzy aus der Hand', a:'chloe', p:'S. 34'},
+     {t:'Piesackt Izzy ständig, seit sie Streit hatten', a:'blaine', p:'S. 31'},
+     {t:'Kennt das Haus schon von innen', a:'marlowe', p:'S. 35'},
+     {t:'„Ich habe nur einen Versuch. Ich habe nur eine Chance.“', a:'izzy', p:'S. 37'}
+    ]},
+   {type:'link', id:'l3', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 3, S. 37', q:'Izzy denkt: „Ich habe nur eine Chance.“', o:['Kapitel 2: Für Izzy ist die Woche „die Lösung“ – wenn sie den Mut hat.','Kapitel 1: Ellison trainiert für Olympia.','Kapitel 2: Kassidys Eltern streiten.'], x:'In beiden Spuren plant Izzy etwas für diese Woche.'},
+     {src:'Kapitel 3, S. 31', q:'Izzy und Blaine hatten Streit. Seitdem piesackt er sie.', o:['Kapitel 1: Blaine schaut Izzy schuldbewusst an.','Kapitel 1: Fergus bringt Sektgläser.','Prolog: Das „Ich“ hält ein Messer mit goldener Klinge.'], x:'Beide Spuren zeigen: Zwischen Izzy und Blaine stimmt etwas nicht.'}
+    ]},
+   {type:'traits', id:'f3', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Jetzt geht es um mich. Ordne jede Textstelle einem Bereich der Charakterisierung zu.',
+    items:[
+     {t:'Hat lange Locken', a:'aussen', p:'S. 11'},
+     {t:'Wohnt mit Mutter und Schwester in einer kleinen Wohnung am Stadtrand', a:'leben', p:'S. 26'},
+     {t:'Ihre Familie hat wenig Geld und streitet mit Krankenhäusern um Kosten', a:'leben', p:'S. 36–37'},
+     {t:'Wünscht sich ein eigenes Zimmer und will aufs College', a:'innen', p:'S. 29'},
+     {t:'Hat Angst und fühlt sich fehl am Platz', a:'innen', p:'S. 36'},
+     {t:'Antwortet ihrer Mutter auf Englisch, obwohl die Mutter Spanisch fragt', a:'verhalten', p:'S. 26'},
+     {t:'Gibt ihren Rucksack nicht aus der Hand', a:'verhalten', p:'S. 37'},
+     {t:'Kassidy ist ihre beste Freundin', a:'bez', p:'S. 23'}
     ]}
   ]}
 ];

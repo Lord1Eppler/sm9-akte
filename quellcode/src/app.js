@@ -10,8 +10,8 @@ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; 
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], updated:null}; }
-function fixState(st){ ['akten','avatars','clues'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
+function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, updated:null}; }
+function fixState(st){ ['akten','avatars','clues','traits'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
 function save(){ S.updated = new Date().toISOString(); lsSet(KEY+S.code, JSON.stringify(S)); lsSet(KEY+'last', S.code); sync(); }
 function sync(){
   if(!SYNC_URL) return;
@@ -84,6 +84,7 @@ function render(){
   else if(v==='figs') h=viewFigs();
   else if(v==='avatars') h=viewAvatars();
   else if(v==='timeline') h=viewTimeline();
+  else if(v==='mappe') h=viewMappe();
   app().innerHTML = h + (T.modal||'');
   window.scrollTo(0,0);
 }
@@ -111,6 +112,7 @@ function viewHub(){
   const ex = `<button class="tile" data-act="go" data-arg="board"><span class="t">Indizienbrett</span><span class="s">${Object.values(S.clues).reduce((n,l)=>n+l.length,0)} Indizien gesichert</span></button>
   <button class="tile" data-act="go" data-arg="figs"><span class="t">Figurenkonstellation</span><span class="s">${S.rels.length} Beziehungen bekannt</span></button>
   <button class="tile" data-act="go" data-arg="timeline"><span class="t">Zeitleiste</span><span class="s">${S.timeline.length} Kapitel eingeordnet</span></button>
+  <button class="tile" data-act="go" data-arg="mappe"><span class="t">Figurenmappen</span><span class="s">${Object.keys(S.traits).length} Figuren angelegt</span></button>
   <button class="tile" data-act="go" data-arg="avatars"><span class="t">Avatar-Baukasten</span><span class="s">${Object.keys(S.avatars).length} Personen gebaut</span></button>`;
   return topBar()+`<h2>Akten</h2><div class="grid" style="margin-bottom:26px">${tiles}</div><h2>Ermittlung</h2><div class="grid">${ex}</div>`;
 }
@@ -131,6 +133,7 @@ function viewQuiz(aid){
   const a=A(aid), q=AS(aid).quiz;
   if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+`<div class="fb ok">Lesecheck geschafft: ${q.score} von ${a.quiz.length*2} Punkten. Fehlversuche: ${q.fails}.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
   if(T.quizEnd){ return topBar()+`<h2>Lesecheck geschafft</h2><div class="fb ok">${q.score} von ${a.quiz.length*2} Punkten. ${a.title} ist jetzt offen.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Zu den Aufgaben</button>`; }
+  if(a.merkRepeat && T.merkSeen!==aid) T.merkSeen=aid;
   if(!T.merkSeen || T.merkSeen!==aid) return topBar()+back('akte:'+aid,a.title)+merkBox(a.merk)+`<button class="btn" data-act="merkOk" data-arg="${aid}">Verstanden – los geht's</button>`;
   const i=T.practice?T.pi:q.i, item=a.quiz[i];
   if(!T.order || T.oi!==aid+i){ T.order=shuffle(item.o.map((_,k)=>k)); T.oi=aid+i; T.tries=0; T.wrong=[]; T.solved=false; }
@@ -157,6 +160,7 @@ function viewTask(aid,tid){
   if(t.type==='build') return head+viewBuildList(aid,t);
   if(t.type==='time') return head+viewTime(aid,t);
   if(t.type==='link') return head+viewLink(aid,t);
+  if(t.type==='traits') return head+viewTraits(aid,t);
   return head;
 }
 function viewSteps(aid,t){
@@ -240,6 +244,21 @@ function viewTimeline(){
   const known=S.timeline.slice().sort((a,b)=>a.t-b.t);
   const rows=known.map(e=>`<div class="card placed"><span class="num" style="width:auto;padding:0 10px;border-radius:14px;flex:0 0 auto">${e.when}</span><span><b>${e.kap}</b><br>${e.label}</span></div>`).join('');
   return topBar()+back('hub','Alle Akten')+`<h1>Zeitleiste</h1><p class="muted">Von früh nach spät. Tag 0 ist die Fahrt mit der Yacht nach Sparrow Island.</p><div class="cards">${rows||'<p class="muted">Noch nichts eingeordnet.</p>'}</div>`;
+}
+
+function viewTraits(aid,t){
+  const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
+  if(T.traitMerk!==aid+t.id && !ts.got.length) return merkBox(MERK_CHARAKTER1)+`<button class="btn" data-act="traitMerkOk" data-arg="${aid+t.id}">Verstanden – los geht's</button>`;
+  const open=t.items.map((c,i)=>i).filter(i=>!ts.got.includes(i));
+  if(!open.length){ ts.done=true; return `<div class="fb ok">Alle Textstellen zugeordnet.</div><button class="btn" data-act="go" data-arg="mappe">Zur Figurenmappe</button>`; }
+  const cards=open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t} <span class="muted">(${t.items[i].p})</span></button>`).join('');
+  const cats=TRAIT_CATS.map(([k,l])=>`<button class="chip" style="padding-left:14px" data-act="assignTrait" data-arg="${aid}:${t.id}:${k}" ${T.clueSel==null?'disabled':''}>${l}</button>`).join('');
+  return `<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn ghost small" data-act="tipMerk" data-arg="char1">Tipp</button></div>`+izzy(t.izzy)+(T.clueFb||'')+`<div class="prog">1 · Textstelle antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Bereich antippen</div><div class="chips">${cats}</div>`;
+}
+function viewMappe(){
+  const ps=Object.keys(S.traits);
+  const blocks=ps.map(p=>`<div class="panel"><h2 style="display:flex;align-items:center;gap:10px"><span style="width:48px;height:48px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h2><div class="grid">${TRAIT_CATS.map(([k,l])=>{ const list=(S.traits[p][k]||[]); return `<div class="tile" style="min-height:0"><span class="t">${l}</span>${list.length?list.map(x=>`<span>${x.t} <span class="muted">(${x.p})</span></span>`).join(''):'<span class="s">Noch nichts gesammelt</span>'}</div>`; }).join('')}</div></div>`).join('');
+  return topBar()+back('hub','Alle Akten')+`<h1>Figurenmappen</h1><p class="muted">Hier sammelst du Belege für eine Charakterisierung.</p>${blocks||'<p class="muted">Noch keine Figurenmappe angelegt.</p>'}`;
 }
 function viewAvatars(){
   const b=buildable();
@@ -325,6 +344,15 @@ const ACT = {
     save(); render();
   },
   linkNext(arg){ const [aid,tid]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  traitMerkOk(k){ T.traitMerk=k; render(); },
+  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
+  assignTrait(arg){
+    const [aid,tid,k]=arg.split(':'); const t=A(aid).tasks.find(x=>x.id===tid), ts=TS(aid,tid), item=t.items[T.clueSel];
+    const lbl=TRAIT_CATS.find(c=>c[0]===item.a)[1];
+    if(item.a===k){ ts.got.push(T.clueSel); const m=(S.traits[t.person]=S.traits[t.person]||{}); (m[k]=m[k]||[]).push({t:item.t,p:item.p}); T.clueFb=`<div class="fb ok"><b>Richtig:</b> ${item.t} → ${lbl}</div>`; T.clueSel=null; if(ts.got.length===t.items.length) ts.done=true; }
+    else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Schau in den Merkkasten (Tipp): Zu welchem Bereich gehört diese Textstelle?</div>`; }
+    save(); render();
+  },
   setAv(arg){ const [g,k]=arg.split(':'); T.draft[g]=k; T.buildFb=''; render(); },
   finishAv(arg){
     const [pid,aid,tid]=arg.split(':'); const r=AV_REQ[pid];
