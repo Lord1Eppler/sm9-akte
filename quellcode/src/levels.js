@@ -80,5 +80,69 @@ const LEVELS = {
     {q:'Wie heißt Izzys Schwester? Schau auf Seite 44 nach.', o:['Caye','Cara','Chloe'], x:'Izzy schreibt: „Sag Caye, dass ich sie ♥.“'},
     {q:'Welche Farbe hat das Kleid? Schau auf Seite 49 nach.', o:['grün','rot','blau'], x:'Das Kleid ist smaragdgrün.'}
    ]}
+ },
+ a5:{
+  f:{quiz:[0,1,3,5,6,7,9,11], steps:[0,2,3,4,6], clues:[0,2,3], links:[0],
+     cloze:{text:'In Kapitel 5 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung drei Monate {0}. Erzählt wird aus der Sicht von {1}. Blaine verrät, dass Fergus in {2} verliebt ist. Fergus ist wütend, weil seine Freunde ihn {3}. Um Druck abzubauen, zerschlägt er heimlich alte {4}.',
+            gaps:['zurück','Fergus','Ellison','ausschließen','Fliesen']}},
+  av:{
+   clues:[{t:'Er ist in Ellison verliebt.', a:'fergus', p:'S. 54'},{t:'Er ist gemein zu Fergus.', a:'blaine', p:'S. 54'}],
+   kurz:['Dieses Kapitel spielt drei Monate vorher in der Schule.','Fergus und Blaine warten auf Izzy und Kassidy.','Fergus ist in Ellison verliebt.','Blaine sagt das laut vor den Mädchen. Fergus schämt sich.','Früher waren Fergus und Blaine beste Freunde.','Heute ist Blaine oft gemein zu Fergus.','Fergus ist sehr wütend auf Blaine.','Wenn Fergus wütend ist, macht er heimlich alte Fliesen kaputt.'],
+   words:[['verliebt sein','jemanden sehr lieben'],['sich schämen','etwas ist einem peinlich'],['gemein','böse und unfair']],
+   quiz:[
+    {q:'Richtig oder falsch? Fergus ist in Ellison verliebt.', o:['Richtig','Falsch'], x:'Richtig. Blaine sagt es vor den Mädchen.'},
+    {q:'Richtig oder falsch? Blaine ist immer nett zu Fergus.', o:['Falsch','Richtig'], x:'Falsch. Blaine ist oft gemein zu Fergus.'},
+    {q:'Richtig oder falsch? Fergus ist wütend auf Blaine.', o:['Richtig','Falsch'], x:'Richtig. Fergus ist sehr wütend.'},
+    {q:'Wie heißt die Nonne? Schau auf Seite 56 nach.', o:['Schwester Mary','Schwester Anna','Schwester June'], x:'Sie heißt Schwester Mary.'},
+    {q:'Wohin will Fergus am Wochenende? Schau auf Seite 51 nach.', o:['zur Ruderregatta','ins Kino','nach Hause'], x:'Fergus will zur Ruderregatta.'}
+   ]}
+ },
+ a6:{
+  f:{quiz:[0,2,3,4,6,7,10,11], steps:[0,2,3,5,6], clues:[0,1,3], links:[0], traits:[0,3,4],
+     cloze:{text:'In Kapitel 6 des Romans „Suddenly a Murder“ von Lauren Muñoz trägt Izzy zur Cocktailstunde das grüne {0} von Marla Nevercross. Chloe erzählt, dass Marlowe nach „{1}“ gefragt hat. Fergus spielt Klavier, und Izzy und Kassidy tanzen {2}. Beim Abendessen spricht Kassidy betrunken einen {3}. Am Ende flüstert Marlowe Izzy zu, dass er ihr {4} um Blaine kennt.',
+            gaps:['Ballkleid','Isadora','Charleston','Toast','Geheimnis']}},
+  av:{
+   clues:[{t:'Sie versteckt das Messer.', a:'izzy', p:'S. 63'},{t:'Er kennt Izzys Geheimnis.', a:'marlowe', p:'S. 68'}],
+   kurz:['Am Abend gibt es eine Party im Haus.','Izzy trägt das schöne grüne Kleid.','Alle trinken Cocktails. Fergus spielt Klavier.','Izzy und Kassidy tanzen.','Izzy hat das Messer unter der Matratze versteckt.','Beim Essen sitzt Izzy neben Marlowe.','Kassidy hat viel Alkohol getrunken.','Marlowe sagt leise zu Izzy: „Ich weiß, dass du ein Geheimnis hast. Es geht um Blaine.“'],
+   words:[['die Matratze','der weiche Teil vom Bett'],['verstecken','etwas so hinlegen, dass es niemand sieht'],['leise','nicht laut'],['das Geheimnis','etwas, das niemand wissen soll']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy hat das Messer unter der Matratze versteckt.', o:['Richtig','Falsch'], x:'Richtig.'},
+    {q:'Richtig oder falsch? Marlowe spielt Klavier.', o:['Falsch','Richtig'], x:'Falsch. Fergus spielt Klavier.'},
+    {q:'Richtig oder falsch? Marlowe weiß etwas über Izzys Geheimnis.', o:['Richtig','Falsch'], x:'Richtig. Es geht um Blaine.'},
+    {q:'Wo lebt Izzys Vater? Schau auf Seite 61 nach.', o:['in Mexiko','in Rom','in Boston'], x:'Izzys Vater lebt in Mexiko.'},
+    {q:'Wie heißt der Butler? Schau auf Seite 65 nach.', o:['Mr Jimenez','Mr Ashwood','Mr Logan'], x:'Der Butler heißt Mr Jimenez.'}
+   ]}
+ },
+ a7:{
+  f:{quiz:[0,1,2,4,5,6,8,9], steps:[0,1,3,4,6], clues:[0,1,3], links:[0], traits:[0,1,3],
+     cloze:{text:'In Kapitel 7 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung neun Monate zurück. Erzählt wird aus der Sicht von {0}. Er trifft Izzy in der {1}, wo sie arbeitet. Er liest den Namen „{2}“ auf ihrem Namensschild. Marlowe hasst {3}. Seine Regel lautet: kein Mädchen von der eigenen {4}.',
+            gaps:['Marlowe','Buchhandlung','Isadora','Blaine','Schule']}},
+  av:{
+   clues:[{t:'Er ist sehr wütend auf Blaine.', a:'marlowe', p:'S. 70'},{t:'Sie arbeitet in einer Buchhandlung.', a:'izzy', p:'S. 70'}],
+   kurz:['Dieses Kapitel spielt neun Monate vorher.','Marlowe geht jeden Sonntag in eine Buchhandlung.','Dort arbeitet Izzy.','Marlowe mag Blaine nicht. Er ist sehr wütend auf ihn.','Marlowes Bruder ist tot.','Auf Izzys Namensschild steht „Isadora Morales“.','Marlowe sagt leise: „Isadora.“','Marlowe hilft Izzy, damit ihre Chefin nicht schimpft.','Marlowe denkt danach immer an Izzy.'],
+   words:[['die Buchhandlung','ein Geschäft für Bücher'],['das Namensschild','eine Karte mit dem Namen'],['die Chefin','die Frau, die bei der Arbeit bestimmt'],['schimpfen','laut und böse sprechen']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy arbeitet in einer Buchhandlung.', o:['Richtig','Falsch'], x:'Richtig. Sie arbeitet in der Pegasus-Buchhandlung.'},
+    {q:'Richtig oder falsch? Marlowe mag Blaine sehr.', o:['Falsch','Richtig'], x:'Falsch. Marlowe ist wütend auf Blaine.'},
+    {q:'Richtig oder falsch? Auf dem Namensschild steht Isadora.', o:['Richtig','Falsch'], x:'Richtig. Dort steht ISADORA MORALES.'},
+    {q:'Wie heißt die Chefin? Schau auf Seite 70 nach.', o:['June','Gia','Anne'], x:'Die Chefin heißt June.'},
+    {q:'Wo wohnt Gia? Schau auf Seite 73 nach.', o:['in Rom','in Paris','in Harker'], x:'Gia wohnt in Rom.'}
+   ]}
+ },
+ a8:{
+  f:{quiz:[0,3,4,6,8,9,10,11], clues:[0,1,4], links:[0], traits:[0,1,2], items:{s8:[0,2,3,5,6], zt8:[0,1,3,5]},
+     cloze:{text:'In Kapitel 8 des Romans „Suddenly a Murder“ von Lauren Muñoz ist am Morgen Kassidys {0} leer. Beim Tennis besiegt {1} Fergus. Fergus wird wütend und wirft seinen {2} weg. Am Brunnen belauscht Izzy einen {3} zwischen Fergus und Blaine. Blaine will etwas erst am Ende der {4} tun.',
+            gaps:['Bett','Marlowe','Schläger','Streit','Woche']}},
+  av:{
+   clues:[{t:'Er will etwas erst am Ende der Woche tun.', a:'blaine', p:'S. 81'},{t:'Sie hat Angst um ihr Geheimnis.', a:'izzy', p:'S. 81'}],
+   kurz:['Am Morgen ist Kassidy nicht im Zimmer.','Die Freunde spielen Tennis.','Marlowe spielt sehr gut. Er gewinnt gegen Fergus.','Fergus ist wütend und wirft seinen Schläger weg.','Izzy sitzt im Garten an einem Brunnen.','Sie hört, wie Fergus und Blaine streiten.','Blaine sagt: „Erst am Ende der Woche.“','Izzy hat Angst. Blaine soll Kassidy ihr Geheimnis nicht sagen.','Marlowe hat auch alles gehört.'],
+   words:[['gewinnen','bei einem Spiel der Beste sein'],['der Schläger','damit schlägt man beim Tennis den Ball'],['streiten','laut und böse miteinander sprechen'],['der Brunnen','Wasser in einem Becken im Garten']],
+   quiz:[
+    {q:'Richtig oder falsch? Marlowe gewinnt beim Tennis.', o:['Richtig','Falsch'], x:'Richtig. Er gewinnt jeden Satz.'},
+    {q:'Richtig oder falsch? Fergus ist fröhlich.', o:['Falsch','Richtig'], x:'Falsch. Fergus ist wütend.'},
+    {q:'Richtig oder falsch? Izzy hört einen Streit.', o:['Richtig','Falsch'], x:'Richtig. Fergus und Blaine streiten.'},
+    {q:'Wer war Junior-Landesmeister im Tennis? Schau auf Seite 77 nach.', o:['Fergus','Marlowe','Blaine'], x:'Fergus war Junior-Landesmeister.'},
+    {q:'Wie viele Tennisplätze hat Marlowes Familie? Schau auf Seite 78 nach.', o:['vier','zwei','zehn'], x:'Die Familie hat vier Tennisplätze.'}
+   ]}
  }
 };

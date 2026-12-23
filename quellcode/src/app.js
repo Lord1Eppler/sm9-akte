@@ -33,6 +33,7 @@ function tasksFor(aid){
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
+    if(f.items && f.items[t.id]) return pick(t,f.items[t.id]);
     if(t.type==='steps') return pick(t,f.steps);
     if(t.type==='summary' && f.cloze) return Object.assign({},t,{type:'cloze',cloze:f.cloze});
     if(t.type==='clues') return pick(t,f.clues);
@@ -41,6 +42,7 @@ function tasksFor(aid){
     return t;
   });
 }
+function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
 function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
 function akteOpen(i){ return i===0 || (AS(AKTEN[i-1].id).quiz.done); }
@@ -238,11 +240,11 @@ function viewRels(aid,t){
 }
 function viewBuildList(aid,t){
   const ts=TS(aid,t.id); if(!ts.built) ts.built=[];
-  const rows=t.persons.map(p=>`<button class="tile ${ts.built.includes(p)?'done':''}" data-act="go" data-arg="build:${p}:${aid}:${t.id}" style="flex-direction:row;align-items:center;gap:14px"><span style="width:64px;height:64px;flex:0 0 64px">${avatarSVG(p,true)}</span><span><span class="t">${PERSONS[p].name}</span><br><span class="s">${ts.built.includes(p)?'Gebaut ✓':'Beschreibung auf '+AV_REQ[p].p}</span></span></button>`).join('');
+  const rows=t.persons.map(p=>`<button class="tile ${ts.built.includes(p)?'done':''}" data-act="go" data-arg="build:${p}:${aid}:${t.id}" style="flex-direction:row;align-items:center;gap:14px"><span style="width:64px;height:64px;flex:0 0 64px">${avatarSVG(p,true)}</span><span><span class="t">${PERSONS[p].name}</span><br><span class="s">${ts.built.includes(p)?'Gebaut ✓':'Beschreibung auf '+REQ(p,aid,t.id).p}</span></span></button>`).join('');
   return izzy('In diesem Kapitel werden einige Personen beschrieben. Baue sie so, wie sie im Text stehen. Was nicht im Text steht, darfst du frei wählen.')+`<div class="grid">${rows}</div>`;
 }
 function viewBuild(pid,aid,tid){
-  const r=AV_REQ[pid];
+  const r=REQ(pid,aid,tid);
   if(!T.draft || T.draftFor!==pid){ T.draft=Object.assign({skin:'s2',hairColor:'braun',style:'kurz',top:'grau',pants:'jeans',shoes:'schwarz'}, S.avatars[pid]||{}); T.draftFor=pid; T.buildFb=''; }
   const rows=Object.keys(AV).map(g=>{
     const def=AV[g];
@@ -315,7 +317,7 @@ function viewKurz(aid){
 function viewAvatars(){
   const b=buildable();
   const cards=knownPersons().filter(p=>p!=='unbekannt').map(p=>{
-    const e=b.find(x=>x.p===p);
+    const e=b.filter(x=>x.p===p).pop();
     return `<div class="tile" style="align-items:center;text-align:center"><span style="width:90px;height:142px">${avatarSVG(p,false)}</span><span class="t">${PERSONS[p].name}</span><span class="s">${PERSONS[p].role}</span>${e?`<button class="btn small" data-act="go" data-arg="build:${p}:${e.aid}:${e.tid}">${S.avatars[p]?'Ändern':'Bauen'}</button>`:'<span class="s">Noch keine Beschreibung</span>'}</div>`;
   }).join('');
   return topBar()+back('hub','Alle Akten')+`<h1>Avatar-Baukasten</h1><div class="grid">${cards}</div>`;
@@ -441,8 +443,8 @@ const ACT = {
   kurzDone(aid){ AS(aid).kurz=true; save(); V='akte:'+aid; render(); },
   setAv(arg){ const [g,k]=arg.split(':'); T.draft[g]=k; T.buildFb=''; render(); },
   finishAv(arg){
-    const [pid,aid,tid]=arg.split(':'); const r=AV_REQ[pid];
-    const wrong=Object.keys(r.req).filter(g=>T.draft[g]!==r.req[g]);
+    const [pid,aid,tid]=arg.split(':'); const r=REQ(pid,aid,tid);
+    const wrong=Object.keys(r.req).filter(g=>{ const w=r.req[g]; return Array.isArray(w)? !w.includes(T.draft[g]) : T.draft[g]!==w; });
     const ts = aid ? TS(aid,tid) : null;
     if(wrong.length){ if(ts){ ts.fails++; save(); } T.buildFb=`<div class="fb no"><b>Noch nicht ganz.</b> Lies ${r.p} noch einmal:<ul style="margin:6px 0 0;padding-left:22px">${wrong.map(g=>`<li>${r.hint[g]}</li>`).join('')}</ul></div>`; render(); return; }
     S.avatars[pid]=Object.assign({},T.draft);

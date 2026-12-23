@@ -30,6 +30,7 @@ const MERK_PERSPEKTIVE = {title:'Merkkasten: Erzählperspektiven', items:[
     '<b>Ich-Erzähler:</b> Eine Figur erzählt selbst. <em>Ich rücke das Armband zurecht.</em> (Kapitel 1, Izzy) Wir wissen nur, was diese Figur sieht, denkt und fühlt.',
     '<b>Er/Sie-Erzähler:</b> Jemand von außen erzählt über die Figuren. <em>Kassidy und Izzy saßen im Heimkino.</em> (Kapitel 2) Der Erzähler ist keine Figur in der Geschichte.',
     '<b>So erkennst du es:</b> Steht in den Sätzen ohne wörtliche Rede <em>ich</em>, ist es ein Ich-Erzähler. Steht dort <em>er</em> oder <em>sie</em> und ein Name, ist es ein Er/Sie-Erzähler.',
+    '<b>Wessen Sicht?</b> Ein Er/Sie-Erzähler kann uns die Gedanken einer bestimmten Figur zeigen. In Kapitel 5 erfahren wir, was Fergus denkt, in Kapitel 7, was Marlowe denkt.',
     '<b>Achtung:</b> In diesem Buch wechselt die Erzählperspektive. Achte bei jedem Kapitel darauf!']};
 const MERK_CHARAKTER1 = {title:'Merkkasten: Die Charakterisierung (Teil 1)', items:[
     'Eine Charakterisierung stellt eine Figur vor: wie sie aussieht, wie sie ist und warum sie so handelt. Du sammelst dafür Angaben zu diesen Bereichen:',
@@ -309,6 +310,186 @@ const AKTEN = [
      {t:'Ist erleichtert, dass ihre Mutter sie nicht erreichen kann', a:'innen', p:'S. 44'},
      {t:'Will das teure Kleid zuerst nicht annehmen', a:'verhalten', p:'S. 50'},
      {t:'Ist seit dem ersten Highschool-Jahr Kassidys beste Freundin', a:'bez', p:'S. 50'}
+    ]}
+  ]},
+ {id:'a5', title:'Akte 5', sub:'Kapitel 5', pages:'S. 51–57', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Wieder ein Zeitsprung. Und diesmal erzählt jemand über Fergus.','Pass auf, was in seinem Kopf vorgeht.'],
+  merk:MERK_PERSPEKTIVE,
+  quiz:[
+   {q:'Wann spielt Kapitel 5?', o:['Drei Monate vor der Fahrt nach Ashwood Manor','Am Tag der Ankunft','Ein Jahr später'], p:'S. 51', x:'Über dem Kapitel steht: „Marian Academy – Vor drei Monaten“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Fergus','Aus der Sicht von Izzy','Aus der Sicht von Kassidy'], p:'S. 51', x:'Ein Er/Sie-Erzähler zeigt uns, was Fergus denkt und fühlt.'},
+   {q:'Wo warten Fergus und Blaine?', o:['Im Innenhof der Schule unter einer Glaskuppel','In der Mensa','Am Hafen'], p:'S. 51', x:'Sie warten im Innenhof, der wie ein Gewächshaus unter einer Glaskuppel liegt.'},
+   {q:'In wen ist Fergus verliebt?', o:['In Ellison','In Chloe','In Kassidy'], p:'S. 54', x:'Blaine sagt: „Er ist in Ellison verknallt.“'},
+   {q:'Was behauptet Blaine über Ellison?', o:['Er geht nur mit anderen Top-Athleten aus.','Er will Schauspieler werden.','Er mag keinen Sport.'], p:'S. 52', x:'Blaine sagt: Ellison geht nur mit anderen Top-Athleten aus.'},
+   {q:'Was ist Izzy an der Schule?', o:['Chefredakteurin der Schülerzeitung','Kapitänin des Ruderteams','Klassensprecherin'], p:'S. 53', x:'Blaine sagt: Izzy ist die Chefredakteurin der Schülerzeitung.'},
+   {q:'Was ist in den Winterferien passiert?', o:['Fergus und Ellison hatten eine heimliche Affäre.','Blaine und Kassidy haben sich getrennt.','Fergus hat ein Tennisturnier gewonnen.'], p:'S. 53', x:'Ellison ließ Fergus versprechen, über ihre Affäre zu schweigen.'},
+   {q:'Wann hat Blaine sich verändert?', o:['Nach der Scheidung seiner Mutter. Sie kaufte ein Haus am See, und Blaine wurde Partykönig.','Nach einem Unfall','Nach einem Umzug nach Europa'], p:'S. 54', x:'Nach der Scheidung kaufte Blaines Mom ein Haus am See. Aus Blaine wurde der Partykönig.'},
+   {q:'Seit wann schließen die Freunde Fergus aus?', o:['Seit etwa einem Jahr','Seit gestern','Seit der Grundschule'], p:'S. 55', x:'Seine Freunde schließen ihn schon seit einem Jahr von gemeinsamen Aktivitäten aus.'},
+   {q:'Wie baut Fergus seinen Druck ab?', o:['Er zerschlägt heimlich alte Fliesen im Heizungskeller.','Er geht joggen.','Er spielt Klavier.'], p:'S. 55', x:'Im Heizungskeller wirft er alte Badezimmerfliesen gegen die Wand.'},
+   {q:'Wer war Schwester Mary?', o:['Eine Nonne und Lehrerin an ihrer alten Schule','Blaines Tante','Eine Schauspielerin'], p:'S. 56', x:'Sie war ihre Lehrerin in der fünften Klasse an einer katholischen Schule.'},
+   {q:'Wohin will Fergus am Wochenende?', o:['Zur Ruderregatta','Ins Theater','Zu Blaines Party'], p:'S. 51', x:'Fergus will zur Ruderregatta, weil Ellison dort rudert.'}
+  ],
+  tasks:[
+   {type:'time', id:'z5', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 5?', o:['Drei Monate vor Kapitel 1','Drei Tage vor Kapitel 1','Am Tag nach Kapitel 1'], p:'S. 51',
+    kap:'Kapitel 5', label:'Fergus und Blaine im Innenhof der Marian Academy.', when:'vor 3 Monaten', t:-90},
+   {type:'steps', id:'s5', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Fergus und Blaine warten im Innenhof auf Izzy und Kassidy.','Blaine macht sich darüber lustig, dass Fergus zur Ruderregatta will.','Blaine verrät vor den Mädchen, dass Fergus in Ellison verliebt ist.','Fergus erinnert sich, wie Blaine sich verändert hat.','Fergus stellt sich vor, Blaine zu verletzen.','Blaine erzählt die Geschichte von Schwester Mary.','Fergus unterdrückt seine Wut und wartet auf die Schulglocke.']},
+   {type:'summary', id:'w5', title:'Inhaltsangabe schreiben', needs:'s5'},
+   {type:'clues', id:'c5', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Stellt sich vor, Blaines Kopf gegen die Wand zu schlagen', a:'fergus', p:'S. 55'},
+     {t:'Zerschlägt heimlich Fliesen, um Druck abzubauen', a:'fergus', p:'S. 55'},
+     {t:'Fühlt sich von Blaine wie ein lästiger Hund behandelt', a:'fergus', p:'S. 54'},
+     {t:'Verrät vor den Mädchen, dass Fergus in Ellison verliebt ist', a:'blaine', p:'S. 54'},
+     {t:'Ließ Fergus versprechen, über ihre Affäre zu schweigen', a:'ellison', p:'S. 53'}
+    ]},
+   {type:'link', id:'l5', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 5, S. 54', q:'Fergus ist in Ellison verliebt.', o:['Kapitel 1: Fergus beobachtet Ellison und Chloe verbittert.','Kapitel 3: Chloe hat eine rote Ampulle.','Kapitel 2: Kassidys Eltern streiten.'], x:'Fergus ist eifersüchtig, weil er in Ellison verliebt ist.'}
+    ]}
+  ]},
+ {id:'a6', title:'Akte 6', sub:'Kapitel 6', pages:'S. 58–68', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Cocktailstunde auf Ashwood Manor. Ich trage Marlas Kleid.','Und Marlowe sagt mir etwas, das ich nie vergessen werde.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was trägt Izzy zur Cocktailstunde?', o:['Das grüne Ballkleid von Marla Nevercross','Jeans und T-Shirt','Ein bronzefarbenes Abendkleid'], p:'S. 58', x:'Izzy trägt Marla Nevercross’ smaragdgrünes Ballkleid.'},
+   {q:'Was hat Kassidy von ihrer Großmutter bekommen?', o:['Ein Diamantarmband aus den 1920ern','Eine Perlenkette','Ein Auto'], p:'S. 58', x:'Ein echtes Diamantarmband aus den 1920ern, als Geschenk zum Schulabschluss.'},
+   {q:'Wer beobachtet heimlich Ellison?', o:['Fergus und Chloe','Kassidy und Izzy','Marlowe und Blaine'], p:'S. 59', x:'Fergus und Chloe tun so, als würden sie reden, und beobachten beide Ellison.'},
+   {q:'Was fällt Izzy an Chloes Parfüm auf?', o:['Kassidy benutzt dasselbe Parfüm.','Es riecht nach Orangen.','Es ist in der roten Ampulle.'], p:'S. 61', x:'Izzy erkennt „Violet Ends“. Kassidy benutzt es im Winter. Es kommt nicht aus der roten Ampulle.'},
+   {q:'Was hat Marlowe Chloe gefragt?', o:['„Ist Isadora schon unten?“','„Wo ist Kassidy?“','„Spielst du Tennis?“'], p:'S. 61', x:'Chloe erzählt: Marlowe hat gefragt, ob Isadora schon unten ist.'},
+   {q:'Woher kommt der Name Isadora?', o:['Aus der Familie von Izzys Vater','Aus einem alten Film','Von Kassidy'], p:'S. 61', x:'Izzy sagt: Der Name kommt aus der Familie ihres Vaters.'},
+   {q:'Wo lebt Izzys Vater?', o:['In Mexiko','In Harker','In Rom'], p:'S. 61', x:'Izzys Vater wohnt in Mexiko. Er war nicht bei der Abschlussfeier.'},
+   {q:'Wo hat Izzy das Messer versteckt?', o:['Unter der Matratze','Im Kleiderschrank','Im Garten'], p:'S. 63', x:'Izzy hat das Messer aus dem Rucksack genommen und unter der Matratze versteckt.'},
+   {q:'Welchen Tanz tanzen Izzy und Kassidy?', o:['Charleston','Walzer','Tango'], p:'S. 64', x:'Fergus spielt einen Charleston, und Kassidy tanzt die Choreografie aus einem Stummfilm.'},
+   {q:'Wer erinnert daran, dass die Möbel wertvoll sind?', o:['Mr Jimenez, der Butler','Marlowe','Chloe'], p:'S. 65', x:'Mr Jimenez sagt: Ms Ashwood bittet daran zu erinnern, dass alles wertvoll ist.'},
+   {q:'Was macht Kassidy beim Abendessen?', o:['Sie spricht betrunken einen Toast.','Sie streitet laut mit Blaine.','Sie geht früh ins Bett.'], p:'S. 67', x:'Kassidy ist betrunken und spricht einen Toast auf den Abschluss.'},
+   {q:'Was flüstert Marlowe Izzy ins Ohr?', o:['Er weiß, dass sie ein Geheimnis um Blaine hat.','Er ist in Kassidy verliebt.','Er will abreisen.'], p:'S. 68', x:'Marlowe sagt: „Ich weiß, dass du ein Geheimnis hast. Es geht um Blaine.“'}
+  ],
+  tasks:[
+   {type:'time', id:'z6', title:'Zeitleiste', izzy:'Wann ist die Cocktailstunde? Denk an Kapitel 4.',
+    q:'Wann spielt Kapitel 6?', o:['Am Abend der Ankunft, bei der Cocktailstunde','Drei Monate vorher','Am letzten Abend der Woche'], p:'S. 58',
+    kap:'Kapitel 6', label:'Cocktailstunde und Abendessen. Marlowe flüstert Izzy etwas zu.', when:'Tag 0', t:0.8},
+   {type:'steps', id:'s6', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy kommt in Marlas grünem Kleid die Treppe herunter.','Chloe erzählt Izzy, dass Marlowe nach „Isadora“ gefragt hat.','Izzy redet mit Marlowe vor den Gemälden.','Fergus spielt Klavier, und Izzy und Kassidy tanzen Charleston.','Mr Jimenez bittet alle zum Abendessen.','Kassidy spricht betrunken einen Toast.','Marlowe flüstert Izzy zu, dass er ihr Geheimnis um Blaine kennt.']},
+   {type:'summary', id:'w6', title:'Inhaltsangabe schreiben', needs:'s6'},
+   {type:'clues', id:'c6', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Versteckt das Messer unter der Matratze', a:'izzy', p:'S. 63'},
+     {t:'Weiß, dass Izzy ein Geheimnis um Blaine hat', a:'marlowe', p:'S. 68'},
+     {t:'Sagt bitter: „Ellison hat jemand Besseren verdient.“', a:'kassidy', p:'S. 64'},
+     {t:'Wechselt schnell das Thema, als Izzy nach dem Fläschchen aus der Tasche fragt', a:'chloe', p:'S. 61'},
+     {t:'Weicht Izzys Blick aus', a:'blaine', p:'S. 59'}
+    ]},
+   {type:'link', id:'l6', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 6, S. 68', q:'Marlowe weiß, dass Izzy ein Geheimnis um Blaine hat.', o:['Kapitel 4: Izzy bekommt Schuldgefühle, als es um Blaines Untreue geht.','Kapitel 5: Fergus zerschlägt Fliesen.','Kapitel 3: Kassidy will Kostümdesignerin werden.'], x:'Beide Spuren zeigen: Izzys Geheimnis hat mit Blaine zu tun.'},
+     {src:'Kapitel 6, S. 63', q:'Izzy versteckt das Messer unter der Matratze.', o:['Kapitel 3: „Niemand darf das Messer sehen.“','Kapitel 4: Blaine will sein Handy nicht abgeben.','Kapitel 2: Kassidy schenkt Izzy die Reise.'], x:'In beiden Spuren versteckt Izzy das Messer.'}
+    ]},
+   {type:'traits', id:'f6', title:'Figurenmappe: Kassidy', person:'kassidy', izzy:'Jetzt sammelst du Belege über Kassidy. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Trägt ihre blonden Haare in lockeren Wellen', a:'aussen', p:'S. 58'},
+     {t:'Ihre Mutter und ihre Großmutter reden nicht mehr miteinander', a:'leben', p:'S. 59'},
+     {t:'Will Kostümdesignerin werden', a:'innen', p:'S. 33'},
+     {t:'Spricht betrunken einen Toast', a:'verhalten', p:'S. 67'},
+     {t:'Ist Chloe gegenüber bitter und unfreundlich', a:'bez', p:'S. 64'}
+    ]},
+   {type:'build', id:'b6', title:'Avatar-Baukasten', persons:['izzy','marlowe'],
+    req:{
+     izzy:{p:'S. 58', req:{style:'locken', hairColor:['dunkelbraun','braun']}, hint:{style:'Wie sind Izzys Haare?', hairColor:'Welche Farbe haben Izzys Locken? Sie sind „schokobraun“.'}},
+     marlowe:{p:'S. 30', req:{style:'locken', hairColor:['schwarz','dunkelbraun']}, hint:{style:'Wie sind Marlowes Haare?', hairColor:'Sind Marlowes Locken hell oder dunkel?'}}
+    }}
+  ]},
+ {id:'a7', title:'Akte 7', sub:'Kapitel 7', pages:'S. 69–74', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Noch ein Sprung zurück. Neun Monate.','Diesmal geht es um Marlowe. Und um mich.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 7?', o:['Neun Monate vor der Fahrt nach Ashwood Manor','Drei Tage vorher','Am Tag nach der Ankunft'], p:'S. 69', x:'Über dem Kapitel steht: „Pegasus-Buchhandlung – Vor neun Monaten“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Marlowe','Aus der Sicht von Izzy','Aus der Sicht von Fergus'], p:'S. 69', x:'Ein Er/Sie-Erzähler zeigt uns Marlowes Gedanken.'},
+   {q:'Wo arbeitet Izzy?', o:['In der Pegasus-Buchhandlung','In einem Café','In der Schulbibliothek'], p:'S. 70', x:'Izzy trägt die Uniform der Pegasus-Buchhandlung und sortiert Bücher ein.'},
+   {q:'Was macht Marlowe jeden Sonntag?', o:['Er fährt in die Stadt und liest in der Buchhandlung.','Er nimmt Flugstunden.','Er spielt Tennis.'], p:'S. 69', x:'Sonntags genießt er die Freiheit: nur ein Sessel in der Sonne und ein gutes Buch.'},
+   {q:'Warum will Marlowe nichts mit Kassidy zu tun haben?', o:['Seit dem Tod seines Bruders. Und weil sie an Blaine klebt.','Weil sie ihn beleidigt hat','Weil sie in einer anderen Stadt wohnt'], p:'S. 70', x:'Seit dem Tod seines Bruders will Marlowe nichts mit Kassidy zu tun haben, die an Blaine klebt.'},
+   {q:'Was fühlt Marlowe, wenn er an Blaine denkt?', o:['Wut. Er träumt davon, Blaine ins Gesicht zu schlagen.','Freude','Mitleid'], p:'S. 70', x:'Marlowe wird wütend. Er träumt davon, Blaines Gesicht zu Brei zu schlagen.'},
+   {q:'Warum nennt Marlowe sie „Isadora“?', o:['Der Name steht auf ihrem Namensschild und weckt eine alte Erinnerung.','Kassidy hat es ihm gesagt.','Er verwechselt sie mit jemandem.'], p:'S. 71', x:'Auf dem Namensschild steht ISADORA MORALES. Der Name weckt eine Erinnerung in ihm.'},
+   {q:'Wie hilft Marlowe Izzy bei ihrer Chefin June?', o:['Er tut so, als hätte Izzy ihm beim Suchen geholfen.','Er kauft alle Bücher.','Er beschwert sich über June.'], p:'S. 72', x:'Er sagt laut: „Du hattest recht, es war in dieser Reihe. Danke für deine Hilfe.“'},
+   {q:'Wer ist Gia?', o:['Eine Kunststudentin in Rom','Marlowes Schwester','Izzys Kollegin'], p:'S. 73', x:'Marlowe hat etwas mit der Kunststudentin Gia in Rom am Laufen.'},
+   {q:'Welche Regel hat Marlowe?', o:['Er datet kein Mädchen von seiner eigenen Schule.','Er liest nur Krimis.','Er geht nie in die Stadt.'], p:'S. 74', x:'Seine Regel: kein Mädchen von der eigenen Schule. Aber Regeln sind da, um gebrochen zu werden.'}
+  ],
+  tasks:[
+   {type:'time', id:'z7', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 7?', o:['Neun Monate vor Kapitel 1','Drei Monate vor Kapitel 1','Am Tag nach Kapitel 1'], p:'S. 69',
+    kap:'Kapitel 7', label:'Marlowe trifft Izzy in der Pegasus-Buchhandlung.', when:'vor 9 Monaten', t:-270},
+   {type:'steps', id:'s7', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Marlowe kommt wie jeden Sonntag in die Pegasus-Buchhandlung.','Er entdeckt Izzy, die dort arbeitet.','Marlowe denkt wütend an Blaine.','Er liest „Isadora“ auf Izzys Namensschild und erinnert sich an etwas.','Marlowe hilft Izzy, damit die Chefin nicht schimpft.','An der Kasse macht Izzy einen Witz über seinen Magneten.','Im Auto denkt Marlowe an seine Regel und daran, dass Regeln gebrochen werden können.']},
+   {type:'summary', id:'w7', title:'Inhaltsangabe schreiben', needs:'s7'},
+   {type:'clues', id:'c7', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Träumt davon, Blaine ins Gesicht zu schlagen', a:'marlowe', p:'S. 70'},
+     {t:'Sein Bruder ist gestorben', a:'marlowe', p:'S. 70'},
+     {t:'Der Name „Isadora“ weckt in ihm eine alte Erinnerung', a:'marlowe', p:'S. 71'},
+     {t:'Arbeitet in der Pegasus-Buchhandlung', a:'izzy', p:'S. 70'}
+    ]},
+   {type:'link', id:'l7', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 7, S. 70', q:'Marlowe träumt davon, Blaine ins Gesicht zu schlagen.', o:['Kapitel 5: Fergus stellt sich vor, Blaines Kopf gegen die Wand zu schlagen.','Kapitel 6: Kassidy spricht einen Toast.','Kapitel 4: Izzy teilt ein Zimmer mit Kassidy.'], x:'Zwei Personen sind so wütend auf Blaine, dass sie an Gewalt denken.'},
+     {src:'Kapitel 7, S. 71', q:'Marlowe liest „Isadora“ auf Izzys Namensschild.', o:['Kapitel 6: Marlowe fragt Chloe: „Ist Isadora schon unten?“','Kapitel 3: Marlowe liest „Anna Karenina“.','Kapitel 1: Ellison trainiert für Olympia.'], x:'Seit dem Tag in der Buchhandlung nennt Marlowe sie Isadora.'}
+    ]},
+   {type:'traits', id:'f7', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Neue Belege über mich. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Arbeitet in der Pegasus-Buchhandlung', a:'leben', p:'S. 70'},
+     {t:'Ihr Vater lebt in Mexiko', a:'leben', p:'S. 61'},
+     {t:'Ist Chefredakteurin der Schülerzeitung', a:'leben', p:'S. 53'},
+     {t:'Macht an der Kasse einen frechen Witz über Marlowes Magneten', a:'verhalten', p:'S. 73'}
+    ]}
+  ]},
+ {id:'a8', title:'Akte 8', sub:'Kapitel 8', pages:'S. 75–83', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Unser erster ganzer Tag auf der Insel. Tennis im Garten.','Und am Brunnen höre ich etwas, das ich nicht hören sollte.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was fällt Izzy am Morgen auf?', o:['Kassidys Bett ist leer.','Ihr Messer ist weg.','Es regnet.'], p:'S. 75', x:'Kassidys Bettseite ist leer. Izzy stellt sie sich bei Blaine vor.'},
+   {q:'Was beobachtet Ellison mit dem Fernglas?', o:['Boote einer Regatta','Izzy im Garten','Die Fähre'], p:'S. 76', x:'Ellison sagt: Dieses Wochenende ist die Meerjungfrauen-Regatta. Man sieht einige Boote.'},
+   {q:'Warum will Marlowe nur Einzel spielen?', o:['Er will gegen Fergus spielen.','Er hat keinen Partner.','Er ist zu müde.'], p:'S. 76', x:'Marlowe sagt: „Du gegen mich.“'},
+   {q:'Wer war früher Junior-Landesmeister im Tennis?', o:['Fergus','Marlowe','Ellison'], p:'S. 77', x:'Blaine sagt: Gus war mal Junior-Landesmeister.'},
+   {q:'Wie geht das Spiel aus?', o:['Marlowe gewinnt jeden Satz.','Fergus gewinnt.','Das Spiel wird abgebrochen.'], p:'S. 78', x:'Fergus macht keinen Punkt mehr und verliert jeden Satz.'},
+   {q:'Warum spielt Marlowe so gut?', o:['Seine Familie hat vier Tennisplätze und einen Profitrainer.','Er war Landesmeister.','Ellison hat es ihm beigebracht.'], p:'S. 78', x:'Kassidy erzählt: Marlowes Familie hat vier Tennisplätze und einen Profi als Coach.'},
+   {q:'Wie reagiert Fergus, als Blaine ihn verspottet?', o:['Er wirft den Schläger weg und stürmt davon.','Er lacht mit.','Er spielt einfach weiter.'], p:'S. 79', x:'Fergus schleudert seinen Schläger auf den Boden und stürmt in den Garten.'},
+   {q:'Mit wem spielt Kassidy Tennis?', o:['Mit Ellison','Mit Chloe','Mit Izzy'], p:'S. 80', x:'Kassidy nimmt Ellison an der Hand. Chloe lässt sie stehen.'},
+   {q:'Was belauscht Izzy am Brunnen?', o:['Einen Streit zwischen Fergus und Blaine','Ein Gespräch zwischen Kassidy und Chloe','Den Butler am Telefon'], p:'S. 80', x:'Hinter den Rosenbüschen streiten Fergus und Blaine.'},
+   {q:'Wann will Blaine „es“ tun?', o:['Erst am Ende der Woche','Sofort','Nach dem College'], p:'S. 81', x:'Blaine sagt: „Erst am Ende der Woche. Ich will Kassidy nicht den Urlaub versauen.“'},
+   {q:'Wovor hat Izzy Angst?', o:['Dass Blaine Kassidy ihr Geheimnis erzählt','Dass sie Tennis spielen muss','Dass ihre Mutter anruft'], p:'S. 81', x:'Izzy fragt sich: Will Blaine Kassidy von dem Geheimnis erzählen?'},
+   {q:'Wer hat das Gespräch auch belauscht?', o:['Marlowe','Chloe','Kassidy'], p:'S. 82', x:'Marlowe saß schon vorher hinter den Büschen und hat alles gehört.'}
+  ],
+  tasks:[
+   {type:'time', id:'z8', title:'Zeitleiste', izzy:'Ist das noch derselbe Tag?',
+    q:'Wann spielt Kapitel 8?', o:['Am nächsten Morgen, dem ersten ganzen Tag auf der Insel','Am Abend der Ankunft','Neun Monate vorher'], p:'S. 75',
+    kap:'Kapitel 8', label:'Tennis. Izzy belauscht Fergus und Blaine am Brunnen.', when:'Tag 1', t:1},
+   {type:'steps', id:'zt8', title:'Zeitleiste ordnen', izzy:'Das Buch springt in der Zeit. Bring die Ereignisse in die richtige Reihenfolge: vom frühesten bis zum spätesten.',
+    items:['Marlowe trifft Izzy in der Pegasus-Buchhandlung.','Fergus und Blaine warten im Innenhof der Schule.','Kassidy schenkt Izzy im Heimkino die Woche auf Ashwood Manor.','Die Gruppe fährt mit der Yacht nach Sparrow Island.','Beim Abendessen flüstert Marlowe Izzy etwas ins Ohr.','Marlowe gewinnt beim Tennis gegen Fergus.']},
+   {type:'steps', id:'s8', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Am Morgen ist Kassidys Bett leer.','Beim Frühstück schlägt Kassidy Tennis vor.','Marlowe besiegt Fergus im Einzel.','Fergus wirft wütend seinen Schläger weg.','Kassidy spielt mit Ellison und lässt Chloe stehen.','Am Brunnen belauscht Izzy einen Streit zwischen Fergus und Blaine.','Marlowe taucht auf und stellt Izzy Fragen.']},
+   {type:'summary', id:'w8', title:'Inhaltsangabe schreiben', needs:'s8'},
+   {type:'clues', id:'c8', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Will etwas „erst am Ende der Woche“ tun, Kassidy zuliebe', a:'blaine', p:'S. 81'},
+     {t:'Drängt: „Bring es endlich hinter dich.“', a:'fergus', p:'S. 81'},
+     {t:'Weiß von einem Muttermal an Blaines Oberschenkel', a:'izzy', p:'S. 75'},
+     {t:'Glaubt, ihr bleibt nicht mehr viel Zeit', a:'izzy', p:'S. 83'},
+     {t:'Sitzt schon vor den anderen am Brunnen und hört alles mit', a:'marlowe', p:'S. 82'}
+    ]},
+   {type:'link', id:'l8', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 8, S. 75', q:'Izzy weiß von einem Muttermal an Blaines Oberschenkel.', o:['Kapitel 4: Izzy bekommt Schuldgefühle, als es um Blaines Untreue geht.','Kapitel 7: Izzy arbeitet in einer Buchhandlung.','Kapitel 5: Fergus zerschlägt Fliesen.'], x:'Beide Spuren deuten auf eine Verbindung zwischen Izzy und Blaine.'}
+    ]},
+   {type:'traits', id:'f8', title:'Figurenmappe: Blaine', person:'blaine', izzy:'Jetzt sammelst du Belege über Blaine. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat rote Haare und Sommersprossen', a:'aussen', p:'S. 8'},
+     {t:'Seine Eltern sind geschieden, seine Mutter hat ein Haus am See', a:'leben', p:'S. 54'},
+     {t:'Verspottet Fergus vor allen', a:'verhalten', p:'S. 79'},
+     {t:'War früher Fergus’ bester Freund, heute behandelt er ihn schlecht', a:'bez', p:'S. 54'}
     ]}
   ]}
 ];
