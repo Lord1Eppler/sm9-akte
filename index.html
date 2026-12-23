@@ -135,6 +135,14 @@ const MERK_CHARAKTER1 = {title:'Merkkasten: Die Charakterisierung (Teil 1)', ite
     '<b>5. Beziehungen:</b> Wie verhält sich die Figur zu anderen? Wie sehen andere Figuren sie?',
     '<b>6. Entwicklung:</b> Verändert sich die Figur im Laufe der Handlung? Wodurch?',
     '<b>Tipp:</b> Nicht alles steht direkt im Text. <b>Direkt</b> = der Erzähler oder eine Figur sagt es (<em>Marlowe hat dunkle Locken.</em>). <b>Indirekt</b> = du schließt es aus dem Verhalten oder der Sprache der Figur.']};
+const MERK_CHARAKTER2 = {title:'Merkkasten: Die Charakterisierung (Teil 2)', items:[
+    '<b>Einleitung:</b> Titel, Autorin, Name der Figur und ihre Rolle im Roman. <em>In dem Roman „Suddenly a Murder“ von Lauren Muñoz ist Izzy …</em>',
+    '<b>Hauptteil:</b> Schreibe immer in drei Schritten: <b>Behauptung – Beleg – Erklärung</b>.',
+    '<b>Behauptung:</b> <em>Izzy ist hilfsbereit.</em>',
+    '<b>Beleg mit Seite:</b> <em>Sie setzt sich zu dem betrunkenen Fergus und redet mit ihm (S. 90).</em>',
+    '<b>Erklärung:</b> <em>Das zeigt, dass ihr andere Menschen wichtig sind.</em>',
+    '<b>Schluss:</b> Dein Gesamteindruck in zwei bis drei Sätzen.',
+    '<b>Achtung:</b> Schreibe im <b>Präsens</b>.']};
 const TRAIT_CATS = [['aussen','Äußere Merkmale'],['leben','Lebensumstände'],['innen','Innere Merkmale'],['verhalten','Verhalten'],['bez','Beziehungen'],['entw','Entwicklung']];
 
 // Antwortmöglichkeiten: die ERSTE ist immer richtig (wird beim Anzeigen gemischt).
@@ -585,6 +593,151 @@ const AKTEN = [
      {t:'Verspottet Fergus vor allen', a:'verhalten', p:'S. 79'},
      {t:'War früher Fergus’ bester Freund, heute behandelt er ihn schlecht', a:'bez', p:'S. 54'}
     ]}
+  ]},
+ {id:'a9', title:'Akte 9', sub:'Kapitel 9', pages:'S. 84–88', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Noch ein Zeitsprung. Diesmal geht es um Chloe und ihr Handy.','Achte darauf, wem sie schreibt.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 9?', o:['Fünf Wochen vor der Fahrt nach Ashwood Manor','Neun Monate vorher','Am Morgen nach dem Tennisspiel'], p:'S. 84', x:'Über dem Kapitel steht: „Chloes Haus – Vor fünf Wochen“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Chloe','Aus der Sicht von Kassidy','Aus der Sicht von Blaine'], p:'S. 84', x:'Ein Er/Sie-Erzähler zeigt uns, was Chloe denkt und fühlt.'},
+   {q:'Mit wem schreibt Chloe?', o:['Mit Blaine','Mit Ellison','Mit Kassidy'], p:'S. 84', x:'Chloe wartet auf eine Nachricht von Blaine.'},
+   {q:'Was hatte Blaine über Kassidy behauptet?', o:['Dass mit ihr Schluss ist','Dass sie krank ist','Dass sie umzieht'], p:'S. 84', x:'Chloe schreibt ihm: Du hast gesagt, mit Kassidy ist Schluss.'},
+   {q:'Was erzählt Blaine über seinen Vater?', o:['Er hat früher seine Freundin mit nach Hause gebracht.','Er hat seine Arbeit verloren.','Er will Chloe kennenlernen.'], p:'S. 85', x:'Der Vater hat seine Freundin mitgebracht und es nicht einmal vor Blaines Mutter versteckt.'},
+   {q:'Was kündigt Blaine an?', o:['Dass er bald mit Kassidy Schluss macht','Dass er Chloe nie wieder schreibt','Dass er Kassidy alles erzählt hat'], p:'S. 85', x:'Blaine schreibt, dass er bald mit Kassidy Schluss macht.'},
+   {q:'Warum löscht Chloe eine Zeile?', o:['Blaine soll sich nicht noch schuldiger fühlen.','Sie hat sich verschrieben.','Ihre Mutter kommt ins Zimmer.'], p:'S. 86', x:'Chloe will nicht, dass Blaine sich noch schuldiger fühlt. Das Gespräch ist ihr zu wichtig.'},
+   {q:'Seit wann läuft etwas zwischen Chloe und Blaine?', o:['Seit Ellisons Afterparty in Boston','Seit dem ersten Schultag','Seit der Fahrt mit der Yacht'], p:'S. 86', x:'Es begann auf Ellisons Afterparty nach dem Schulabschlussball.'},
+   {q:'Welchen Verdacht hat Chloe?', o:['Dass sie nicht das einzige Mädchen ist, mit dem Blaine Kassidy betrügt','Dass Blaine ihre Nachrichten Ellison zeigt','Dass Kassidy ihr Handy gelesen hat'], p:'S. 87', x:'Chloe ist eifersüchtig. Sie glaubt, dass Blaine Kassidy noch mit anderen betrügt.'},
+   {q:'Wie antwortet Blaine am Ende auf Chloes Frage?', o:['Nur mit einem Daumen-Hoch','Mit einer langen Liebesnachricht','Gar nicht'], p:'S. 88', x:'Chloe hatte auf mehr gehofft. Blaine schickt nur einen Daumen nach oben.'}
+  ],
+  tasks:[
+   {type:'time', id:'z9', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 9?', o:['Fünf Wochen vor Kapitel 1','Drei Monate vor Kapitel 1','Am Tag nach Kapitel 1'], p:'S. 84',
+    kap:'Kapitel 9', label:'Chloe und Blaine schreiben sich heimlich Nachrichten.', when:'vor 5 Wochen', t:-35},
+   {type:'steps', id:'s9', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Chloe sitzt auf dem Bett und wartet auf Blaines Nachricht.','Blaine schreibt, dass er verwirrt ist.','Blaine erzählt von seinem Vater und dessen Freundin.','Blaine kündigt an, bald mit Kassidy Schluss zu machen.','Chloe löscht eine Zeile, damit Blaine sich nicht schuldiger fühlt.','Chloe schreibt, dass sie weitermachen will wie bisher.','Chloe fragt nach dem Treffen am nächsten Tag.']},
+   {type:'summary', id:'w9', title:'Inhaltsangabe schreiben', needs:'s9'},
+   {type:'clues', id:'c9', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat seit der Afterparty in Boston eine heimliche Affäre mit Blaine', a:'chloe', p:'S. 86'},
+     {t:'Hat den Verdacht, nicht das einzige Mädchen zu sein', a:'chloe', p:'S. 87'},
+     {t:'Hat behauptet, dass mit Kassidy Schluss ist', a:'blaine', p:'S. 84'},
+     {t:'Nennt sich selbst zu feige, um Kassidy die Wahrheit zu sagen', a:'blaine', p:'S. 85'}
+    ]},
+   {type:'link', id:'l9', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 9, S. 86', q:'Chloe hat eine heimliche Affäre mit Blaine.', o:['Kapitel 4: Kassidy vermutet, dass Blaine „wieder eine andere“ hat.','Kapitel 7: Marlowe liest jeden Sonntag in der Buchhandlung.','Kapitel 5: Fergus zerschlägt Fliesen.'], x:'Kassidys Vermutung stimmt: Blaine betrügt sie.'}
+    ]},
+   {type:'rels', id:'r9', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Jede richtige Antwort kommt in die Figurenkonstellation.',
+    items:[
+     {a:'chloe', b:'blaine', q:'Wie stehen Chloe und Blaine zueinander?', o:['Sie haben eine heimliche Affäre.','Sie sind Geschwister.','Sie kennen sich kaum.'], c:'n', l:'heimliche Affäre', p:'S. 84–86'}
+    ]},
+   {type:'traits', id:'f9', title:'Figurenmappe: Blaine', person:'blaine', izzy:'Neue Belege über Blaine. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Sein Vater hat früher seine Freundin mit nach Hause gebracht', a:'leben', p:'S. 85'},
+     {t:'Hält sich selbst für feige', a:'innen', p:'S. 85'},
+     {t:'Antwortet Chloe eine Woche lang gar nicht oder nur mit einem Wort', a:'verhalten', p:'S. 86'},
+     {t:'Betrügt seine Freundin Kassidy mit Chloe', a:'bez', p:'S. 86'}
+    ]}
+  ]},
+ {id:'a10', title:'Akte 10', sub:'Kapitel 10', pages:'S. 89–102', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Unser zweiter Abend auf Ashwood Manor. Die Stimmung ist schlecht.','Und beim Essen sagt jemand zu viel.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 10?', o:['Izzy in der Ich-Form','Ein Er/Sie-Erzähler','Marlowe in der Ich-Form'], p:'S. 89', x:'Hier steht wieder „ich“: Izzy erzählt selbst, im Präsens.'},
+   {q:'Mit wem war Izzy früher kurz zusammen?', o:['Mit Ellison','Mit Fergus','Mit Marlowe'], p:'S. 90', x:'Izzy und Ellison waren im dritten Highschooljahr einige Wochen ein Paar.'},
+   {q:'Was fragt Fergus am Klavier?', o:['„Warum hasst ihr mich alle?“','„Wo ist Blaine?“','„Wann fahren wir nach Hause?“'], p:'S. 91', x:'Fergus ist betrunken und traurig. Er glaubt, dass ihn alle hassen.'},
+   {q:'Was verrät Fergus über Marlowe?', o:['Er steht auf Izzy.','Er will früher abreisen.','Er kann nicht Tennis spielen.'], p:'S. 92', x:'Marlowe ist jeden Tag einen Umweg gegangen, nur um Izzy zu sehen.'},
+   {q:'Was deutet Kassidy beim Essen an?', o:['Dass Chloes Mutter eine Affäre mit Kassidys Vater hat','Dass Chloes Mutter ihre Arbeit verloren hat','Dass Chloes Mutter auf die Insel kommt'], p:'S. 94', x:'Kassidy erzählt vor allen, dass Chloes Mutter erst um zwei Uhr nachts nach Hause gefahren ist.'},
+   {q:'In welchem Fach wäre Ellison fast durchgefallen?', o:['In Physik','In Mathe','In Geschichte'], p:'S. 95', x:'Fergus sagt vor allen, dass Ellison kurz davor war, in Physik durchzufallen.'},
+   {q:'Woran ist der Lehrer Mr Benson laut Ellison gestorben?', o:['An einem Herzinfarkt','An einem Autounfall','An einer Vergiftung'], p:'S. 95', x:'Ellison sagt, dass der Tod nicht mysteriös war: Mr Benson hatte einen Herzinfarkt.'},
+   {q:'Wer hat das Gerücht über Ellison und Mr Benson verbreitet?', o:['Blaine','Marlowe','Chloe'], p:'S. 96', x:'Blaine hat das Gerücht auf einer Party erfunden. Er nennt es einen Witz.'},
+   {q:'Welche Folge hatte das Gerücht für Ellison?', o:['Die Polizei hat ihn verhört.','Er musste die Schule verlassen.','Er durfte nicht mehr rudern.'], p:'S. 97', x:'Die Polizei hat Ellison verhört. Seine Mutter musste der Schule mit einer Anzeige drohen.'},
+   {q:'Was weiß Marlowe über Fergus?', o:['Er wäre fast in Geschichte durchgefallen.','Er hat Geld gestohlen.','Er will nicht aufs College.'], p:'S. 98', x:'Marlowe war Assistent in der Hausaufgabenbetreuung und hat den Brief von Fergus’ Eltern gesehen.'},
+   {q:'Wer beendet den Streit und verlangt Entschuldigungen?', o:['Kassidy','Mr Jimenez','Chloe'], p:'S. 98', x:'Kassidy sagt: „Okay, genug jetzt.“'},
+   {q:'Wo findet Izzy Marlowe nach dem Essen?', o:['In der Bibliothek','Am Strand','In der Küche'], p:'S. 99', x:'Marlowe liest in der Bibliothek bei Kerzenschein einen Gedichtband.'},
+   {q:'Woran ist Marlowes Bruder gestorben?', o:['An einer Überdosis','An einem Herzinfarkt','Bei einem Bootsunfall'], p:'S. 100', x:'Der Bruder ist an einer Überdosis gestorben. Deshalb nimmt Marlowe keine Drogen mehr.'},
+   {q:'Warum ist Izzy unsicher, ob sie aufs College geht?', o:['Sie macht sich Sorgen um ihre Mutter und Caye.','Sie hat kein Stipendium bekommen.','Sie will lieber reisen.'], p:'S. 101', x:'Caye braucht den ganzen Tag Betreuung. Izzy weiß nicht, wie ihre Mutter das allein schaffen soll.'}
+  ],
+  tasks:[
+   {type:'time', id:'z10', title:'Zeitleiste', izzy:'Welcher Abend ist das? Denk an das Tennisspiel.',
+    q:'Wann spielt Kapitel 10?', o:['Am Abend nach dem Tennisspiel','Am Abend der Ankunft','Fünf Wochen vor Kapitel 1'], p:'S. 89',
+    kap:'Kapitel 10', label:'Streit beim Abendessen. Danach reden Izzy und Marlowe in der Bibliothek.', when:'Tag 1', t:1.5},
+   {type:'steps', id:'s10', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy setzt sich zu dem betrunkenen Fergus ans Klavier.','Fergus erzählt, dass Marlowe jeden Tag einen Umweg gemacht hat, um Izzy zu sehen.','Beim Essen deutet Kassidy eine Affäre von Chloes Mutter an.','Fergus spricht über den Tod von Mr Benson.','Es kommt heraus, dass Blaine das Gerücht über Ellison verbreitet hat.','Kassidy beendet den Streit und verlangt Entschuldigungen.','Izzy und Marlowe reden in der Bibliothek über ihre Familien.']},
+   {type:'summary', id:'w10', title:'Inhaltsangabe schreiben', needs:'s10'},
+   {type:'clues', id:'c10', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Wurde wegen eines Gerüchts von der Polizei verhört', a:'ellison', p:'S. 97'},
+     {t:'Hat das Gerücht über den Tod von Mr Benson erfunden', a:'blaine', p:'S. 96'},
+     {t:'Glaubt, dass ihn alle hassen', a:'fergus', p:'S. 91'},
+     {t:'Stellt Chloes Mutter vor allen bloß', a:'kassidy', p:'S. 94'},
+     {t:'Hat den Brief von Fergus’ Eltern gesehen', a:'marlowe', p:'S. 98'},
+     {t:'Denkt an den Satz: „Halte deine Freunde nah bei dir, aber deine Feinde noch näher“', a:'izzy', p:'S. 93'}
+    ]},
+   {type:'link', id:'l10', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 10, S. 100', q:'Marlowes Bruder ist an einer Überdosis gestorben.', o:['Kapitel 7: Seit dem Tod seines Bruders will Marlowe nichts mit Kassidy zu tun haben.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'In beiden Spuren geht es um den Tod von Marlowes Bruder.'},
+     {src:'Kapitel 10, S. 92', q:'Marlowe hat jeden Tag einen Umweg gemacht, um Izzy zu sehen.', o:['Kapitel 7: Marlowe überlegt, seine Regel zu brechen: kein Mädchen von der eigenen Schule.','Kapitel 1: Ellison trainiert für Olympia.','Kapitel 4: Blaine will sein Handy nicht abgeben.'], x:'Beide Spuren zeigen: Marlowe interessiert sich für Izzy.'}
+    ]},
+   {type:'rels', id:'r10', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Jede richtige Antwort kommt in die Figurenkonstellation.',
+    items:[
+     {a:'izzy', b:'ellison', q:'Was war früher zwischen Izzy und Ellison?', o:['Sie waren kurz ein Paar.','Sie waren Nachbarn.','Sie waren im selben Ruderteam.'], c:'n', l:'früher ein Paar', p:'S. 90'},
+     {a:'blaine', b:'ellison', q:'Was hat Blaine Ellison angetan?', o:['Er hat ein schlimmes Gerücht über ihn verbreitet.','Er hat ihn beim Rudern verletzt.','Er hat sein Auto beschädigt.'], c:'n', l:'Gerücht', p:'S. 96'},
+     {a:'fergus', b:'ellison', q:'Wie stehen Fergus und Ellison zueinander?', o:['Sie hatten eine heimliche Affäre. Jetzt streiten sie.','Sie sind ein glückliches Paar.','Sie sind Brüder.'], c:'n', l:'Affäre, jetzt Streit', p:'S. 53 und 95–97'}
+    ]},
+   {type:'traits', id:'f10', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Neue Belege über mich. Danach schreibst du deine erste Charakterisierung.',
+    items:[
+     {t:'Trägt ein schwarzes Kleid und die Haare in leichten Wellen', a:'aussen', p:'S. 89'},
+     {t:'Ihr Vater wurde abgeschoben, als sie noch klein war', a:'leben', p:'S. 102'},
+     {t:'Macht sich Sorgen um ihre Mutter und Caye', a:'innen', p:'S. 101'},
+     {t:'Schüttelt den Kopf, als Fergus ihr den Joint hinhält', a:'verhalten', p:'S. 99'}
+    ]},
+   {type:'char', id:'h10', title:'Charakterisierung schreiben: Izzy', person:'izzy', needs:'f10'}
+  ]},
+ {id:'a11', title:'Akte 11', sub:'Kapitel 11', pages:'S. 103–108', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Zwei Monate zurück. Meine Wohnung, meine Schwester. Und Blaine vor der Tür.','Merk dir, was im Hof passiert.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 11?', o:['Zwei Monate vor der Fahrt nach Ashwood Manor','Fünf Wochen vorher','Am zweiten Abend auf der Insel'], p:'S. 103', x:'Über dem Kapitel steht: „Izzys Wohnung – Vor zwei Monaten“.'},
+   {q:'Wer erzählt in Kapitel 11?', o:['Ein Er/Sie-Erzähler, aus Izzys Sicht','Izzy in der Ich-Form','Ein Er/Sie-Erzähler, aus Blaines Sicht'], p:'S. 103', x:'Hier steht „Izzy half Caye …“, nicht „ich“. Wir erfahren, was Izzy denkt.'},
+   {q:'Was bringt Blaine Izzy?', o:['Ein Anstecksträußchen für den Ball','Ein Kleid für den Ball','Eine Einladung zur Party'], p:'S. 103', x:'Kassidy hat Blaine gebeten, die Blumen für den Ball abzuholen.'},
+   {q:'Mit wem geht Izzy zum Ball?', o:['Mit Fergus','Mit Ellison','Mit Marlowe'], p:'S. 104', x:'Izzy fragt: „Ist Fergus sehr genervt, dass er mit mir zum Ball gehen muss?“'},
+   {q:'Warum kommt Ellison nicht zum Ball?', o:['Er macht das Haus für die Afterparty in Boston fertig.','Er hat einen Ruderwettkampf.','Er hat keine Einladung bekommen.'], p:'S. 104', x:'Ellison bereitet in Boston das Haus für die Afterparty vor.'},
+   {q:'Was macht Blaine mit Caye?', o:['Er füttert sie mit Apfelmus.','Er liest ihr ein Buch vor.','Er hilft ihr bei den Hausaufgaben.'], p:'S. 105', x:'Blaine füttert Caye und macht dabei Flugzeuggeräusche.'},
+   {q:'Wo sehen sich Blaine und Izzys Mutter jeden Donnerstag?', o:['Beim Nachhilfeunterricht','Im Fitnessstudio','Im Country Club'], p:'S. 105', x:'Izzys Mutter ist Lehrerin. Sie sieht Blaine donnerstags beim Nachhilfeunterricht.'},
+   {q:'Welches Wetter liebt Caye?', o:['Regen','Blitze','Schnee'], p:'S. 106', x:'Izzy erklärt: Caye liebt Regen, aber Blitze hasst sie.'},
+   {q:'Was macht Blaine im Hof?', o:['Er tanzt im strömenden Regen.','Er repariert sein Auto.','Er streitet mit einem Nachbarn.'], p:'S. 106–107', x:'Blaine tanzt im Regen, bis er ganz nass ist. Caye freut sich sehr.'},
+   {q:'Was will Izzys Mutter am Ende?', o:['Izzy soll nicht mit Blaine allein sein.','Izzy soll nicht zum Ball gehen.','Izzy soll Blaine zum Essen einladen.'], p:'S. 107', x:'Die Mutter ist wütend. Izzy soll nicht mit Blaine allein sein, egal ob die Mutter da ist oder nicht.'}
+  ],
+  tasks:[
+   {type:'time', id:'z11', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 11?', o:['Zwei Monate vor Kapitel 1','Fünf Wochen vor Kapitel 1','Neun Monate vor Kapitel 1'], p:'S. 103',
+    kap:'Kapitel 11', label:'Am Tag vor dem Ball besucht Blaine Izzy und Caye. Er tanzt im Regen.', when:'vor 2 Monaten', t:-60},
+   {type:'steps', id:'zt11', title:'Zeitleiste ordnen', izzy:'Das Buch springt in der Zeit. Bring die Ereignisse in die richtige Reihenfolge: vom frühesten bis zum spätesten.',
+    items:['Marlowe trifft Izzy in der Pegasus-Buchhandlung.','Fergus und Blaine warten im Innenhof der Schule.','Blaine tanzt im Regen vor Izzy und Caye.','Chloe und Blaine schreiben sich heimlich Nachrichten.','Kassidy schenkt Izzy im Heimkino die Woche auf Ashwood Manor.','Die Gruppe fährt mit der Yacht nach Sparrow Island.','Beim Abendessen streiten sich Ellison, Fergus und Blaine.']},
+   {type:'steps', id:'s11', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Blaine kommt zu Izzys Wohnung und bringt ihr die Blumen.','Blaine erzählt vom Plan für den Ball und die Afterparty.','Blaine füttert Caye mit Apfelmus.','Izzys Mutter kommt nach Hause.','Alle gehen nach draußen, weil Caye den Regen sehen will.','Blaine tanzt im Hof und fährt danach weg.','Die Mutter sagt Izzy, dass sie nicht mit Blaine allein sein soll.']},
+   {type:'summary', id:'w11', title:'Inhaltsangabe schreiben', needs:'s11'},
+   {type:'clues', id:'c11', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Tanzt während eines Gewitters im Hof eines Apartmenthauses', a:'blaine', p:'S. 106–107'},
+     {t:'Soll nicht mit Blaine allein sein', a:'izzy', p:'S. 107'},
+     {t:'Bereitet in Boston das Haus für die Afterparty vor', a:'ellison', p:'S. 104'}
+    ]},
+   {type:'link', id:'l11', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 11, S. 106–107', q:'Blaine tanzt während eines Gewitters im Hof von Izzys Apartmenthaus.', o:['Prolog: Das „Ich“ erinnert sich, wie Blaine im Gewitter in einem Hof getanzt hat.','Kapitel 6: Izzy und Kassidy tanzen Charleston.','Kapitel 8: Izzy sitzt im Garten am Brunnen.'], x:'In beiden Spuren tanzt Blaine im Gewitter. Wer hat ihn dabei gesehen? Lies S. 106–107 noch einmal.'},
+     {src:'Kapitel 11, S. 107', q:'Izzys Mutter will nicht, dass Izzy mit Blaine allein ist.', o:['Kapitel 8: Izzy weiß von einem Muttermal an Blaines Oberschenkel.','Kapitel 5: Izzy ist Chefredakteurin der Schülerzeitung.','Kapitel 2: Izzy schläft auf dem Ausziehsofa.'], x:'Beide Spuren werfen die Frage auf: Wie nah stehen sich Izzy und Blaine?'}
+    ]},
+   {type:'traits', id:'f11', title:'Figurenmappe: Blaine', person:'blaine', izzy:'Hier zeigt Blaine eine andere Seite. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Fährt einen Jaguar', a:'leben', p:'S. 107'},
+     {t:'Füttert Caye und macht dabei Flugzeuggeräusche', a:'verhalten', p:'S. 105'},
+     {t:'Caye mag ihn sehr', a:'bez', p:'S. 104'}
+    ]}
   ]}
 ];
 
@@ -759,6 +912,60 @@ const LEVELS = {
     {q:'Wer war Junior-Landesmeister im Tennis? Schau auf Seite 77 nach.', o:['Fergus','Marlowe','Blaine'], x:'Fergus war Junior-Landesmeister.'},
     {q:'Wie viele Tennisplätze hat Marlowes Familie? Schau auf Seite 78 nach.', o:['vier','zwei','zehn'], x:'Die Familie hat vier Tennisplätze.'}
    ]}
+ },
+ a9:{
+  f:{quiz:[0,1,2,3,5,7,8,9], steps:[0,1,3,5,6], clues:[0,2,3], links:[0], traits:[0,2,3],
+     cloze:{text:'In Kapitel 9 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung fünf {0} zurück. Chloe schreibt sich heimlich mit {1}. Die beiden haben eine {2}, obwohl er noch eine Freundin hat. Er kündigt an, dass er bald mit {3} Schluss macht. Am Ende fragt Chloe nach dem {4} am nächsten Tag.',
+            gaps:['Wochen','Blaine','Affäre','Kassidy','Treffen']}},
+  av:{
+   clues:[{t:'Sie schreibt heimlich mit Blaine.', a:'chloe', p:'S. 84'},{t:'Er betrügt seine Freundin Kassidy.', a:'blaine', p:'S. 86'}],
+   kurz:['Dieses Kapitel spielt fünf Wochen vorher.','Chloe sitzt auf ihrem Bett. Sie hat ihr Handy in der Hand.','Sie schreibt mit Blaine.','Blaine ist der Freund von Kassidy. Aber er trifft auch Chloe. Das ist ein Geheimnis.','Chloe ist sehr verliebt in Blaine.','Blaine schreibt: Er will bald mit Kassidy Schluss machen.','Chloe ist auch eifersüchtig. Sie denkt: Vielleicht trifft Blaine noch andere Mädchen.','Chloe fragt: Treffen wir uns morgen?','Blaine schickt nur einen Daumen nach oben.'],
+   words:[['Schluss machen','eine Beziehung beenden'],['eifersüchtig','man hat Angst, dass der Partner jemand anderen liebt'],['betrügen','heimlich noch eine andere Person lieben oder küssen'],['der Daumen','der dicke, kurze Finger an der Hand']],
+   quiz:[
+    {q:'Richtig oder falsch? Chloe schreibt mit Blaine.', o:['Richtig','Falsch'], x:'Richtig. Chloe und Blaine schreiben sich Nachrichten.'},
+    {q:'Richtig oder falsch? Chloe ist in Blaine verliebt.', o:['Richtig','Falsch'], x:'Richtig. Chloe ist sehr verliebt.'},
+    {q:'Richtig oder falsch? Blaine schickt am Ende eine lange Nachricht.', o:['Falsch','Richtig'], x:'Falsch. Er schickt nur einen Daumen nach oben.'},
+    {q:'Welchen Sport macht Chloe? Schau auf Seite 87 nach.', o:['Lacrosse','Fußball','Schwimmen'], x:'Chloe spielt Lacrosse.'},
+    {q:'Wo wollen sich Chloe und Blaine treffen? Schau auf Seite 88 nach.', o:['am Aussichtspunkt','im Kino','am Hafen'], x:'Sie wollen sich am Aussichtspunkt treffen.'}
+   ]}
+ },
+ a10:{
+  f:{quiz:[0,1,2,3,7,8,11,13], steps:[0,2,4,5,6], clues:[0,1,2,3], links:[0], traits:[0,1,2,3],
+     cloze:{text:'In Kapitel 10 des Romans „Suddenly a Murder“ von Lauren Muñoz setzt sich Izzy zu dem betrunkenen {0} ans Klavier. Beim Abendessen gibt es einen {1}. Es kommt heraus, dass {2} ein Gerücht über Ellison verbreitet hat. Deshalb wurde Ellison von der {3} verhört. Nach dem Essen redet Izzy mit {4} in der Bibliothek.',
+            gaps:['Fergus','Streit','Blaine','Polizei','Marlowe']},
+     starts:['<b>Einleitung:</b> In dem Roman „Suddenly a Murder“ von Lauren Muñoz ist Izzy …','<b>Aussehen:</b> Izzy hat … (S. …).','<b>Leben:</b> Sie wohnt mit … in … (S. …).','<b>Eigenschaft 1:</b> Izzy ist … Das sieht man daran, dass sie … (S. …). Das zeigt, dass …','<b>Eigenschaft 2:</b> Außerdem ist Izzy … Das sieht man daran, dass sie … (S. …). Das zeigt, dass …','<b>Schluss:</b> Insgesamt wirkt Izzy auf mich …, weil …']},
+  av:{
+   steck:{person:'izzy', sheet:'Schreibe den Steckbrief jetzt auf ein Blatt. Lege das Blatt danach in deine Mappe.', doneLabel:'Steckbrief fertig',
+    text:'Das ist <b>Izzy</b>.<br>Ihre Haare sind {0}.<br>Izzy wohnt in einer {1}.<br>Ihre Schwester heißt {2}.<br>Ihre beste Freundin heißt {3}.<br>Izzy arbeitet in einer {4}.<br>Izzy hat Angst um {5}.',
+    gaps:['lang und lockig','kleinen Wohnung','Caye','Kassidy','Buchhandlung','ihre Familie'],
+    wrong:['kurz und glatt','großen Villa','Gia','June','Bäckerei','ihr Auto']},
+   clues:[{t:'Er ist betrunken und traurig.', a:'fergus', p:'S. 91'},{t:'Die Polizei hat ihn befragt.', a:'ellison', p:'S. 97'}],
+   kurz:['Es ist der zweite Abend im Haus.','Fergus hat viel Wein getrunken. Er ist traurig.','Fergus sagt zu Izzy: Marlowe mag dich.','Beim Essen gibt es einen großen Streit.','Fergus spricht über einen toten Lehrer. Der Lehrer heißt Mr Benson.','Früher hat Blaine eine Lüge erzählt: Ellison hat den Lehrer getötet.','Das war nicht wahr. Aber die Polizei hat Ellison Fragen gestellt.','Ellison ist sehr wütend auf Blaine. Blaine sagt: Es tut mir leid.','Danach redet Izzy mit Marlowe. Marlowes Bruder ist gestorben. Der Grund waren Drogen.','Izzy erzählt von ihrer Familie. Ihr Vater musste das Land verlassen.','Izzy hat Angst: Wer hilft ihrer Mutter und Caye, wenn sie weg ist?'],
+   words:[['betrunken','man hat zu viel Alkohol getrunken'],['die Lüge','etwas, das nicht wahr ist'],['der Streit','Menschen reden laut und böse miteinander'],['Es tut mir leid.','das sagt man, wenn man einen Fehler gemacht hat']],
+   quiz:[
+    {q:'Richtig oder falsch? Beim Essen gibt es einen Streit.', o:['Richtig','Falsch'], x:'Richtig. Es gibt einen großen Streit.'},
+    {q:'Richtig oder falsch? Ellison hat den Lehrer getötet.', o:['Falsch','Richtig'], x:'Falsch. Das war eine Lüge von Blaine.'},
+    {q:'Richtig oder falsch? Marlowes Bruder ist gestorben.', o:['Richtig','Falsch'], x:'Richtig. Marlowe erzählt Izzy davon.'},
+    {q:'Welche Farbe hat Izzys Kleid? Schau auf Seite 89 nach.', o:['schwarz','grün','gelb'], x:'An diesem Abend ist Izzys Kleid schwarz.'},
+    {q:'An welchem Instrument sitzt Fergus? Schau auf Seite 90 nach.', o:['am Klavier','am Schlagzeug','an der Gitarre'], x:'Fergus sitzt am Klavier.'},
+    {q:'Wo liest Marlowe am Abend? Schau auf Seite 99 nach.', o:['in der Bibliothek','im Garten','in der Küche'], x:'Marlowe liest in der Bibliothek.'}
+   ]}
+ },
+ a11:{
+  f:{quiz:[0,1,2,3,5,7,8,9], clues:[0,1,2], links:[0], traits:[0,1,2], items:{s11:[0,2,3,5,6], zt11:[0,2,3,5,6]},
+     cloze:{text:'In Kapitel 11 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung zwei Monate zurück. {0} kommt zu Izzys Wohnung und bringt ihr {1} für den Ball. Er füttert Izzys Schwester {2} mit Apfelmus. Danach tanzt er im {3}. Am Ende sagt die {4}, dass Izzy nicht mit ihm allein sein soll.',
+            gaps:['Blaine','Blumen','Caye','Regen','Mutter']}},
+  av:{
+   clues:[{t:'Er tanzt im Regen.', a:'blaine', p:'S. 107'},{t:'Ihre Mutter ist wütend auf sie.', a:'izzy', p:'S. 107'}],
+   kurz:['Dieses Kapitel spielt zwei Monate vorher.','Izzy ist zu Hause. Sie hilft ihrer Schwester Caye beim Essen.','Blaine kommt. Er bringt Blumen für den Ball.','Caye mag Blaine sehr. Blaine gibt ihr Apfelmus.','Alle lachen. Dann kommt Izzys Mutter nach Hause.','Es regnet und donnert. Caye liebt den Regen.','Blaine geht in den Hof und tanzt im Regen. Caye freut sich sehr.','Blaine fährt weg. Die Mutter ist wütend.','Sie sagt: Izzy soll nicht mit Blaine allein sein.'],
+   words:[['der Ball','hier: ein Fest, auf dem man tanzt'],['das Apfelmus','weiches Essen aus Äpfeln'],['der Hof','ein freier Platz bei einem Haus'],['es donnert','man hört das laute Geräusch bei einem Gewitter']],
+   quiz:[
+    {q:'Richtig oder falsch? Blaine bringt Blumen.', o:['Richtig','Falsch'], x:'Richtig. Die Blumen sind für den Ball.'},
+    {q:'Richtig oder falsch? Caye hat Angst vor Blaine.', o:['Falsch','Richtig'], x:'Falsch. Caye mag Blaine sehr.'},
+    {q:'Richtig oder falsch? Blaine tanzt im Regen.', o:['Richtig','Falsch'], x:'Richtig. Er tanzt im Hof.'},
+    {q:'Was isst Caye? Schau auf Seite 103 nach.', o:['Apfelmus','Suppe','Brot'], x:'Caye isst Apfelmus.'},
+    {q:'Welches Auto hat Blaine? Schau auf Seite 107 nach.', o:['einen Jaguar','einen Porsche','einen Ferrari'], x:'Blaine hat einen Jaguar.'}
+   ]}
  }
 };
 
@@ -793,7 +1000,7 @@ function quizItems(a){
 }
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -917,7 +1124,7 @@ function viewAkte(aid){
   tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
     const locked = !st.quiz.done || (t.needs && !TS(aid,t.needs).done);
-    const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : 'Gesperrt – erst die Handlungsschritte ordnen';
+    const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a.izzy)+`<div class="grid">${tiles}</div>`;
@@ -952,6 +1159,7 @@ function viewTask(aid,tid){
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`;
   if(t.type==='steps') return head+viewSteps(aid,t);
   if(t.type==='summary') return head+viewSummary(aid,t);
+  if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
   if(t.type==='rels') return head+viewRels(aid,t);
   if(t.type==='build') return head+viewBuildList(aid,t);
@@ -963,7 +1171,7 @@ function viewTask(aid,tid){
 }
 function viewSteps(aid,t){
   const ts=TS(aid,t.id);
-  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><p></p><button class="btn" data-act="go" data-arg="task:${aid}:w1">Weiter zur Inhaltsangabe</button>`;
+  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
   if(!T.steps || T.stepsFor!==aid+t.id){ T.steps=[]; T.pool=shuffle(t.items.map((_,i)=>i)); T.stepsFor=aid+t.id; T.stepFb=''; }
   const placed = T.steps.map((k,n)=>`<button class="card placed" data-act="unstep" data-arg="${n}"><span class="num">${n+1}</span><span>${t.items[k]}</span></button>`).join('');
   const pool = T.pool.filter(k=>!T.steps.includes(k)).map(k=>`<button class="card" data-act="step" data-arg="${k}">${t.items[k]}</button>`).join('');
@@ -981,6 +1189,17 @@ function viewSummary(aid,t){
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
+}
+function viewChar(aid,t){
+  const ts=TS(aid,t.id), m=S.traits[t.person]||{}, name=PERSONS[t.person].name, starts=level()==='foerder'?((LEVELS[aid]||{}).f||{}).starts:null;
+  const checks=['Einleitung: Titel, Autorin, Name und Rolle der Figur','Mindestens drei verschiedene Bereiche der Figurenmappe benutzt',starts?'Zwei Eigenschaften mit Beleg und Erklärung':'Mindestens drei Behauptungen mit Beleg und Erklärung','Seitenzahlen angegeben','Im Präsens geschrieben','Schluss mit Gesamteindruck'];
+  if(!ts.checks) ts.checks=[];
+  const cards=TRAIT_CATS.map(([k,l])=>`<div class="tile" style="min-height:0"><span class="t">${l}</span>${(m[k]||[]).length?m[k].map(x=>`<span>${x.t} <span class="muted">(${x.p})</span></span>`).join(''):`<span class="s">${k==='entw'?'Kommt später im Buch':'Noch nichts gesammelt'}</span>`}</div>`).join('');
+  return izzy('Jetzt schreibst du über mich. Nimm dir ein Blatt und schreibe deine erste Charakterisierung. Deine Figurenmappe hilft dir. Danach kommt das Blatt in deine Mappe.')+merkBox(MERK_CHARAKTER2)+
+  (starts?`<div class="panel"><h3>Satzanfänge</h3>${starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join('')}</div>`:'')+
+  `<div class="panel"><h3>Deine Figurenmappe: ${name}</h3><p class="muted">Du musst nicht alles benutzen. Wähle die Stellen aus, die am besten passen.</p><div class="grid">${cards}</div></div>
+  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Charakterisierung das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Charakterisierung fertig</button>`}`;
 }
 function viewClues(aid,t){
   const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
@@ -1036,7 +1255,7 @@ function viewLink(aid,t){
   const opts=T.lorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="linkAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
   let fb='';
   if(T.lsolved) fb=`<div class="fb ok"><b>Verbunden.</b> ${item.x}</div><button class="btn" data-act="linkNext" data-arg="${aid}:${t.id}">Weiter</button>`;
-  else if(T.lwrong.length) fb=`<div class="fb no"><b>Passt nicht.</b> Lies die Spuren noch einmal genau. Welches Wort taucht in beiden auf?</div>`;
+  else if(T.lwrong.length) fb=`<div class="fb no"><b>Passt nicht.</b> Lies die Spuren noch einmal genau. Was haben beide gemeinsam?</div>`;
   if(T.helpNote&&!T.lsolved) fb+=helpNoteBox();
   return (T.lsolved?'':helpBtn(`opt:${aid}:link:${t.id}`))+izzy(t.izzy)+`<div class="prog">Verbindung ${ts.i+1} von ${t.items.length}</div><div class="panel"><div class="prog">Neue Spur (${item.src})</div><p class="q" style="margin:0">${item.q}</p></div><p>Welche frühere Spur passt dazu?</p><div class="opts">${opts}</div>${fb}`;
 }
@@ -1065,13 +1284,13 @@ function helpBtn(arg){ return `<div class="row" style="justify-content:flex-end;
 function helpNoteBox(){ return `<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a">${T.helpNote}</div>`; }
 function viewCloze(aid,t){
   const ts=TS(aid,t.id), c=t.cloze;
-  if(T.czFor!==aid+t.id){ T.cz={sel:c.gaps.map(()=>-1), pool:shuffle(c.gaps), wrong:[], ok:false}; T.czFor=aid+t.id; }
-  const z=T.cz, parts=c.text.split(/\{(\d+)\}/);
+  if(T.czFor!==aid+t.id){ { const all=shuffle(c.gaps); T.cz={sel:c.gaps.map(()=>-1), pools:c.gaps.map((g,i)=>c.wrong?shuffle([g,c.wrong[i]]):all), wrong:[], ok:false}; } T.czFor=aid+t.id; }
+  const pic=c.person?`<div style="width:130px;height:130px;margin:0 auto 12px">${avatarSVG(c.person,true)}</div>`:'', z=T.cz, parts=c.text.split(/\{(\d+)\}/);
   const full=parts.map((x,i)=>i%2? `<b>${c.gaps[+x]}</b>` : x).join('');
-  if(ts.done) return `<div class="panel" style="font-size:20px;line-height:1.7">${full}</div><div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>`;
-  if(z.ok) return `<div class="fb ok"><b>Richtig!</b> Alle Lücken stimmen.</div><div class="panel" style="font-size:20px;line-height:1.7">${full}</div>`+izzy('Schreibe diesen Text jetzt auf dein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.')+`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">Inhaltsangabe fertig</button>`;
-  const html=parts.map((x,i)=>{ if(!(i%2)) return x; const g=+x; const w=z.sel[g]<0?'antippen':z.pool[z.sel[g]]; return `<button class="gap ${z.wrong.includes(g)?'bad':''} ${z.sel[g]<0?'empty':''}" data-act="gapTap" data-arg="${g}">${w}</button>`; }).join('');
-  return izzy('Tippe auf eine Lücke, bis das richtige Wort dasteht.')+`<div class="panel" style="font-size:20px;line-height:2.3">${html}</div>${z.wrong.length?`<div class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht. Tippe sie weiter an.</div>`:''}<button class="btn" data-act="checkCloze" data-arg="${aid}:${t.id}" ${z.sel.includes(-1)?'disabled':''}>Prüfen</button>`;
+  if(ts.done) return `<div class="panel" style="font-size:20px;line-height:1.7">${pic}${full}</div><div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>`;
+  if(z.ok) return `<div class="fb ok"><b>Richtig!</b> Alle Lücken stimmen.</div><div class="panel" style="font-size:20px;line-height:1.7">${pic}${full}</div>`+izzy(c.sheet||'Schreibe diesen Text jetzt auf dein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.')+`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">${c.doneLabel||'Inhaltsangabe fertig'}</button>`;
+  const html=parts.map((x,i)=>{ if(!(i%2)) return x; const g=+x; const w=z.sel[g]<0?'antippen':z.pools[g][z.sel[g]]; return `<button class="gap ${z.wrong.includes(g)?'bad':''} ${z.sel[g]<0?'empty':''}" data-act="gapTap" data-arg="${g}">${w}</button>`; }).join('');
+  return izzy('Tippe auf eine Lücke, bis das richtige Wort dasteht.')+`<div class="panel" style="font-size:20px;line-height:2.3">${pic}${html}</div>${z.wrong.length?`<div class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht. Tippe sie weiter an.</div>`:''}<button class="btn" data-act="checkCloze" data-arg="${aid}:${t.id}" ${z.sel.includes(-1)?'disabled':''}>Prüfen</button>`;
 }
 function viewKurz(aid){
   const a=A(aid), av=LEVELS[aid].av;
@@ -1094,7 +1313,7 @@ function viewBoard(){
 function viewFigs(){
   const ps=knownPersons().filter(p=>p!=='unbekannt');
   const W=900,H=690;
-  const pos={kassidy:[450,320],blaine:[450,90],fergus:[760,180],ellison:[770,450],marlowe:[150,450],chloe:[480,590],izzy:[170,170],unbekannt:[790,580]};
+  const pos={kassidy:[90,360],marlowe:[125,130],izzy:[450,70],ellison:[775,130],fergus:[810,360],blaine:[640,570],chloe:[260,570],unbekannt:[530,215]};
   const colr={g:'#3ddc84',y:'#ffd23d',r:'#ff5d6a'};
   const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c9d1db" stroke-width="5" stroke-linecap="round"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
   const nodes=[...ps, ...(knownPersons().includes('unbekannt')?['unbekannt']:[])].map(p=>{ const [x,y]=pos[p]; return `<g data-act="figInfo" data-arg="${p}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="#22262e" stroke="${PERSONS[p].color}" stroke-width="3" ${p==='unbekannt'?'stroke-dasharray="6 6"':''}/><svg x="${x-40}" y="${y-40}" width="80" height="80">${avatarSVG(p,true)}</svg><text x="${x}" y="${y+66}" text-anchor="middle" font-size="19" font-weight="800" fill="#e9edf2" letter-spacing="1.5" stroke="#1b1e25" stroke-width="7" paint-order="stroke">${PERSONS[p].name.toUpperCase()}</text></g>`; }).join('');
@@ -1189,7 +1408,7 @@ const ACT = {
       T.hide=T.hide||[];
       const cand=order.filter(k=>k!==0 && !wrong.includes(k) && !T.hide.includes(k));
       if(cand.length>1) T.hide.push(cand[Math.floor(Math.random()*cand.length)]);
-      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Welches Wort taucht in beiden auf?'}`;
+      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Was haben beide gemeinsam?'}`;
     }
     if(kind==='step'){ const tidd=ctx; let n=0; while(n<T.steps.length && T.steps[n]===n) n++; T.steps=T.steps.slice(0,n); T.steps.push(n); T.stepFb=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Schritt ${n+1} liegt jetzt richtig.</div>`; logHelp(aid,'steps:'+tidd); render(); return; }
     if(kind==='chip'){
@@ -1201,8 +1420,8 @@ const ACT = {
     }
     logHelp(aid, ctx+(tid?':'+tid:'')); render();
   },
-  gapTap(i){ const z=T.cz, g=+i; z.sel[g]=(z.sel[g]+1)%z.pool.length; z.wrong=z.wrong.filter(x=>x!==g); render(); },
-  checkCloze(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), z=T.cz, ts=TS(aid,tid); z.wrong=t.cloze.gaps.map((g,i)=>z.pool[z.sel[i]]===g?-1:i).filter(i=>i>=0); if(!z.wrong.length) z.ok=true; else { ts.fails++; save(); } render(); },
+  gapTap(i){ const z=T.cz, g=+i; z.sel[g]=(z.sel[g]+1)%z.pools[g].length; z.wrong=z.wrong.filter(x=>x!==g); render(); },
+  checkCloze(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), z=T.cz, ts=TS(aid,tid); z.wrong=t.cloze.gaps.map((g,i)=>z.pools[i][z.sel[i]]===g?-1:i).filter(i=>i>=0); if(!z.wrong.length) z.ok=true; else { ts.fails++; save(); } render(); },
   wk(i){ const n=+i; T.wk=T.wk.includes(n)?T.wk.filter(x=>x!==n):[...T.wk,n]; render(); },
   kurzDone(aid){ AS(aid).kurz=true; save(); V='akte:'+aid; render(); },
   setAv(arg){ const [g,k]=arg.split(':'); T.draft[g]=k; T.buildFb=''; render(); },

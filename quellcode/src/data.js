@@ -41,6 +41,14 @@ const MERK_CHARAKTER1 = {title:'Merkkasten: Die Charakterisierung (Teil 1)', ite
     '<b>5. Beziehungen:</b> Wie verhält sich die Figur zu anderen? Wie sehen andere Figuren sie?',
     '<b>6. Entwicklung:</b> Verändert sich die Figur im Laufe der Handlung? Wodurch?',
     '<b>Tipp:</b> Nicht alles steht direkt im Text. <b>Direkt</b> = der Erzähler oder eine Figur sagt es (<em>Marlowe hat dunkle Locken.</em>). <b>Indirekt</b> = du schließt es aus dem Verhalten oder der Sprache der Figur.']};
+const MERK_CHARAKTER2 = {title:'Merkkasten: Die Charakterisierung (Teil 2)', items:[
+    '<b>Einleitung:</b> Titel, Autorin, Name der Figur und ihre Rolle im Roman. <em>In dem Roman „Suddenly a Murder“ von Lauren Muñoz ist Izzy …</em>',
+    '<b>Hauptteil:</b> Schreibe immer in drei Schritten: <b>Behauptung – Beleg – Erklärung</b>.',
+    '<b>Behauptung:</b> <em>Izzy ist hilfsbereit.</em>',
+    '<b>Beleg mit Seite:</b> <em>Sie setzt sich zu dem betrunkenen Fergus und redet mit ihm (S. 90).</em>',
+    '<b>Erklärung:</b> <em>Das zeigt, dass ihr andere Menschen wichtig sind.</em>',
+    '<b>Schluss:</b> Dein Gesamteindruck in zwei bis drei Sätzen.',
+    '<b>Achtung:</b> Schreibe im <b>Präsens</b>.']};
 const TRAIT_CATS = [['aussen','Äußere Merkmale'],['leben','Lebensumstände'],['innen','Innere Merkmale'],['verhalten','Verhalten'],['bez','Beziehungen'],['entw','Entwicklung']];
 
 // Antwortmöglichkeiten: die ERSTE ist immer richtig (wird beim Anzeigen gemischt).
@@ -490,6 +498,151 @@ const AKTEN = [
      {t:'Seine Eltern sind geschieden, seine Mutter hat ein Haus am See', a:'leben', p:'S. 54'},
      {t:'Verspottet Fergus vor allen', a:'verhalten', p:'S. 79'},
      {t:'War früher Fergus’ bester Freund, heute behandelt er ihn schlecht', a:'bez', p:'S. 54'}
+    ]}
+  ]},
+ {id:'a9', title:'Akte 9', sub:'Kapitel 9', pages:'S. 84–88', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Noch ein Zeitsprung. Diesmal geht es um Chloe und ihr Handy.','Achte darauf, wem sie schreibt.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 9?', o:['Fünf Wochen vor der Fahrt nach Ashwood Manor','Neun Monate vorher','Am Morgen nach dem Tennisspiel'], p:'S. 84', x:'Über dem Kapitel steht: „Chloes Haus – Vor fünf Wochen“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Chloe','Aus der Sicht von Kassidy','Aus der Sicht von Blaine'], p:'S. 84', x:'Ein Er/Sie-Erzähler zeigt uns, was Chloe denkt und fühlt.'},
+   {q:'Mit wem schreibt Chloe?', o:['Mit Blaine','Mit Ellison','Mit Kassidy'], p:'S. 84', x:'Chloe wartet auf eine Nachricht von Blaine.'},
+   {q:'Was hatte Blaine über Kassidy behauptet?', o:['Dass mit ihr Schluss ist','Dass sie krank ist','Dass sie umzieht'], p:'S. 84', x:'Chloe schreibt ihm: Du hast gesagt, mit Kassidy ist Schluss.'},
+   {q:'Was erzählt Blaine über seinen Vater?', o:['Er hat früher seine Freundin mit nach Hause gebracht.','Er hat seine Arbeit verloren.','Er will Chloe kennenlernen.'], p:'S. 85', x:'Der Vater hat seine Freundin mitgebracht und es nicht einmal vor Blaines Mutter versteckt.'},
+   {q:'Was kündigt Blaine an?', o:['Dass er bald mit Kassidy Schluss macht','Dass er Chloe nie wieder schreibt','Dass er Kassidy alles erzählt hat'], p:'S. 85', x:'Blaine schreibt, dass er bald mit Kassidy Schluss macht.'},
+   {q:'Warum löscht Chloe eine Zeile?', o:['Blaine soll sich nicht noch schuldiger fühlen.','Sie hat sich verschrieben.','Ihre Mutter kommt ins Zimmer.'], p:'S. 86', x:'Chloe will nicht, dass Blaine sich noch schuldiger fühlt. Das Gespräch ist ihr zu wichtig.'},
+   {q:'Seit wann läuft etwas zwischen Chloe und Blaine?', o:['Seit Ellisons Afterparty in Boston','Seit dem ersten Schultag','Seit der Fahrt mit der Yacht'], p:'S. 86', x:'Es begann auf Ellisons Afterparty nach dem Schulabschlussball.'},
+   {q:'Welchen Verdacht hat Chloe?', o:['Dass sie nicht das einzige Mädchen ist, mit dem Blaine Kassidy betrügt','Dass Blaine ihre Nachrichten Ellison zeigt','Dass Kassidy ihr Handy gelesen hat'], p:'S. 87', x:'Chloe ist eifersüchtig. Sie glaubt, dass Blaine Kassidy noch mit anderen betrügt.'},
+   {q:'Wie antwortet Blaine am Ende auf Chloes Frage?', o:['Nur mit einem Daumen-Hoch','Mit einer langen Liebesnachricht','Gar nicht'], p:'S. 88', x:'Chloe hatte auf mehr gehofft. Blaine schickt nur einen Daumen nach oben.'}
+  ],
+  tasks:[
+   {type:'time', id:'z9', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 9?', o:['Fünf Wochen vor Kapitel 1','Drei Monate vor Kapitel 1','Am Tag nach Kapitel 1'], p:'S. 84',
+    kap:'Kapitel 9', label:'Chloe und Blaine schreiben sich heimlich Nachrichten.', when:'vor 5 Wochen', t:-35},
+   {type:'steps', id:'s9', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Chloe sitzt auf dem Bett und wartet auf Blaines Nachricht.','Blaine schreibt, dass er verwirrt ist.','Blaine erzählt von seinem Vater und dessen Freundin.','Blaine kündigt an, bald mit Kassidy Schluss zu machen.','Chloe löscht eine Zeile, damit Blaine sich nicht schuldiger fühlt.','Chloe schreibt, dass sie weitermachen will wie bisher.','Chloe fragt nach dem Treffen am nächsten Tag.']},
+   {type:'summary', id:'w9', title:'Inhaltsangabe schreiben', needs:'s9'},
+   {type:'clues', id:'c9', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat seit der Afterparty in Boston eine heimliche Affäre mit Blaine', a:'chloe', p:'S. 86'},
+     {t:'Hat den Verdacht, nicht das einzige Mädchen zu sein', a:'chloe', p:'S. 87'},
+     {t:'Hat behauptet, dass mit Kassidy Schluss ist', a:'blaine', p:'S. 84'},
+     {t:'Nennt sich selbst zu feige, um Kassidy die Wahrheit zu sagen', a:'blaine', p:'S. 85'}
+    ]},
+   {type:'link', id:'l9', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 9, S. 86', q:'Chloe hat eine heimliche Affäre mit Blaine.', o:['Kapitel 4: Kassidy vermutet, dass Blaine „wieder eine andere“ hat.','Kapitel 7: Marlowe liest jeden Sonntag in der Buchhandlung.','Kapitel 5: Fergus zerschlägt Fliesen.'], x:'Kassidys Vermutung stimmt: Blaine betrügt sie.'}
+    ]},
+   {type:'rels', id:'r9', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Jede richtige Antwort kommt in die Figurenkonstellation.',
+    items:[
+     {a:'chloe', b:'blaine', q:'Wie stehen Chloe und Blaine zueinander?', o:['Sie haben eine heimliche Affäre.','Sie sind Geschwister.','Sie kennen sich kaum.'], c:'n', l:'heimliche Affäre', p:'S. 84–86'}
+    ]},
+   {type:'traits', id:'f9', title:'Figurenmappe: Blaine', person:'blaine', izzy:'Neue Belege über Blaine. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Sein Vater hat früher seine Freundin mit nach Hause gebracht', a:'leben', p:'S. 85'},
+     {t:'Hält sich selbst für feige', a:'innen', p:'S. 85'},
+     {t:'Antwortet Chloe eine Woche lang gar nicht oder nur mit einem Wort', a:'verhalten', p:'S. 86'},
+     {t:'Betrügt seine Freundin Kassidy mit Chloe', a:'bez', p:'S. 86'}
+    ]}
+  ]},
+ {id:'a10', title:'Akte 10', sub:'Kapitel 10', pages:'S. 89–102', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Unser zweiter Abend auf Ashwood Manor. Die Stimmung ist schlecht.','Und beim Essen sagt jemand zu viel.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 10?', o:['Izzy in der Ich-Form','Ein Er/Sie-Erzähler','Marlowe in der Ich-Form'], p:'S. 89', x:'Hier steht wieder „ich“: Izzy erzählt selbst, im Präsens.'},
+   {q:'Mit wem war Izzy früher kurz zusammen?', o:['Mit Ellison','Mit Fergus','Mit Marlowe'], p:'S. 90', x:'Izzy und Ellison waren im dritten Highschooljahr einige Wochen ein Paar.'},
+   {q:'Was fragt Fergus am Klavier?', o:['„Warum hasst ihr mich alle?“','„Wo ist Blaine?“','„Wann fahren wir nach Hause?“'], p:'S. 91', x:'Fergus ist betrunken und traurig. Er glaubt, dass ihn alle hassen.'},
+   {q:'Was verrät Fergus über Marlowe?', o:['Er steht auf Izzy.','Er will früher abreisen.','Er kann nicht Tennis spielen.'], p:'S. 92', x:'Marlowe ist jeden Tag einen Umweg gegangen, nur um Izzy zu sehen.'},
+   {q:'Was deutet Kassidy beim Essen an?', o:['Dass Chloes Mutter eine Affäre mit Kassidys Vater hat','Dass Chloes Mutter ihre Arbeit verloren hat','Dass Chloes Mutter auf die Insel kommt'], p:'S. 94', x:'Kassidy erzählt vor allen, dass Chloes Mutter erst um zwei Uhr nachts nach Hause gefahren ist.'},
+   {q:'In welchem Fach wäre Ellison fast durchgefallen?', o:['In Physik','In Mathe','In Geschichte'], p:'S. 95', x:'Fergus sagt vor allen, dass Ellison kurz davor war, in Physik durchzufallen.'},
+   {q:'Woran ist der Lehrer Mr Benson laut Ellison gestorben?', o:['An einem Herzinfarkt','An einem Autounfall','An einer Vergiftung'], p:'S. 95', x:'Ellison sagt, dass der Tod nicht mysteriös war: Mr Benson hatte einen Herzinfarkt.'},
+   {q:'Wer hat das Gerücht über Ellison und Mr Benson verbreitet?', o:['Blaine','Marlowe','Chloe'], p:'S. 96', x:'Blaine hat das Gerücht auf einer Party erfunden. Er nennt es einen Witz.'},
+   {q:'Welche Folge hatte das Gerücht für Ellison?', o:['Die Polizei hat ihn verhört.','Er musste die Schule verlassen.','Er durfte nicht mehr rudern.'], p:'S. 97', x:'Die Polizei hat Ellison verhört. Seine Mutter musste der Schule mit einer Anzeige drohen.'},
+   {q:'Was weiß Marlowe über Fergus?', o:['Er wäre fast in Geschichte durchgefallen.','Er hat Geld gestohlen.','Er will nicht aufs College.'], p:'S. 98', x:'Marlowe war Assistent in der Hausaufgabenbetreuung und hat den Brief von Fergus’ Eltern gesehen.'},
+   {q:'Wer beendet den Streit und verlangt Entschuldigungen?', o:['Kassidy','Mr Jimenez','Chloe'], p:'S. 98', x:'Kassidy sagt: „Okay, genug jetzt.“'},
+   {q:'Wo findet Izzy Marlowe nach dem Essen?', o:['In der Bibliothek','Am Strand','In der Küche'], p:'S. 99', x:'Marlowe liest in der Bibliothek bei Kerzenschein einen Gedichtband.'},
+   {q:'Woran ist Marlowes Bruder gestorben?', o:['An einer Überdosis','An einem Herzinfarkt','Bei einem Bootsunfall'], p:'S. 100', x:'Der Bruder ist an einer Überdosis gestorben. Deshalb nimmt Marlowe keine Drogen mehr.'},
+   {q:'Warum ist Izzy unsicher, ob sie aufs College geht?', o:['Sie macht sich Sorgen um ihre Mutter und Caye.','Sie hat kein Stipendium bekommen.','Sie will lieber reisen.'], p:'S. 101', x:'Caye braucht den ganzen Tag Betreuung. Izzy weiß nicht, wie ihre Mutter das allein schaffen soll.'}
+  ],
+  tasks:[
+   {type:'time', id:'z10', title:'Zeitleiste', izzy:'Welcher Abend ist das? Denk an das Tennisspiel.',
+    q:'Wann spielt Kapitel 10?', o:['Am Abend nach dem Tennisspiel','Am Abend der Ankunft','Fünf Wochen vor Kapitel 1'], p:'S. 89',
+    kap:'Kapitel 10', label:'Streit beim Abendessen. Danach reden Izzy und Marlowe in der Bibliothek.', when:'Tag 1', t:1.5},
+   {type:'steps', id:'s10', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy setzt sich zu dem betrunkenen Fergus ans Klavier.','Fergus erzählt, dass Marlowe jeden Tag einen Umweg gemacht hat, um Izzy zu sehen.','Beim Essen deutet Kassidy eine Affäre von Chloes Mutter an.','Fergus spricht über den Tod von Mr Benson.','Es kommt heraus, dass Blaine das Gerücht über Ellison verbreitet hat.','Kassidy beendet den Streit und verlangt Entschuldigungen.','Izzy und Marlowe reden in der Bibliothek über ihre Familien.']},
+   {type:'summary', id:'w10', title:'Inhaltsangabe schreiben', needs:'s10'},
+   {type:'clues', id:'c10', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Wurde wegen eines Gerüchts von der Polizei verhört', a:'ellison', p:'S. 97'},
+     {t:'Hat das Gerücht über den Tod von Mr Benson erfunden', a:'blaine', p:'S. 96'},
+     {t:'Glaubt, dass ihn alle hassen', a:'fergus', p:'S. 91'},
+     {t:'Stellt Chloes Mutter vor allen bloß', a:'kassidy', p:'S. 94'},
+     {t:'Hat den Brief von Fergus’ Eltern gesehen', a:'marlowe', p:'S. 98'},
+     {t:'Denkt an den Satz: „Halte deine Freunde nah bei dir, aber deine Feinde noch näher“', a:'izzy', p:'S. 93'}
+    ]},
+   {type:'link', id:'l10', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 10, S. 100', q:'Marlowes Bruder ist an einer Überdosis gestorben.', o:['Kapitel 7: Seit dem Tod seines Bruders will Marlowe nichts mit Kassidy zu tun haben.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'In beiden Spuren geht es um den Tod von Marlowes Bruder.'},
+     {src:'Kapitel 10, S. 92', q:'Marlowe hat jeden Tag einen Umweg gemacht, um Izzy zu sehen.', o:['Kapitel 7: Marlowe überlegt, seine Regel zu brechen: kein Mädchen von der eigenen Schule.','Kapitel 1: Ellison trainiert für Olympia.','Kapitel 4: Blaine will sein Handy nicht abgeben.'], x:'Beide Spuren zeigen: Marlowe interessiert sich für Izzy.'}
+    ]},
+   {type:'rels', id:'r10', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Jede richtige Antwort kommt in die Figurenkonstellation.',
+    items:[
+     {a:'izzy', b:'ellison', q:'Was war früher zwischen Izzy und Ellison?', o:['Sie waren kurz ein Paar.','Sie waren Nachbarn.','Sie waren im selben Ruderteam.'], c:'n', l:'früher ein Paar', p:'S. 90'},
+     {a:'blaine', b:'ellison', q:'Was hat Blaine Ellison angetan?', o:['Er hat ein schlimmes Gerücht über ihn verbreitet.','Er hat ihn beim Rudern verletzt.','Er hat sein Auto beschädigt.'], c:'n', l:'Gerücht', p:'S. 96'},
+     {a:'fergus', b:'ellison', q:'Wie stehen Fergus und Ellison zueinander?', o:['Sie hatten eine heimliche Affäre. Jetzt streiten sie.','Sie sind ein glückliches Paar.','Sie sind Brüder.'], c:'n', l:'Affäre, jetzt Streit', p:'S. 53 und 95–97'}
+    ]},
+   {type:'traits', id:'f10', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Neue Belege über mich. Danach schreibst du deine erste Charakterisierung.',
+    items:[
+     {t:'Trägt ein schwarzes Kleid und die Haare in leichten Wellen', a:'aussen', p:'S. 89'},
+     {t:'Ihr Vater wurde abgeschoben, als sie noch klein war', a:'leben', p:'S. 102'},
+     {t:'Macht sich Sorgen um ihre Mutter und Caye', a:'innen', p:'S. 101'},
+     {t:'Schüttelt den Kopf, als Fergus ihr den Joint hinhält', a:'verhalten', p:'S. 99'}
+    ]},
+   {type:'char', id:'h10', title:'Charakterisierung schreiben: Izzy', person:'izzy', needs:'f10'}
+  ]},
+ {id:'a11', title:'Akte 11', sub:'Kapitel 11', pages:'S. 103–108', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Zwei Monate zurück. Meine Wohnung, meine Schwester. Und Blaine vor der Tür.','Merk dir, was im Hof passiert.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 11?', o:['Zwei Monate vor der Fahrt nach Ashwood Manor','Fünf Wochen vorher','Am zweiten Abend auf der Insel'], p:'S. 103', x:'Über dem Kapitel steht: „Izzys Wohnung – Vor zwei Monaten“.'},
+   {q:'Wer erzählt in Kapitel 11?', o:['Ein Er/Sie-Erzähler, aus Izzys Sicht','Izzy in der Ich-Form','Ein Er/Sie-Erzähler, aus Blaines Sicht'], p:'S. 103', x:'Hier steht „Izzy half Caye …“, nicht „ich“. Wir erfahren, was Izzy denkt.'},
+   {q:'Was bringt Blaine Izzy?', o:['Ein Anstecksträußchen für den Ball','Ein Kleid für den Ball','Eine Einladung zur Party'], p:'S. 103', x:'Kassidy hat Blaine gebeten, die Blumen für den Ball abzuholen.'},
+   {q:'Mit wem geht Izzy zum Ball?', o:['Mit Fergus','Mit Ellison','Mit Marlowe'], p:'S. 104', x:'Izzy fragt: „Ist Fergus sehr genervt, dass er mit mir zum Ball gehen muss?“'},
+   {q:'Warum kommt Ellison nicht zum Ball?', o:['Er macht das Haus für die Afterparty in Boston fertig.','Er hat einen Ruderwettkampf.','Er hat keine Einladung bekommen.'], p:'S. 104', x:'Ellison bereitet in Boston das Haus für die Afterparty vor.'},
+   {q:'Was macht Blaine mit Caye?', o:['Er füttert sie mit Apfelmus.','Er liest ihr ein Buch vor.','Er hilft ihr bei den Hausaufgaben.'], p:'S. 105', x:'Blaine füttert Caye und macht dabei Flugzeuggeräusche.'},
+   {q:'Wo sehen sich Blaine und Izzys Mutter jeden Donnerstag?', o:['Beim Nachhilfeunterricht','Im Fitnessstudio','Im Country Club'], p:'S. 105', x:'Izzys Mutter ist Lehrerin. Sie sieht Blaine donnerstags beim Nachhilfeunterricht.'},
+   {q:'Welches Wetter liebt Caye?', o:['Regen','Blitze','Schnee'], p:'S. 106', x:'Izzy erklärt: Caye liebt Regen, aber Blitze hasst sie.'},
+   {q:'Was macht Blaine im Hof?', o:['Er tanzt im strömenden Regen.','Er repariert sein Auto.','Er streitet mit einem Nachbarn.'], p:'S. 106–107', x:'Blaine tanzt im Regen, bis er ganz nass ist. Caye freut sich sehr.'},
+   {q:'Was will Izzys Mutter am Ende?', o:['Izzy soll nicht mit Blaine allein sein.','Izzy soll nicht zum Ball gehen.','Izzy soll Blaine zum Essen einladen.'], p:'S. 107', x:'Die Mutter ist wütend. Izzy soll nicht mit Blaine allein sein, egal ob die Mutter da ist oder nicht.'}
+  ],
+  tasks:[
+   {type:'time', id:'z11', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 11?', o:['Zwei Monate vor Kapitel 1','Fünf Wochen vor Kapitel 1','Neun Monate vor Kapitel 1'], p:'S. 103',
+    kap:'Kapitel 11', label:'Am Tag vor dem Ball besucht Blaine Izzy und Caye. Er tanzt im Regen.', when:'vor 2 Monaten', t:-60},
+   {type:'steps', id:'zt11', title:'Zeitleiste ordnen', izzy:'Das Buch springt in der Zeit. Bring die Ereignisse in die richtige Reihenfolge: vom frühesten bis zum spätesten.',
+    items:['Marlowe trifft Izzy in der Pegasus-Buchhandlung.','Fergus und Blaine warten im Innenhof der Schule.','Blaine tanzt im Regen vor Izzy und Caye.','Chloe und Blaine schreiben sich heimlich Nachrichten.','Kassidy schenkt Izzy im Heimkino die Woche auf Ashwood Manor.','Die Gruppe fährt mit der Yacht nach Sparrow Island.','Beim Abendessen streiten sich Ellison, Fergus und Blaine.']},
+   {type:'steps', id:'s11', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Blaine kommt zu Izzys Wohnung und bringt ihr die Blumen.','Blaine erzählt vom Plan für den Ball und die Afterparty.','Blaine füttert Caye mit Apfelmus.','Izzys Mutter kommt nach Hause.','Alle gehen nach draußen, weil Caye den Regen sehen will.','Blaine tanzt im Hof und fährt danach weg.','Die Mutter sagt Izzy, dass sie nicht mit Blaine allein sein soll.']},
+   {type:'summary', id:'w11', title:'Inhaltsangabe schreiben', needs:'s11'},
+   {type:'clues', id:'c11', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+    persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Tanzt während eines Gewitters im Hof eines Apartmenthauses', a:'blaine', p:'S. 106–107'},
+     {t:'Soll nicht mit Blaine allein sein', a:'izzy', p:'S. 107'},
+     {t:'Bereitet in Boston das Haus für die Afterparty vor', a:'ellison', p:'S. 104'}
+    ]},
+   {type:'link', id:'l11', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 11, S. 106–107', q:'Blaine tanzt während eines Gewitters im Hof von Izzys Apartmenthaus.', o:['Prolog: Das „Ich“ erinnert sich, wie Blaine im Gewitter in einem Hof getanzt hat.','Kapitel 6: Izzy und Kassidy tanzen Charleston.','Kapitel 8: Izzy sitzt im Garten am Brunnen.'], x:'In beiden Spuren tanzt Blaine im Gewitter. Wer hat ihn dabei gesehen? Lies S. 106–107 noch einmal.'},
+     {src:'Kapitel 11, S. 107', q:'Izzys Mutter will nicht, dass Izzy mit Blaine allein ist.', o:['Kapitel 8: Izzy weiß von einem Muttermal an Blaines Oberschenkel.','Kapitel 5: Izzy ist Chefredakteurin der Schülerzeitung.','Kapitel 2: Izzy schläft auf dem Ausziehsofa.'], x:'Beide Spuren werfen die Frage auf: Wie nah stehen sich Izzy und Blaine?'}
+    ]},
+   {type:'traits', id:'f11', title:'Figurenmappe: Blaine', person:'blaine', izzy:'Hier zeigt Blaine eine andere Seite. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Fährt einen Jaguar', a:'leben', p:'S. 107'},
+     {t:'Füttert Caye und macht dabei Flugzeuggeräusche', a:'verhalten', p:'S. 105'},
+     {t:'Caye mag ihn sehr', a:'bez', p:'S. 104'}
     ]}
   ]}
 ];

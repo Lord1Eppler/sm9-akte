@@ -29,7 +29,7 @@ function quizItems(a){
 }
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -153,7 +153,7 @@ function viewAkte(aid){
   tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
     const locked = !st.quiz.done || (t.needs && !TS(aid,t.needs).done);
-    const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : 'Gesperrt – erst die Handlungsschritte ordnen';
+    const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a.izzy)+`<div class="grid">${tiles}</div>`;
@@ -188,6 +188,7 @@ function viewTask(aid,tid){
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`;
   if(t.type==='steps') return head+viewSteps(aid,t);
   if(t.type==='summary') return head+viewSummary(aid,t);
+  if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
   if(t.type==='rels') return head+viewRels(aid,t);
   if(t.type==='build') return head+viewBuildList(aid,t);
@@ -199,7 +200,7 @@ function viewTask(aid,tid){
 }
 function viewSteps(aid,t){
   const ts=TS(aid,t.id);
-  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><p></p><button class="btn" data-act="go" data-arg="task:${aid}:w1">Weiter zur Inhaltsangabe</button>`;
+  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
   if(!T.steps || T.stepsFor!==aid+t.id){ T.steps=[]; T.pool=shuffle(t.items.map((_,i)=>i)); T.stepsFor=aid+t.id; T.stepFb=''; }
   const placed = T.steps.map((k,n)=>`<button class="card placed" data-act="unstep" data-arg="${n}"><span class="num">${n+1}</span><span>${t.items[k]}</span></button>`).join('');
   const pool = T.pool.filter(k=>!T.steps.includes(k)).map(k=>`<button class="card" data-act="step" data-arg="${k}">${t.items[k]}</button>`).join('');
@@ -217,6 +218,17 @@ function viewSummary(aid,t){
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
+}
+function viewChar(aid,t){
+  const ts=TS(aid,t.id), m=S.traits[t.person]||{}, name=PERSONS[t.person].name, starts=level()==='foerder'?((LEVELS[aid]||{}).f||{}).starts:null;
+  const checks=['Einleitung: Titel, Autorin, Name und Rolle der Figur','Mindestens drei verschiedene Bereiche der Figurenmappe benutzt',starts?'Zwei Eigenschaften mit Beleg und Erklärung':'Mindestens drei Behauptungen mit Beleg und Erklärung','Seitenzahlen angegeben','Im Präsens geschrieben','Schluss mit Gesamteindruck'];
+  if(!ts.checks) ts.checks=[];
+  const cards=TRAIT_CATS.map(([k,l])=>`<div class="tile" style="min-height:0"><span class="t">${l}</span>${(m[k]||[]).length?m[k].map(x=>`<span>${x.t} <span class="muted">(${x.p})</span></span>`).join(''):`<span class="s">${k==='entw'?'Kommt später im Buch':'Noch nichts gesammelt'}</span>`}</div>`).join('');
+  return izzy('Jetzt schreibst du über mich. Nimm dir ein Blatt und schreibe deine erste Charakterisierung. Deine Figurenmappe hilft dir. Danach kommt das Blatt in deine Mappe.')+merkBox(MERK_CHARAKTER2)+
+  (starts?`<div class="panel"><h3>Satzanfänge</h3>${starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join('')}</div>`:'')+
+  `<div class="panel"><h3>Deine Figurenmappe: ${name}</h3><p class="muted">Du musst nicht alles benutzen. Wähle die Stellen aus, die am besten passen.</p><div class="grid">${cards}</div></div>
+  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Charakterisierung das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Charakterisierung fertig</button>`}`;
 }
 function viewClues(aid,t){
   const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
@@ -272,7 +284,7 @@ function viewLink(aid,t){
   const opts=T.lorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="linkAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
   let fb='';
   if(T.lsolved) fb=`<div class="fb ok"><b>Verbunden.</b> ${item.x}</div><button class="btn" data-act="linkNext" data-arg="${aid}:${t.id}">Weiter</button>`;
-  else if(T.lwrong.length) fb=`<div class="fb no"><b>Passt nicht.</b> Lies die Spuren noch einmal genau. Welches Wort taucht in beiden auf?</div>`;
+  else if(T.lwrong.length) fb=`<div class="fb no"><b>Passt nicht.</b> Lies die Spuren noch einmal genau. Was haben beide gemeinsam?</div>`;
   if(T.helpNote&&!T.lsolved) fb+=helpNoteBox();
   return (T.lsolved?'':helpBtn(`opt:${aid}:link:${t.id}`))+izzy(t.izzy)+`<div class="prog">Verbindung ${ts.i+1} von ${t.items.length}</div><div class="panel"><div class="prog">Neue Spur (${item.src})</div><p class="q" style="margin:0">${item.q}</p></div><p>Welche frühere Spur passt dazu?</p><div class="opts">${opts}</div>${fb}`;
 }
@@ -301,13 +313,13 @@ function helpBtn(arg){ return `<div class="row" style="justify-content:flex-end;
 function helpNoteBox(){ return `<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a">${T.helpNote}</div>`; }
 function viewCloze(aid,t){
   const ts=TS(aid,t.id), c=t.cloze;
-  if(T.czFor!==aid+t.id){ T.cz={sel:c.gaps.map(()=>-1), pool:shuffle(c.gaps), wrong:[], ok:false}; T.czFor=aid+t.id; }
-  const z=T.cz, parts=c.text.split(/\{(\d+)\}/);
+  if(T.czFor!==aid+t.id){ { const all=shuffle(c.gaps); T.cz={sel:c.gaps.map(()=>-1), pools:c.gaps.map((g,i)=>c.wrong?shuffle([g,c.wrong[i]]):all), wrong:[], ok:false}; } T.czFor=aid+t.id; }
+  const pic=c.person?`<div style="width:130px;height:130px;margin:0 auto 12px">${avatarSVG(c.person,true)}</div>`:'', z=T.cz, parts=c.text.split(/\{(\d+)\}/);
   const full=parts.map((x,i)=>i%2? `<b>${c.gaps[+x]}</b>` : x).join('');
-  if(ts.done) return `<div class="panel" style="font-size:20px;line-height:1.7">${full}</div><div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>`;
-  if(z.ok) return `<div class="fb ok"><b>Richtig!</b> Alle Lücken stimmen.</div><div class="panel" style="font-size:20px;line-height:1.7">${full}</div>`+izzy('Schreibe diesen Text jetzt auf dein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.')+`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">Inhaltsangabe fertig</button>`;
-  const html=parts.map((x,i)=>{ if(!(i%2)) return x; const g=+x; const w=z.sel[g]<0?'antippen':z.pool[z.sel[g]]; return `<button class="gap ${z.wrong.includes(g)?'bad':''} ${z.sel[g]<0?'empty':''}" data-act="gapTap" data-arg="${g}">${w}</button>`; }).join('');
-  return izzy('Tippe auf eine Lücke, bis das richtige Wort dasteht.')+`<div class="panel" style="font-size:20px;line-height:2.3">${html}</div>${z.wrong.length?`<div class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht. Tippe sie weiter an.</div>`:''}<button class="btn" data-act="checkCloze" data-arg="${aid}:${t.id}" ${z.sel.includes(-1)?'disabled':''}>Prüfen</button>`;
+  if(ts.done) return `<div class="panel" style="font-size:20px;line-height:1.7">${pic}${full}</div><div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>`;
+  if(z.ok) return `<div class="fb ok"><b>Richtig!</b> Alle Lücken stimmen.</div><div class="panel" style="font-size:20px;line-height:1.7">${pic}${full}</div>`+izzy(c.sheet||'Schreibe diesen Text jetzt auf dein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.')+`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">${c.doneLabel||'Inhaltsangabe fertig'}</button>`;
+  const html=parts.map((x,i)=>{ if(!(i%2)) return x; const g=+x; const w=z.sel[g]<0?'antippen':z.pools[g][z.sel[g]]; return `<button class="gap ${z.wrong.includes(g)?'bad':''} ${z.sel[g]<0?'empty':''}" data-act="gapTap" data-arg="${g}">${w}</button>`; }).join('');
+  return izzy('Tippe auf eine Lücke, bis das richtige Wort dasteht.')+`<div class="panel" style="font-size:20px;line-height:2.3">${pic}${html}</div>${z.wrong.length?`<div class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht. Tippe sie weiter an.</div>`:''}<button class="btn" data-act="checkCloze" data-arg="${aid}:${t.id}" ${z.sel.includes(-1)?'disabled':''}>Prüfen</button>`;
 }
 function viewKurz(aid){
   const a=A(aid), av=LEVELS[aid].av;
@@ -330,7 +342,7 @@ function viewBoard(){
 function viewFigs(){
   const ps=knownPersons().filter(p=>p!=='unbekannt');
   const W=900,H=690;
-  const pos={kassidy:[450,320],blaine:[450,90],fergus:[760,180],ellison:[770,450],marlowe:[150,450],chloe:[480,590],izzy:[170,170],unbekannt:[790,580]};
+  const pos={kassidy:[90,360],marlowe:[125,130],izzy:[450,70],ellison:[775,130],fergus:[810,360],blaine:[640,570],chloe:[260,570],unbekannt:[530,215]};
   const colr={g:'#3ddc84',y:'#ffd23d',r:'#ff5d6a'};
   const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c9d1db" stroke-width="5" stroke-linecap="round"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
   const nodes=[...ps, ...(knownPersons().includes('unbekannt')?['unbekannt']:[])].map(p=>{ const [x,y]=pos[p]; return `<g data-act="figInfo" data-arg="${p}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="#22262e" stroke="${PERSONS[p].color}" stroke-width="3" ${p==='unbekannt'?'stroke-dasharray="6 6"':''}/><svg x="${x-40}" y="${y-40}" width="80" height="80">${avatarSVG(p,true)}</svg><text x="${x}" y="${y+66}" text-anchor="middle" font-size="19" font-weight="800" fill="#e9edf2" letter-spacing="1.5" stroke="#1b1e25" stroke-width="7" paint-order="stroke">${PERSONS[p].name.toUpperCase()}</text></g>`; }).join('');
@@ -425,7 +437,7 @@ const ACT = {
       T.hide=T.hide||[];
       const cand=order.filter(k=>k!==0 && !wrong.includes(k) && !T.hide.includes(k));
       if(cand.length>1) T.hide.push(cand[Math.floor(Math.random()*cand.length)]);
-      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Welches Wort taucht in beiden auf?'}`;
+      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Was haben beide gemeinsam?'}`;
     }
     if(kind==='step'){ const tidd=ctx; let n=0; while(n<T.steps.length && T.steps[n]===n) n++; T.steps=T.steps.slice(0,n); T.steps.push(n); T.stepFb=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Schritt ${n+1} liegt jetzt richtig.</div>`; logHelp(aid,'steps:'+tidd); render(); return; }
     if(kind==='chip'){
@@ -437,8 +449,8 @@ const ACT = {
     }
     logHelp(aid, ctx+(tid?':'+tid:'')); render();
   },
-  gapTap(i){ const z=T.cz, g=+i; z.sel[g]=(z.sel[g]+1)%z.pool.length; z.wrong=z.wrong.filter(x=>x!==g); render(); },
-  checkCloze(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), z=T.cz, ts=TS(aid,tid); z.wrong=t.cloze.gaps.map((g,i)=>z.pool[z.sel[i]]===g?-1:i).filter(i=>i>=0); if(!z.wrong.length) z.ok=true; else { ts.fails++; save(); } render(); },
+  gapTap(i){ const z=T.cz, g=+i; z.sel[g]=(z.sel[g]+1)%z.pools[g].length; z.wrong=z.wrong.filter(x=>x!==g); render(); },
+  checkCloze(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), z=T.cz, ts=TS(aid,tid); z.wrong=t.cloze.gaps.map((g,i)=>z.pools[i][z.sel[i]]===g?-1:i).filter(i=>i>=0); if(!z.wrong.length) z.ok=true; else { ts.fails++; save(); } render(); },
   wk(i){ const n=+i; T.wk=T.wk.includes(n)?T.wk.filter(x=>x!==n):[...T.wk,n]; render(); },
   kurzDone(aid){ AS(aid).kurz=true; save(); V='akte:'+aid; render(); },
   setAv(arg){ const [g,k]=arg.split(':'); T.draft[g]=k; T.buildFb=''; render(); },

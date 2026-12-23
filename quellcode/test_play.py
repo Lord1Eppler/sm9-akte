@@ -1,7 +1,7 @@
 import sys, pathlib
 from playwright.sync_api import sync_playwright
-URL = 'file://' + str(pathlib.Path('/home/claude/sm9/dist/index.html'))
-OUT = pathlib.Path('/home/claude/sm9/shots'); OUT.mkdir(exist_ok=True)
+URL = (pathlib.Path(__file__).resolve().parent/'dist'/'index.html').as_uri()
+OUT = pathlib.Path('/tmp/sm9-shots'); OUT.mkdir(exist_ok=True)
 
 def run(w, h, tag, q=''):
     errs = []
@@ -54,19 +54,27 @@ def run(w, h, tag, q=''):
                     shot(f'{aid}_{tid}_help')
                     for k in range(2, cnt): click(f'[data-act=step][data-arg="{k}"]')
                     click('[data-act=checkSteps]'); shot(f'{aid}_{tid}_done')
+                    pg.locator('.cards ~ button.btn').last.click()  # Weiter-Knopf muss eine gültige Seite öffnen
+                    assert pg.locator('h1').inner_text().lower() != 'handlungsschritte ordnen', 'Weiter-Knopf defekt'
+                    pg.evaluate(f'V="akte:{aid}"; render()'); continue
                 elif typ == 'cloze':
                     shot(f'{aid}_{tid}_start')
                     gaps = pg.evaluate(f'TK("{aid}","{tid}").cloze.gaps')
                     for gi in range(len(gaps)): click(f'[data-act=gapTap][data-arg="{gi}"]')
+                    if pg.evaluate(f'T.cz.pools[0][T.cz.sel[0]]') == gaps[0]: click('[data-act=gapTap][data-arg="0"]')
                     click('[data-act=checkCloze]'); shot(f'{aid}_{tid}_wrong')
                     for gi, g in enumerate(gaps):
                         for _ in range(len(gaps)+1):
-                            if pg.evaluate(f'T.cz.pool[T.cz.sel[{gi}]]') == g: break
+                            if pg.evaluate(f'T.cz.pools[{gi}][T.cz.sel[{gi}]]') == g: break
                             click(f'[data-act=gapTap][data-arg="{gi}"]')
                     click('[data-act=checkCloze]'); shot(f'{aid}_{tid}_ok'); click('[data-act=summaryDone]')
                 elif typ == 'summary':
                     shot(f'{aid}_{tid}_start')
                     for i in range(5): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
+                    click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'char':
+                    shot(f'{aid}_{tid}_start')
+                    for i in range(6): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
                 elif typ == 'clues':
                     items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[x.t,x.a])')

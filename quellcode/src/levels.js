@@ -144,5 +144,59 @@ const LEVELS = {
     {q:'Wer war Junior-Landesmeister im Tennis? Schau auf Seite 77 nach.', o:['Fergus','Marlowe','Blaine'], x:'Fergus war Junior-Landesmeister.'},
     {q:'Wie viele Tennisplätze hat Marlowes Familie? Schau auf Seite 78 nach.', o:['vier','zwei','zehn'], x:'Die Familie hat vier Tennisplätze.'}
    ]}
+ },
+ a9:{
+  f:{quiz:[0,1,2,3,5,7,8,9], steps:[0,1,3,5,6], clues:[0,2,3], links:[0], traits:[0,2,3],
+     cloze:{text:'In Kapitel 9 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung fünf {0} zurück. Chloe schreibt sich heimlich mit {1}. Die beiden haben eine {2}, obwohl er noch eine Freundin hat. Er kündigt an, dass er bald mit {3} Schluss macht. Am Ende fragt Chloe nach dem {4} am nächsten Tag.',
+            gaps:['Wochen','Blaine','Affäre','Kassidy','Treffen']}},
+  av:{
+   clues:[{t:'Sie schreibt heimlich mit Blaine.', a:'chloe', p:'S. 84'},{t:'Er betrügt seine Freundin Kassidy.', a:'blaine', p:'S. 86'}],
+   kurz:['Dieses Kapitel spielt fünf Wochen vorher.','Chloe sitzt auf ihrem Bett. Sie hat ihr Handy in der Hand.','Sie schreibt mit Blaine.','Blaine ist der Freund von Kassidy. Aber er trifft auch Chloe. Das ist ein Geheimnis.','Chloe ist sehr verliebt in Blaine.','Blaine schreibt: Er will bald mit Kassidy Schluss machen.','Chloe ist auch eifersüchtig. Sie denkt: Vielleicht trifft Blaine noch andere Mädchen.','Chloe fragt: Treffen wir uns morgen?','Blaine schickt nur einen Daumen nach oben.'],
+   words:[['Schluss machen','eine Beziehung beenden'],['eifersüchtig','man hat Angst, dass der Partner jemand anderen liebt'],['betrügen','heimlich noch eine andere Person lieben oder küssen'],['der Daumen','der dicke, kurze Finger an der Hand']],
+   quiz:[
+    {q:'Richtig oder falsch? Chloe schreibt mit Blaine.', o:['Richtig','Falsch'], x:'Richtig. Chloe und Blaine schreiben sich Nachrichten.'},
+    {q:'Richtig oder falsch? Chloe ist in Blaine verliebt.', o:['Richtig','Falsch'], x:'Richtig. Chloe ist sehr verliebt.'},
+    {q:'Richtig oder falsch? Blaine schickt am Ende eine lange Nachricht.', o:['Falsch','Richtig'], x:'Falsch. Er schickt nur einen Daumen nach oben.'},
+    {q:'Welchen Sport macht Chloe? Schau auf Seite 87 nach.', o:['Lacrosse','Fußball','Schwimmen'], x:'Chloe spielt Lacrosse.'},
+    {q:'Wo wollen sich Chloe und Blaine treffen? Schau auf Seite 88 nach.', o:['am Aussichtspunkt','im Kino','am Hafen'], x:'Sie wollen sich am Aussichtspunkt treffen.'}
+   ]}
+ },
+ a10:{
+  f:{quiz:[0,1,2,3,7,8,11,13], steps:[0,2,4,5,6], clues:[0,1,2,3], links:[0], traits:[0,1,2,3],
+     cloze:{text:'In Kapitel 10 des Romans „Suddenly a Murder“ von Lauren Muñoz setzt sich Izzy zu dem betrunkenen {0} ans Klavier. Beim Abendessen gibt es einen {1}. Es kommt heraus, dass {2} ein Gerücht über Ellison verbreitet hat. Deshalb wurde Ellison von der {3} verhört. Nach dem Essen redet Izzy mit {4} in der Bibliothek.',
+            gaps:['Fergus','Streit','Blaine','Polizei','Marlowe']},
+     starts:['<b>Einleitung:</b> In dem Roman „Suddenly a Murder“ von Lauren Muñoz ist Izzy …','<b>Aussehen:</b> Izzy hat … (S. …).','<b>Leben:</b> Sie wohnt mit … in … (S. …).','<b>Eigenschaft 1:</b> Izzy ist … Das sieht man daran, dass sie … (S. …). Das zeigt, dass …','<b>Eigenschaft 2:</b> Außerdem ist Izzy … Das sieht man daran, dass sie … (S. …). Das zeigt, dass …','<b>Schluss:</b> Insgesamt wirkt Izzy auf mich …, weil …']},
+  av:{
+   steck:{person:'izzy', sheet:'Schreibe den Steckbrief jetzt auf ein Blatt. Lege das Blatt danach in deine Mappe.', doneLabel:'Steckbrief fertig',
+    text:'Das ist <b>Izzy</b>.<br>Ihre Haare sind {0}.<br>Izzy wohnt in einer {1}.<br>Ihre Schwester heißt {2}.<br>Ihre beste Freundin heißt {3}.<br>Izzy arbeitet in einer {4}.<br>Izzy hat Angst um {5}.',
+    gaps:['lang und lockig','kleinen Wohnung','Caye','Kassidy','Buchhandlung','ihre Familie'],
+    wrong:['kurz und glatt','großen Villa','Gia','June','Bäckerei','ihr Auto']},
+   clues:[{t:'Er ist betrunken und traurig.', a:'fergus', p:'S. 91'},{t:'Die Polizei hat ihn befragt.', a:'ellison', p:'S. 97'}],
+   kurz:['Es ist der zweite Abend im Haus.','Fergus hat viel Wein getrunken. Er ist traurig.','Fergus sagt zu Izzy: Marlowe mag dich.','Beim Essen gibt es einen großen Streit.','Fergus spricht über einen toten Lehrer. Der Lehrer heißt Mr Benson.','Früher hat Blaine eine Lüge erzählt: Ellison hat den Lehrer getötet.','Das war nicht wahr. Aber die Polizei hat Ellison Fragen gestellt.','Ellison ist sehr wütend auf Blaine. Blaine sagt: Es tut mir leid.','Danach redet Izzy mit Marlowe. Marlowes Bruder ist gestorben. Der Grund waren Drogen.','Izzy erzählt von ihrer Familie. Ihr Vater musste das Land verlassen.','Izzy hat Angst: Wer hilft ihrer Mutter und Caye, wenn sie weg ist?'],
+   words:[['betrunken','man hat zu viel Alkohol getrunken'],['die Lüge','etwas, das nicht wahr ist'],['der Streit','Menschen reden laut und böse miteinander'],['Es tut mir leid.','das sagt man, wenn man einen Fehler gemacht hat']],
+   quiz:[
+    {q:'Richtig oder falsch? Beim Essen gibt es einen Streit.', o:['Richtig','Falsch'], x:'Richtig. Es gibt einen großen Streit.'},
+    {q:'Richtig oder falsch? Ellison hat den Lehrer getötet.', o:['Falsch','Richtig'], x:'Falsch. Das war eine Lüge von Blaine.'},
+    {q:'Richtig oder falsch? Marlowes Bruder ist gestorben.', o:['Richtig','Falsch'], x:'Richtig. Marlowe erzählt Izzy davon.'},
+    {q:'Welche Farbe hat Izzys Kleid? Schau auf Seite 89 nach.', o:['schwarz','grün','gelb'], x:'An diesem Abend ist Izzys Kleid schwarz.'},
+    {q:'An welchem Instrument sitzt Fergus? Schau auf Seite 90 nach.', o:['am Klavier','am Schlagzeug','an der Gitarre'], x:'Fergus sitzt am Klavier.'},
+    {q:'Wo liest Marlowe am Abend? Schau auf Seite 99 nach.', o:['in der Bibliothek','im Garten','in der Küche'], x:'Marlowe liest in der Bibliothek.'}
+   ]}
+ },
+ a11:{
+  f:{quiz:[0,1,2,3,5,7,8,9], clues:[0,1,2], links:[0], traits:[0,1,2], items:{s11:[0,2,3,5,6], zt11:[0,2,3,5,6]},
+     cloze:{text:'In Kapitel 11 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung zwei Monate zurück. {0} kommt zu Izzys Wohnung und bringt ihr {1} für den Ball. Er füttert Izzys Schwester {2} mit Apfelmus. Danach tanzt er im {3}. Am Ende sagt die {4}, dass Izzy nicht mit ihm allein sein soll.',
+            gaps:['Blaine','Blumen','Caye','Regen','Mutter']}},
+  av:{
+   clues:[{t:'Er tanzt im Regen.', a:'blaine', p:'S. 107'},{t:'Ihre Mutter ist wütend auf sie.', a:'izzy', p:'S. 107'}],
+   kurz:['Dieses Kapitel spielt zwei Monate vorher.','Izzy ist zu Hause. Sie hilft ihrer Schwester Caye beim Essen.','Blaine kommt. Er bringt Blumen für den Ball.','Caye mag Blaine sehr. Blaine gibt ihr Apfelmus.','Alle lachen. Dann kommt Izzys Mutter nach Hause.','Es regnet und donnert. Caye liebt den Regen.','Blaine geht in den Hof und tanzt im Regen. Caye freut sich sehr.','Blaine fährt weg. Die Mutter ist wütend.','Sie sagt: Izzy soll nicht mit Blaine allein sein.'],
+   words:[['der Ball','hier: ein Fest, auf dem man tanzt'],['das Apfelmus','weiches Essen aus Äpfeln'],['der Hof','ein freier Platz bei einem Haus'],['es donnert','man hört das laute Geräusch bei einem Gewitter']],
+   quiz:[
+    {q:'Richtig oder falsch? Blaine bringt Blumen.', o:['Richtig','Falsch'], x:'Richtig. Die Blumen sind für den Ball.'},
+    {q:'Richtig oder falsch? Caye hat Angst vor Blaine.', o:['Falsch','Richtig'], x:'Falsch. Caye mag Blaine sehr.'},
+    {q:'Richtig oder falsch? Blaine tanzt im Regen.', o:['Richtig','Falsch'], x:'Richtig. Er tanzt im Hof.'},
+    {q:'Was isst Caye? Schau auf Seite 103 nach.', o:['Apfelmus','Suppe','Brot'], x:'Caye isst Apfelmus.'},
+    {q:'Welches Auto hat Blaine? Schau auf Seite 107 nach.', o:['einen Jaguar','einen Porsche','einen Ferrari'], x:'Blaine hat einen Jaguar.'}
+   ]}
  }
 };
