@@ -1,0 +1,148 @@
+import sys, pathlib
+from playwright.sync_api import sync_playwright
+URL = 'file://' + str(pathlib.Path('/home/claude/sm9/dist/index.html'))
+OUT = pathlib.Path('/home/claude/sm9/shots'); OUT.mkdir(exist_ok=True)
+
+def run(w, h, tag, q=''):
+    errs = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={'width': w, 'height': h})
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.goto(URL+q)
+        n = [0]
+        def shot(name):
+            n[0] += 1
+            pg.screenshot(path=str(OUT / f'{tag}_{n[0]:02d}_{name}.png'), full_page=True)
+        def click(sel):
+            pg.locator(sel).first.click()
+        pg.fill('#codein', 'm417'); shot('login'); click('button[type=submit]')
+        shot('intro'); click('[data-act=go][data-arg=howto]'); shot('howto'); click('[data-act=introDone]'); shot('hub')
+        for ai in range(pg.evaluate('AKTEN.length')):
+            aid = f'a{ai}'
+            click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte')
+            if pg.locator(f'[data-arg="kurz:{aid}"]').count():
+                click(f'[data-arg="kurz:{aid}"]'); click('[data-act=wk][data-arg="0"]'); shot(f'{aid}_kurz'); click('[data-act=kurzDone]')
+            click(f'[data-arg="quiz:{aid}"]'); shot(f'{aid}_merk')
+            if pg.locator('[data-act=merkOk]').count(): click('[data-act=merkOk]')
+            nq = pg.evaluate(f'quizItems(A("{aid}")).length')
+            for i in range(nq):
+                if i == 1 and pg.locator('[data-act=askHelp]').count():
+                    click('[data-act=askHelp]')
+                    if pg.locator('[data-act=doHelp]').count(): shot(f'{aid}_help_confirm'); click('[data-act=doHelp]')
+                    shot(f'{aid}_help_done')
+                if i == 0:
+                    wrong = pg.locator('[data-act=answer]:not([data-arg$=":0"])').first
+                    wrong.click(); shot(f'{aid}_q_wrong')
+                click(f'[data-act=answer][data-arg="{aid}:0"]')
+                if i == 0: shot(f'{aid}_q_right')
+                click('[data-act=nextQ]')
+            shot(f'{aid}_quizend'); click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte_open')
+            tasks = pg.evaluate(f'tasksFor("{aid}").map(t=>[t.id,t.type])')
+            for tid, typ in tasks:
+                click(f'[data-arg="task:{aid}:{tid}"]')
+                if typ == 'steps':
+                    shot(f'{aid}_{tid}_start')
+                    cnt = pg.evaluate(f'TK("{aid}","{tid}").items.length')
+                    # erst falsch: Schritt 1,3 ...
+                    order=[0,2,1]+list(range(3,cnt))
+                    for k in order: click(f'[data-act=step][data-arg="{k}"]')
+                    click('[data-act=checkSteps]'); shot(f'{aid}_{tid}_wrong')
+                    click('[data-act=askHelp]')
+                    if pg.locator('[data-act=doHelp]').count(): click('[data-act=doHelp]')
+                    shot(f'{aid}_{tid}_help')
+                    for k in range(2, cnt): click(f'[data-act=step][data-arg="{k}"]')
+                    click('[data-act=checkSteps]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'cloze':
+                    shot(f'{aid}_{tid}_start')
+                    gaps = pg.evaluate(f'TK("{aid}","{tid}").cloze.gaps')
+                    for gi in range(len(gaps)): click(f'[data-act=gapTap][data-arg="{gi}"]')
+                    click('[data-act=checkCloze]'); shot(f'{aid}_{tid}_wrong')
+                    for gi, g in enumerate(gaps):
+                        for _ in range(len(gaps)+1):
+                            if pg.evaluate(f'T.cz.pool[T.cz.sel[{gi}]]') == g: break
+                            click(f'[data-act=gapTap][data-arg="{gi}"]')
+                    click('[data-act=checkCloze]'); shot(f'{aid}_{tid}_ok'); click('[data-act=summaryDone]')
+                elif typ == 'summary':
+                    shot(f'{aid}_{tid}_start')
+                    for i in range(5): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
+                    click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'clues':
+                    items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[x.t,x.a])')
+                    shot(f'{aid}_{tid}_start')
+                    first = True
+                    for t, a in items:
+                        pg.locator('[data-act=pickClue]', has_text=t).first.click()
+                        if first:
+                            pg.locator(f'[data-act=assign]:not([data-arg$=":{a}"])').first.click(); shot(f'{aid}_{tid}_wrong'); first = False
+                        click(f'[data-act=assign][data-arg="{aid}:{tid}:{a}"]')
+                    shot(f'{aid}_{tid}_done')
+                elif typ == 'rels':
+                    cnt = pg.evaluate(f'TK("{aid}","{tid}").items.length')
+                    shot(f'{aid}_{tid}_start')
+                    for i in range(cnt):
+                        click(f'[data-act=relAns][data-arg="{aid}:{tid}:0"]'); click('[data-act=relNext]')
+                    shot(f'{aid}_{tid}_done')
+                elif typ == 'time':
+                    shot(f'{aid}_{tid}_start')
+                    pg.locator('[data-act=timeAns]:not([data-arg$=":0"])').first.click(); shot(f'{aid}_{tid}_wrong')
+                    click(f'[data-act=timeAns][data-arg="{aid}:{tid}:0"]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'link':
+                    cnt = pg.evaluate(f'TK("{aid}","{tid}").items.length')
+                    shot(f'{aid}_{tid}_start')
+                    for i in range(cnt):
+                        if i == 0:
+                            pg.locator('[data-act=linkAns]:not([data-arg$=":0"])').first.click(); shot(f'{aid}_{tid}_wrong')
+                        click(f'[data-act=linkAns][data-arg="{aid}:{tid}:0"]')
+                        if i == 0: shot(f'{aid}_{tid}_right')
+                        click('[data-act=linkNext]')
+                    shot(f'{aid}_{tid}_done')
+                elif typ == 'traits':
+                    shot(f'{aid}_{tid}_merk'); click('[data-act=traitMerkOk]')
+                    items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[x.t,x.a])')
+                    first = True
+                    for t, a in items:
+                        pg.locator('[data-act=pickClue]', has_text=t).first.click()
+                        if first:
+                            pg.locator(f'[data-act=assignTrait]:not([data-arg$=":{a}"])').first.click(); shot(f'{aid}_{tid}_wrong'); first = False
+                        click(f'[data-act=assignTrait][data-arg="{aid}:{tid}:{a}"]')
+                    shot(f'{aid}_{tid}_done')
+                elif typ == 'build':
+                    persons = pg.evaluate(f'TK("{aid}","{tid}").persons')
+                    shot(f'{aid}_{tid}_start')
+                    for pi, per in enumerate(persons):
+                        click(f'[data-arg="build:{per}:{aid}:{tid}"]')
+                        if pi == 0:
+                            click('[data-act=finishAv]'); shot(f'{aid}_build_{per}_wrong')
+                            if not pg.locator('[data-act=setAv]').count(): continue
+                        req = pg.evaluate(f'REQ("{per}","{aid}","{tid}").req')
+                        for g, k in req.items():
+                            k = k[0] if isinstance(k, list) else k
+                            click(f'[data-act=setAv][data-arg="{g}:{k}"]')
+                        if pi < 2: shot(f'{aid}_build_{per}_ready')
+                        click('[data-act=finishAv]')
+                    shot(f'{aid}_{tid}_done')
+                click(f'[data-arg="akte:{aid}"]')
+            shot(f'{aid}_akte_end'); click('[data-arg=hub]')
+        shot('hub_end')
+        click('[data-arg=board]'); shot('board'); click('[data-arg=hub]')
+        click('[data-arg=figs]'); shot('figs')
+        pg.locator('[data-act=figInfo][data-arg=kassidy]').click(); shot('figinfo'); click('[data-act=closeModal]')
+        click('[data-arg=hub]'); click('[data-arg=avatars]'); shot('avatars')
+        click('[data-arg=hub]'); click('[data-arg=timeline]'); shot('timeline')
+        click('[data-arg=hub]'); click('[data-arg=mappe]'); shot('mappe')
+        # Reload: Stand bleibt?
+        pg.reload(); pg.fill('#codein', 'M-417'); click('button[type=submit]'); shot('reload_hub')
+        state = pg.evaluate('JSON.stringify({q0:S.akten.a0.quiz, q1:S.akten.a1.quiz, av:Object.keys(S.avatars), cl:Object.keys(S.clues)})')
+        print(tag, state)
+        click('[data-act=askReset]'); shot('reset_modal'); click('[data-act=doReset]'); shot('after_reset')
+        b.close()
+    print(tag, 'ERRORS:', errs)
+
+import sys
+mode=sys.argv[1] if len(sys.argv)>1 else 'regel'
+if mode=='regel':
+    run(1180, 820, 'quer'); run(820, 1180, 'hoch')
+else:
+    run(1180, 820, mode+'_quer', '?stufe='+mode); run(820, 1180, mode+'_hoch', '?stufe='+mode)
