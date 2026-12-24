@@ -72,6 +72,11 @@ def run(w, h, tag, q=''):
                     shot(f'{aid}_{tid}_start')
                     for i in range(5): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'verdacht':
+                    shot(f'{aid}_{tid}_start'); click('[data-act=suspect][data-arg=fergus]'); click('[data-act=suspect][data-arg=izzy]')
+                    nt = pg.locator('[data-act=tick]').count()
+                    for i in range(nt): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
+                    click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
                 elif typ == 'char':
                     shot(f'{aid}_{tid}_start')
                     for i in range(6): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')

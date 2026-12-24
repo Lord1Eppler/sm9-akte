@@ -198,5 +198,62 @@ const LEVELS = {
     {q:'Was isst Caye? Schau auf Seite 103 nach.', o:['Apfelmus','Suppe','Brot'], x:'Caye isst Apfelmus.'},
     {q:'Welches Auto hat Blaine? Schau auf Seite 107 nach.', o:['einen Jaguar','einen Porsche','einen Ferrari'], x:'Blaine hat einen Jaguar.'}
    ]}
+ },
+ a12:{
+  f:{quiz:[2,3,6,7,8,9,11,12], steps:[0,1,3,5,6], clues:[0,2,3,4], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 12 des Romans „Suddenly a Murder“ von Lauren Muñoz gerät Kassidy beim Schwimmen in eine {0}. Später entdeckt Izzy einen {1}. Dort belauscht sie, wie {2} die Affäre mit Chloe beendet. Danach schleicht Izzy mit einem {3} in sein Zimmer. Als sie wieder herauskommt, steht {4} vor ihr.',
+            gaps:['Strömung','Geheimgang','Blaine','Messer','Marlowe']}},
+  av:{
+   clues:[{t:'Sie geht mit einem Messer in Blaines Zimmer.', a:'izzy', p:'S. 116–117'},{t:'Er sieht Izzy vor Blaines Zimmer.', a:'marlowe', p:'S. 117'}],
+   kurz:['Die Freunde sind am Strand. Kassidy schwimmt im Meer.','Das Wasser zieht Kassidy weg. Das ist gefährlich.','Blaine springt ins Meer. Er will Kassidy helfen.','Kassidy kommt allein wieder an den Strand.','Später findet Izzy im Haus einen geheimen Gang.','Izzy hört Blaine und Chloe. Blaine macht mit Chloe Schluss.','Chloe ist sehr wütend. Blaine hat sie mit einer Geschlechtskrankheit angesteckt.','Izzy ist auch wütend auf Blaine.','Izzy nimmt das goldene Messer. Sie geht leise in Blaines Zimmer.','Izzy kommt wieder heraus. Vor der Tür steht Marlowe. Er hat sie gesehen.'],
+   words:[['der geheime Gang','ein Weg im Haus, den fast niemand kennt'],['Schluss machen','eine Beziehung beenden'],['die Geschlechtskrankheit','eine Krankheit, die man beim Sex bekommen kann'],['anstecken','eine Krankheit an eine andere Person weitergeben']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy ist im Meer in Gefahr.', o:['Richtig','Falsch'], x:'Richtig. Das Wasser zieht sie weg.'},
+    {q:'Richtig oder falsch? Blaine macht mit Chloe Schluss.', o:['Richtig','Falsch'], x:'Richtig. Izzy hört das Gespräch.'},
+    {q:'Richtig oder falsch? Niemand sieht Izzy vor Blaines Zimmer.', o:['Falsch','Richtig'], x:'Falsch. Marlowe sieht sie.'},
+    {q:'Welche Farbe hat Kassidys Badeanzug? Schau auf Seite 110 nach.', o:['grün','rot','blau'], x:'Kassidys Badeanzug ist grün.'},
+    {q:'Was fällt aus Blaines Hosentasche? Schau auf Seite 114 nach.', o:['ein Handy','ein Schlüssel','ein Ring'], x:'Aus der Tasche fällt ein Handy.'}
+   ]}
+ },
+ a13:{
+  f:{quiz:[2,3,4,5,7,8,9,12], steps:[0,1,2,4,5], clues:[0,1,2,3], links:[0], traits:[0,1,2], items:{m13:[0,1,2,3,4,5]},
+     vstarts:['Ich verdächtige …, weil …','Ein Beleg dafür ist: … (S. …).','Außerdem steht auf Seite …, dass …','Das „Ich“ im Prolog ist vielleicht …, weil …'],
+     cloze:{text:'In Kapitel 13 des Romans „Suddenly a Murder“ von Lauren Muñoz warten alle im {0}, aber Blaine fehlt. {1} geht nach oben, um ihn zu holen. Dann hören die anderen einen {2}. Blaine wurde in seinem Zimmer {3}. Zwei Stunden später kommt die {4}.',
+            gaps:['Salon','Kassidy','Schrei','erstochen','Polizei']}},
+  av:{
+   vstarts:['Ich glaube, … war es.','Der Grund ist: …'],
+   motive:[
+    {t:'Er war Blaines bester Freund. Jetzt ist Blaine gemein zu ihm.', a:'fergus', p:'S. 54', k:'m'},
+    {t:'Sein Bruder ist tot. Er ist sehr wütend auf Blaine.', a:'marlowe', p:'S. 70', k:'m'},
+    {t:'Sie hatte ein goldenes Messer.', a:'izzy', p:'S. 116', k:'s'},
+    {t:'Blaine hat eine Lüge über ihn erzählt. Dann kam die Polizei zu ihm.', a:'ellison', p:'S. 97', k:'m'},
+    {t:'Blaine hat mit ihr heimlich eine Beziehung gehabt und dann Schluss gemacht.', a:'chloe', p:'S. 113', k:'m'},
+    {t:'Sie ist Blaines Freundin. Er hat sie betrogen.', a:'kassidy', p:'S. 86', k:'m'}],
+   clues:[{t:'Er steckt schnell etwas in seine Tasche.', a:'ellison', p:'S. 124'},{t:'Er hat die Polizei gerufen.', a:'marlowe', p:'S. 125'}],
+   kurz:['Es ist Abend. Alle warten auf das Essen.','Blaine ist nicht da.','Kassidy geht nach oben. Sie will Blaine holen.','Dann hören alle einen lauten Schrei.','Izzy rennt nach oben. Kassidy weint sehr.','Blaine liegt in seinem Zimmer auf dem Boden. Er ist tot.','Jemand hat ihn mit einem Messer getötet. Das Messer ist weg.','Marlowe ruft die Polizei.','Nach zwei Stunden kommt die Polizei auf die Insel.','Alle müssen im Haus bleiben. Wer war es?'],
+   words:[['der Schrei','ein sehr lauter Ruf, zum Beispiel aus Angst'],['tot','nicht mehr am Leben'],['töten','jemanden totmachen'],['das Motiv','der Grund, warum jemand etwas tut'],['verdächtig','man glaubt: Diese Person war es vielleicht']],
+   quiz:[
+    {q:'Richtig oder falsch? Blaine ist tot.', o:['Richtig','Falsch'], x:'Richtig. Jemand hat ihn getötet.'},
+    {q:'Richtig oder falsch? Das Messer liegt neben Blaine.', o:['Falsch','Richtig'], x:'Falsch. Das Messer ist weg.'},
+    {q:'Richtig oder falsch? Marlowe ruft die Polizei.', o:['Richtig','Falsch'], x:'Richtig. Marlowe hat angerufen.'},
+    {q:'Wie heißt die Polizistin? Schau auf Seite 128 nach.', o:['Officer Merin','Officer Mary','Officer Logan'], x:'Die Polizistin heißt Officer Merin.'},
+    {q:'Wie viele Hausangestellte sind im Haus? Schau auf Seite 129 nach.', o:['vier','zwei','zehn'], x:'Es sind vier Hausangestellte.'}
+   ]}
+ },
+ a14:{
+  f:{quiz:[0,1,2,3,6,8,9,10], steps:[0,1,3,4,6], clues:[0,2,3], links:[0], traits:[0,1,2,3],
+     cloze:{text:'In Kapitel 14 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung drei {0} zurück. Fergus und Blaine schauen bei einer {1} zu. Als Ellison Fergus entdeckt, verliert er die Kontrolle über sein {2}. Nach dem Rennen geht Fergus in die {3}. Dort packt {4} ihn an der Kehle.',
+            gaps:['Monate','Ruderregatta','Boot','Umkleide','Ellison']}},
+  av:{
+   clues:[{t:'Er verkauft Tabletten an Schüler.', a:'blaine', p:'S. 132'},{t:'Er tut Fergus weh.', a:'ellison', p:'S. 136–137'}],
+   kurz:['Dieses Kapitel spielt drei Monate vorher.','Fergus und Blaine sind an einem See. Dort gibt es ein Rennen mit Booten.','Blaine sagt zu Marlowe: Setz dich zu uns. Marlowe will nicht.','Blaine verkauft Tabletten an jüngere Schüler. Das ist verboten.','Ellison fährt mit seinem Boot. Er ist sehr schnell.','Fergus ruft laut: Ellison!','Ellison sieht Fergus. Er macht einen Fehler und wird langsamer.','Fergus will sich entschuldigen. Er geht zu Ellison.','Ellison ist sehr wütend. Er packt Fergus am Hals.','Ellison sagt: Ich habe kein Interesse an dir. Fergus ist sehr traurig.'],
+   words:[['das Rennen','ein Wettkampf: Wer ist am schnellsten?'],['die Tablette','eine kleine, feste Medizin'],['verboten','man darf es nicht tun'],['sich entschuldigen','sagen, dass einem etwas leidtut']],
+   quiz:[
+    {q:'Richtig oder falsch? Blaine verkauft Tabletten.', o:['Richtig','Falsch'], x:'Richtig. Er verkauft sie an jüngere Schüler.'},
+    {q:'Richtig oder falsch? Ellison freut sich über Fergus.', o:['Falsch','Richtig'], x:'Falsch. Ellison ist sehr wütend.'},
+    {q:'Richtig oder falsch? Ellison packt Fergus am Hals.', o:['Richtig','Falsch'], x:'Richtig. Das passiert in der Umkleide.'},
+    {q:'Wie heißt der See? Schau auf Seite 131 nach.', o:['Pine Lake','Blue Lake','Moon Lake'], x:'Der See heißt Pine Lake.'},
+    {q:'Welche Farbe haben die Jogginganzüge? Schau auf Seite 132 nach.', o:['blau','rot','gelb'], x:'Die Jogginganzüge sind blau.'}
+   ]}
  }
 };

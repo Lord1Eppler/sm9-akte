@@ -644,6 +644,170 @@ const AKTEN = [
      {t:'Füttert Caye und macht dabei Flugzeuggeräusche', a:'verhalten', p:'S. 105'},
      {t:'Caye mag ihn sehr', a:'bez', p:'S. 104'}
     ]}
+  ]},
+ {id:'a12', title:'Akte 12', sub:'Kapitel 12', pages:'S. 109–120', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'],
+  izzy:['Ein Tag am Meer. Ein Geheimgang.','Und dann eine Tür, die ich nicht hätte öffnen sollen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 12?', o:['Izzy in der Ich-Form','Kassidy in der Ich-Form','Ein Er/Sie-Erzähler'], p:'S. 109', x:'Hier steht wieder „ich“: Izzy erzählt selbst, im Präsens.'},
+   {q:'Warum geht Izzy nicht mit an den Strand?', o:['Sie hat keine Lust auf die schlechte Laune der anderen.','Sie kann nicht schwimmen.','Sie ist krank.'], p:'S. 109', x:'Nach dem Streit vom Vorabend sind alle schlecht gelaunt. Izzy bleibt lieber auf der Terrasse und liest.'},
+   {q:'Was passiert Kassidy im Meer?', o:['Eine Strömung erfasst sie.','Sie verletzt sich an einem Felsen.','Ein Boot stößt mit ihr zusammen.'], p:'S. 110', x:'Ellison erklärt Izzy, dass eine Strömung Kassidy erfasst hat.'},
+   {q:'Wer springt ins Meer, um Kassidy zu helfen?', o:['Blaine','Ellison','Marlowe'], p:'S. 110', x:'Blaine rennt über den Strand und stürzt sich kopfüber ins Meer.'},
+   {q:'Wie kommt Kassidy wieder ans Ufer?', o:['Sie schwimmt seitwärts und rettet sich selbst.','Blaine zieht sie an Land.','Ein Boot holt sie ab.'], p:'S. 110–111', x:'Kassidy ist seitwärts geschwommen. Dann hat die Strömung sie losgelassen.'},
+   {q:'Was wünscht sich Izzy am Strand?', o:['Dass die Strömung Blaine auf den Meeresboden gezogen hätte','Dass Blaine und Kassidy heiraten','Dass alle sofort nach Hause fahren'], p:'S. 111', x:'Izzy denkt: Dann wären alle frei von Blaine und seinem Geheimnis.'},
+   {q:'Was zeigt das Dienstmädchen Izzy?', o:['Einen Geheimgang','Einen Tresor','Einen Dachboden'], p:'S. 112–113', x:'Das Dienstmädchen zieht an einem Leuchter. Die Wand schwingt auf, und dahinter ist ein geheimer Flur.'},
+   {q:'Wen belauscht Izzy im Geheimgang?', o:['Blaine und Chloe','Blaine und Fergus','Kassidy und Chloe'], p:'S. 113', x:'Izzy hört durch die Wand, wie Blaine und Chloe in der Bibliothek reden.'},
+   {q:'Was macht Blaine in diesem Gespräch?', o:['Er beendet die Affäre mit Chloe.','Er macht Chloe einen Heiratsantrag.','Er bittet Chloe um Geld.'], p:'S. 113–114', x:'Blaine sagt, dass es nicht mehr geht. Chloe fühlt sich benutzt.'},
+   {q:'Was wirft Chloe Blaine vor?', o:['Er hat sie mit einer Geschlechtskrankheit angesteckt.','Er hat ihr Handy gestohlen.','Er hat ihre Abschlussrede verspottet.'], p:'S. 114–115', x:'Chloe musste heimlich zum Arzt gehen und Medikamente nehmen. Izzy versteht, dass es eine Geschlechtskrankheit war.'},
+   {q:'Was fällt Blaine aus der Hosentasche?', o:['Ein kleines schwarzes Handy','Ein Messer','Eine rote Ampulle'], p:'S. 114–115', x:'Blaine hat ein zweites Handy. Damit schreibt er Nachrichten, die Kassidy nicht sehen soll.'},
+   {q:'Was holt Izzy unter der Matratze hervor?', o:['Das goldene Messer','Blaines Briefe','Den Zimmerschlüssel'], p:'S. 116', x:'Izzy holt das goldene Messer und versteckt es im Ärmel ihrer Jacke.'},
+   {q:'Wer steht vor Izzy, als sie aus Blaines Zimmer kommt?', o:['Marlowe','Kassidy','Mr Jimenez'], p:'S. 117', x:'Marlowe fragt sie, was sie in Blaines Zimmer zu suchen hatte.'},
+   {q:'Wo findet Izzy den fehlenden Zimmerschlüssel?', o:['In der Tasche ihrer Jacke','Unter dem Bett','In Kassidys Handtasche'], p:'S. 120', x:'Der Schlüssel steckt in Izzys Jacke, die im Badezimmer auf dem Boden liegt.'},
+   {q:'Was hat Izzy zu Hause in einem Kissenbezug versteckt?', o:['Briefe von Blaine','Geld','Ein Tagebuch'], p:'S. 120', x:'In Izzys Wohnung sind Briefe in Blaines Handschrift versteckt.'}
+  ],
+  tasks:[
+   {type:'time', id:'z12', title:'Zeitleiste', izzy:'Welcher Tag ist das? Denk an das Tennisspiel und den Streit beim Abendessen.',
+    q:'Wann spielt Kapitel 12?', o:['Am Tag nach dem Streit beim Abendessen','Am Tag der Ankunft','Zwei Monate vor Kapitel 1'], p:'S. 109',
+    kap:'Kapitel 12', label:'Kassidy gerät in eine Strömung. Izzy geht mit dem Messer in Blaines Zimmer.', when:'Tag 2', t:2},
+   {type:'steps', id:'s12', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Kassidy gerät im Meer in eine Strömung, und Blaine springt ihr nach.','Kassidy schafft es allein ans Ufer.','Izzy sucht Handtücher und entdeckt den Geheimgang.','Izzy belauscht, wie Blaine die Affäre mit Chloe beendet.','Blaine fällt vor Izzy ein zweites Handy aus der Tasche.','Izzy schleicht mit dem Messer in Blaines Zimmer.','Marlowe sieht, wie Izzy aus Blaines Zimmer kommt.']},
+   {type:'summary', id:'w12', title:'Inhaltsangabe schreiben', needs:'s12'},
+   {type:'clues', id:'c12', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Schleicht mit einem goldenen Messer in Blaines Zimmer', a:'izzy', p:'S. 116–117'},
+     {t:'Hatte den Zimmerschlüssel in der Jacke', a:'izzy', p:'S. 120'},
+     {t:'Hat Izzy vor Blaines Zimmer erwischt', a:'marlowe', p:'S. 117'},
+     {t:'Benutzt ein zweites Handy für geheime Nachrichten', a:'blaine', p:'S. 115'},
+     {t:'Schreit Blaine an und stürmt weinend die Treppe hinauf', a:'chloe', p:'S. 114'},
+     {t:'Wünscht sich, dass Blaine auch sein Herz für sie riskiert', a:'kassidy', p:'S. 112'}
+    ]},
+   {type:'link', id:'l12', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 12, S. 116', q:'Izzy holt das goldene Messer unter der Matratze hervor.', o:['Prolog: Das „Ich“ hält ein Messer mit goldener Klinge.','Kapitel 8: Fergus wirft seinen Tennisschläger weg.','Kapitel 4: Alle müssen ihre Handys abgeben.'], x:'In beiden Spuren gibt es ein goldenes Messer. Was könnte das bedeuten?'},
+     {src:'Kapitel 12, S. 120', q:'Izzy hat Briefe von Blaine in einem Kissenbezug versteckt.', o:['Kapitel 8: Izzy weiß von einem Muttermal an Blaines Oberschenkel.','Kapitel 7: Marlowe hilft Izzy in der Buchhandlung.','Kapitel 10: Ellison wäre fast in Physik durchgefallen.'], x:'Beide Spuren deuten darauf hin: Izzy und Blaine hatten ein gemeinsames Geheimnis.'}
+    ]},
+   {type:'rels', id:'r12', title:'Beziehungen im Wandel', izzy:'Beziehungen können sich verändern. Was ist in diesem Kapitel neu? Deine Antwort verändert die Figurenkonstellation.',
+    items:[
+     {a:'chloe', b:'blaine', q:'Was hat sich zwischen Chloe und Blaine verändert?', o:['Blaine hat die Affäre beendet.','Chloe hat die Affäre beendet.','Sie sind jetzt offiziell ein Paar.'], c:'n', l:'Affäre beendet', p:'S. 113–114'},
+     {a:'izzy', b:'blaine', q:'Was verbindet Izzy und Blaine?', o:['Sie haben ein gemeinsames Geheimnis vor Kassidy.','Sie sind Geschwister.','Sie sind offiziell ein Paar.'], c:'n', l:'gemeinsames Geheimnis', p:'S. 115 und 120'}
+    ]},
+   {type:'traits', id:'f12', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Neue Belege über mich. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Wünscht sich, das Meer hätte Blaine verschluckt', a:'innen', p:'S. 111'},
+     {t:'Kaut an ihren Fingernägeln', a:'verhalten', p:'S. 112'},
+     {t:'Fühlt Panik, als sie vor Blaines Tür steht', a:'innen', p:'S. 116'}
+    ]}
+  ]},
+ {id:'a13', title:'Akte 13', sub:'Kapitel 13', pages:'S. 121–130', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'merin',
+  izzy:['Der dritte Abend. Alle warten im Salon.','Nur einer fehlt.'],
+  merin:['Ich bin Officer Merin von der Polizei. Blaine ist tot. Wir brauchen deine Hilfe.','Izzy kann dir ab jetzt nicht mehr helfen. Sie gehört zu den Verdächtigen. Wie alle anderen im Haus.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 13?', o:['Izzy in der Ich-Form','Marlowe in der Ich-Form','Ein Er/Sie-Erzähler'], p:'S. 121', x:'Izzy erzählt selbst, im Präsens.'},
+   {q:'Wie wirkt Ellison im Salon?', o:['Nervös, sein Bein wippt','Fröhlich und laut','Müde und gelangweilt'], p:'S. 121', x:'Ellison zuckt zusammen, und sein linkes Bein wippt. Er sagt, er habe zu viel Tee getrunken.'},
+   {q:'Wer fehlt, als alle zum Abendessen gerufen werden?', o:['Blaine','Fergus','Chloe'], p:'S. 122', x:'Marlowe fragt, wo Blaine ist.'},
+   {q:'Wer geht nach oben, um Blaine zu holen?', o:['Kassidy','Izzy','Marlowe'], p:'S. 123', x:'Kassidy geht allein nach oben. Die anderen gehen in den Speisesaal.'},
+   {q:'Was hören die anderen im Speisesaal?', o:['Einen schrillen Schrei','Einen Schuss','Zerbrechendes Glas'], p:'S. 123', x:'Ein Schrei durchbricht die Stille. Izzy rennt sofort los.'},
+   {q:'Was ist mit Blaine passiert?', o:['Jemand hat ihn erstochen.','Jemand hat ihn vergiftet.','Er ist die Treppe hinuntergefallen.'], p:'S. 124–125', x:'Blaine liegt tot in seinem Zimmer. Ellison sagt, dass jemand mehrmals zugestochen hat.'},
+   {q:'Was macht Ellison, als Izzy in Blaines Zimmer kommt?', o:['Er stopft schnell etwas in seine Hosentasche.','Er ruft gerade die Polizei an.','Er schließt das Fenster.'], p:'S. 124', x:'Ellison springt auf und steckt schnell etwas ein. Izzy weiß nicht, was es ist.'},
+   {q:'Was sagt Ellison über das Messer?', o:['Er hat danach gesucht, aber es ist nicht da.','Es liegt unter dem Bett.','Es gehört Izzy.'], p:'S. 125', x:'Ellison hat das Messer gesucht und nicht gefunden.'},
+   {q:'Wer hat die Polizei gerufen?', o:['Marlowe','Mr Jimenez','Izzy'], p:'S. 125 und 127', x:'Marlowe hat angerufen. Das sagt er auch dem Polizisten an der Tür.'},
+   {q:'Warum dauert es, bis die Polizei kommt?', o:['Sie muss die Fähre nehmen, und es soll stürmen.','Sie glaubt den Jugendlichen nicht.','Das Telefon ist kaputt.'], p:'S. 125', x:'Ashwood Manor steht auf einer Insel. Die Polizei muss mit der Fähre kommen.'},
+   {q:'Was macht Izzy mit Kassidys Armband?', o:['Sie legt es in die Schublade des Nachtschranks.','Sie steckt es in ihre Jacke.','Sie gibt es der Polizei.'], p:'S. 126', x:'Das Armband hängt an der Decke fest. Izzy nimmt es Kassidy ab und legt es in die Schublade.'},
+   {q:'Wie heißen die beiden Polizisten?', o:['Officer Merin und Officer Young','Officer Benson und Officer Halliwell','Officer Logan und Officer West'], p:'S. 128–129', x:'Officer Merin ist eine junge Frau, Officer Young hat einen blonden Schnurrbart.'},
+   {q:'Wo ist Kassidy, als die Polizei im Haus ist?', o:['Oben im Bett','Im Salon','Im Krankenwagen'], p:'S. 129', x:'Kassidy ist erschöpft eingeschlafen. Izzy erklärt das Officer Young.'},
+   {q:'Wie viele Hausangestellte sind noch im Haus?', o:['Vier','Zwei','Zehn'], p:'S. 129', x:'Mr Jimenez sagt: Mit ihm sind es vier. Die anderen sind mit der Fähre zurückgefahren.'}
+  ],
+  tasks:[
+   {type:'time', id:'z13', title:'Zeitleiste', izzy:'Wann ist Blaine gestorben? Ordne das Kapitel ein.',
+    q:'Wann spielt Kapitel 13?', o:['Am selben Tag wie Kapitel 12, am Abend','Am Abend der Ankunft','Am letzten Tag der Woche'], p:'S. 121',
+    kap:'Kapitel 13', label:'Blaine wird tot in seinem Zimmer gefunden. Die Polizei kommt.', when:'Tag 2', t:2.5},
+   {type:'steps', id:'s13', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Alle außer Blaine warten schweigend im Salon.','Kassidy geht nach oben, um Blaine zu holen.','Izzy hört einen Schrei und rennt zu Kassidy.','Ellison trägt Kassidy in ihr Zimmer.','Izzy sieht Blaines Leiche und erfährt, dass das Messer fehlt.','Zwei Stunden später kommt die Polizei.','Die Polizei sagt, dass alle unten bleiben müssen.']},
+   {type:'summary', id:'w13', title:'Inhaltsangabe schreiben', needs:'s13'},
+   {type:'clues', id:'c13', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Stopft neben der Leiche schnell etwas in die Hosentasche', a:'ellison', p:'S. 124'},
+     {t:'Hat die Polizei gerufen', a:'marlowe', p:'S. 125'},
+     {t:'Geht allein nach oben und schreit', a:'kassidy', p:'S. 123'},
+     {t:'Denkt „Es ist besser so“, noch bevor Blaine gefunden wird', a:'izzy', p:'S. 122'},
+     {t:'Sagt, dass Blaine vielleicht jemandem aus dem Weg gehen will', a:'fergus', p:'S. 122'},
+     {t:'Kommt mit geröteten Augen in den Salon', a:'chloe', p:'S. 121–122'}
+    ]},
+   {type:'link', id:'l13', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 13, S. 125', q:'Blaine wurde erstochen. Das Messer ist verschwunden.', o:['Kapitel 12: Izzy schleicht mit einem Messer in Blaines Zimmer.','Kapitel 12: Kassidy gerät in eine Strömung.','Kapitel 11: Blaine füttert Caye mit Apfelmus.'], x:'In beiden Spuren geht es um ein Messer in Blaines Zimmer. Ein Beweis ist das noch nicht.'}
+    ]},
+   {type:'clues', id:'m13', title:'Wer hatte ein Motiv?', store:'motive', izzy:'Ein Motiv ist ein Grund für eine Tat. Lies alle Karten. Ordne jede Karte der richtigen verdächtigen Person zu.', persons:['izzy','kassidy','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'War Blaines bester Freund und wird von ihm wie ein lästiger Hund behandelt', a:'fergus', p:'S. 54', k:'m'},
+     {t:'Hat große Wut auf Blaine und träumt davon, ihn zu schlagen', a:'marlowe', p:'S. 70', k:'m'},
+     {t:'Hat Angst, dass Blaine Kassidy das gemeinsame Geheimnis verrät', a:'izzy', p:'S. 81', k:'m'},
+     {t:'Wurde wegen Blaines Gerücht von der Polizei verhört', a:'ellison', p:'S. 96–97', k:'m'},
+     {t:'Wurde nach einer heimlichen Affäre von Blaine verlassen', a:'chloe', p:'S. 113–114', k:'m'},
+     {t:'Ist mit Blaine zusammen und wird von ihm betrogen', a:'kassidy', p:'S. 47 und 86', k:'m'},
+     {t:'Zerschlägt heimlich Fliesen im Heizungskeller', a:'fergus', p:'S. 55', k:'s'},
+     {t:'Weiß, dass Izzy ein Geheimnis um Blaine hat', a:'marlowe', p:'S. 68', k:'s'},
+     {t:'Hat ein goldenes Messer auf die Insel mitgebracht', a:'izzy', p:'S. 116', k:'s'},
+     {t:'Steckt neben der Leiche heimlich etwas ein', a:'ellison', p:'S. 124', k:'s'},
+     {t:'Hatte eine kleine rote Ampulle ohne Etikett in der Tasche', a:'chloe', p:'S. 34', k:'s'},
+     {t:'Hat Blaines Leiche gefunden', a:'kassidy', p:'S. 123', k:'s'}
+    ]},
+   {type:'verdacht', id:'v13', title:'Deine Vermutung', needs:'m13', izzy:'Hier siehst du alles, was du bisher gesammelt hast. Wen verdächtigst du? Es gibt noch kein Richtig oder Falsch. Du darfst deine Meinung später ändern.', persons:['izzy','kassidy','chloe','fergus','ellison','marlowe']},
+   {type:'traits', id:'f13', title:'Figurenmappe: Kassidy', person:'kassidy', izzy:'Sammle neue Belege über Kassidy. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Trägt ein schwarzes Kleid mit Silberpailletten', a:'aussen', p:'S. 118'},
+     {t:'Starrt vor dem Essen stumm ins Feuer', a:'verhalten', p:'S. 122'},
+     {t:'Bricht vor Blaines Zimmer weinend zusammen', a:'verhalten', p:'S. 123'}
+    ]}
+  ]},
+ {id:'a14', title:'Akte 14', sub:'Kapitel 14', pages:'S. 131–137', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'merin',
+  merin:['Hier ist Officer Merin. Wir brauchen deine Hilfe.','Lies, was vor drei Monaten bei der Regatta passiert ist.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 14?', o:['Drei Monate vor der Fahrt nach Ashwood Manor','Fünf Wochen vorher','Am Tag nach dem Mord'], p:'S. 131', x:'Über dem Kapitel steht: „Ruderregatta der Marian Academy – Vor drei Monaten“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Fergus','Aus der Sicht von Ellison','Aus der Sicht von Marlowe'], p:'S. 131', x:'Ein Er/Sie-Erzähler zeigt uns, was Fergus denkt und fühlt.'},
+   {q:'Wo sind Fergus und Blaine?', o:['Bei einer Ruderregatta am See','Bei einem Tennisturnier','Auf Kassidys Yacht'], p:'S. 131', x:'Sie sitzen am Ufer des Pine Lake und warten auf das Rennen.'},
+   {q:'Blaine bietet Marlowe einen Stuhl an. Wie reagiert Marlowe?', o:['Er lehnt eisig ab.','Er setzt sich dazu.','Er lacht laut.'], p:'S. 132', x:'Marlowe antwortet eisig, dass sein Vater auf ihn wartet.'},
+   {q:'Warum ist Marlowe laut Fergus so kalt zu Blaine?', o:['Wegen der Party, auf der Marlowes Bruder starb','Wegen eines verlorenen Tennisspiels','Weil Marlowe in Kassidy verliebt ist'], p:'S. 132', x:'Fergus glaubt, dass Marlowe jeden hasst, der auf dieser Party war.'},
+   {q:'Was sagt Blaine zu dieser Party?', o:['Er war an dem Wochenende in Boston.','Er hat die Party selbst veranstaltet.','Er war krank und lag im Bett.'], p:'S. 132', x:'Blaine sagt, dass er nicht dort war. Ob das stimmt, wissen wir nicht.'},
+   {q:'Was macht Blaine mit den jüngeren Schülern?', o:['Er verkauft ihnen Tabletten vor den Klausuren.','Er gibt ihnen Nachhilfe.','Er wettet mit ihnen auf das Rennen.'], p:'S. 132', x:'Blaine verkauft jeden März Medikamente an Mitschüler.'},
+   {q:'Was musste Fergus Ellison versprechen?', o:['In der Schule so zu tun, als würden sie sich nicht kennen','Nie wieder Tennis zu spielen','Nicht mehr mit Blaine zu reden'], p:'S. 133', x:'Niemand soll wissen, dass die beiden sich näher kennen.'},
+   {q:'Warum verpasst Ellison den Landesrekord?', o:['Er entdeckt Fergus und kommt vom Kurs ab.','Sein Ruder bricht.','Er startet zu spät.'], p:'S. 134', x:'Fergus ruft Ellisons Namen. Ellison sieht ihn und verliert kurz die Kontrolle über sein Boot.'},
+   {q:'Warum will Fergus nach dem Rennen zu Ellison?', o:['Er will sich entschuldigen.','Er will sich Geld leihen.','Er will ihm seinen Pokal bringen.'], p:'S. 135', x:'Fergus schämt sich und will sich entschuldigen.'},
+   {q:'Was macht Ellison in der Umkleide?', o:['Er packt Fergus an der Kehle.','Er umarmt Fergus.','Er beachtet Fergus nicht.'], p:'S. 136–137', x:'Ellison drückt Fergus gegen einen Spind und nennt ihn vor allen einen Stalker.'}
+  ],
+  tasks:[
+   {type:'time', id:'z14', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 14?', o:['Drei Monate vor Kapitel 1','Zwei Monate vor Kapitel 1','Neun Monate vor Kapitel 1'], p:'S. 131',
+    kap:'Kapitel 14', label:'Ruderregatta am See. Ellison packt Fergus in der Umkleide an der Kehle.', when:'vor 3 Monaten', t:-88},
+   {type:'steps', id:'s14', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Fergus und Blaine warten am See auf die Regatta.','Marlowe will sich nicht zu ihnen setzen.','Blaine geht zu zwei jüngeren Schülern und verkauft ihnen Tabletten.','Das Rennen beginnt, und Ellison liegt vorn.','Ellison sieht Fergus und kommt vom Kurs ab.','Fergus sucht Ellison in der Umkleide.','Ellison packt Fergus an der Kehle und weist ihn zurück.']},
+   {type:'summary', id:'w14', title:'Inhaltsangabe schreiben', needs:'s14'},
+   {type:'clues', id:'c14', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Verkauft Tabletten an jüngere Schüler', a:'blaine', p:'S. 132'},
+     {t:'Behandelt Blaine eiskalt', a:'marlowe', p:'S. 132'},
+     {t:'Packt vor allen jemanden an der Kehle', a:'ellison', p:'S. 136–137'},
+     {t:'Gibt sich die Schuld an Ellisons schlechtem Rennen', a:'fergus', p:'S. 134'}
+    ]},
+   {type:'link', id:'l14', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 14, S. 136–137', q:'Ellison packt Fergus vor allen an der Kehle.', o:['Kapitel 10: Ellison schlägt beim Streit mit der Faust auf den Tisch.','Kapitel 3: Ellison schaut durch ein Fernglas.','Kapitel 11: Ellison macht das Haus für die Afterparty fertig.'], x:'Beide Spuren zeigen: Ellison kann sehr wütend werden.'},
+     {src:'Kapitel 14, S. 132', q:'Marlowe ist eiskalt zu Blaine. Fergus glaubt, das liegt an der Party, auf der Marlowes Bruder starb.', o:['Kapitel 7: Marlowe träumt davon, Blaine ins Gesicht zu schlagen.','Kapitel 6: Marlowe spricht mit Izzy über Gemälde.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'Beide Spuren zeigen: Marlowe hat eine große Wut auf Blaine.'}
+    ]},
+   {type:'rels', id:'r14', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Jede richtige Antwort kommt in die Figurenkonstellation.',
+    items:[
+     {a:'marlowe', b:'blaine', q:'Wie steht Marlowe zu Blaine?', o:['Er hasst ihn.','Er ist sein bester Freund.','Er kennt ihn gar nicht.'], c:'n', l:'hasst ihn', p:'S. 70 und 132'}
+    ]},
+   {type:'traits', id:'f14', title:'Figurenmappe: Fergus', person:'fergus', izzy:'Wir legen eine neue Mappe an: Fergus. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Ist in der Mathe-AG der Marian Academy', a:'leben', p:'S. 136'},
+     {t:'Fühlt Eifersucht, als Blaine Ellison zujubelt', a:'innen', p:'S. 133'},
+     {t:'Folgt anderen Ruderern in die Umkleide, um Ellison zu finden', a:'verhalten', p:'S. 135'},
+     {t:'Wird von Ellison vor allen zurückgewiesen', a:'bez', p:'S. 137'}
+    ]},
+   {type:'build', id:'b14', title:'Avatar-Baukasten', persons:['ellison']}
   ]}
 ];
 
@@ -669,5 +833,7 @@ const AV_REQ = {
   kassidy:{p:'S. 10', req:{hairColor:'blond', style:'dutt'},
     hint:{hairColor:'Welche Haarfarbe hat Kassidy?', style:'Wie steckt Kassidy ihre Haare hoch?'}},
   izzy:{p:'S. 11', req:{style:'locken'},
-    hint:{style:'Wodurch fährt der Windstoß? Wie sind Izzys Haare?'}}
+    hint:{style:'Wodurch fährt der Windstoß? Wie sind Izzys Haare?'}},
+  ellison:{p:'S. 132–133', req:{skin:['s4','s5','s6'], top:['dunkelblau','hellblau']},
+    hint:{skin:'Woran erkennt Fergus Ellison im Team? Welche Hautfarbe hat er?', top:'Welche Farbe haben die Jogginganzüge des Teams?'}}
 };
