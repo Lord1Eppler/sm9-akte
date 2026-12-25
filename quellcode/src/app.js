@@ -17,7 +17,7 @@ function sync(){
   if(!SYNC_URL) return;
   try{ fetch(SYNC_URL,{method:'POST',body:JSON.stringify({project:'murder',code:S.code,state:S})}).catch(()=>{}); }catch(e){}
 }
-function A(id){ return AKTEN.find(a=>a.id===id); }
+function A(id){ return AKTEN.find(a=>a.id===id) || EXTRA.find(a=>a.id===id); }
 function AS(id){ if(!S.akten[id]) S.akten[id]={quiz:{i:0,done:false,score:0,fails:0}, tasks:{}}; return S.akten[id]; }
 function TS(aid,tid){ const a=AS(aid); if(!a.tasks[tid]) a.tasks[tid]={done:false,fails:0}; return a.tasks[tid]; }
 function level(){ let u=null; try{ u=new URLSearchParams(location.search).get('stufe'); }catch(e){} if(u==='foerder'||u==='av') return u; return (S&&S.level)||'regel'; }
@@ -29,10 +29,13 @@ function quizItems(a){
 }
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
+  if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
   if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
+    if(t.type==='mc') return Object.assign({},pick(t,f.items&&f.items[t.id]),{reveal:false, items:((f.items&&f.items[t.id])||t.items.map((_,i)=>i)).map(i=>Object.assign({},t.items[i],{q:t.items[i].q+(t.items[i].p?' ('+t.items[i].p+')':''), o:t.items[i].o.slice(0,2)}))});
+    if(t.type==='fehler') return Object.assign({},t,{marked:true});
     if(f.items && f.items[t.id]) return pick(t,f.items[t.id]);
     if(t.type==='steps') return pick(t,f.steps);
     if(t.type==='summary' && f.cloze) return Object.assign({},t,{type:'cloze',cloze:f.cloze});
@@ -133,11 +136,12 @@ function viewHowto(){
   return topBar()+`<div class="panel"><h2>So funktioniert's</h2><ul>${HOWTO.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul></div><button class="btn" data-act="introDone">Verstanden – los geht's</button>`;
 }
 function viewHub(){
+  const extra=id=>EXTRA.filter(x=>x.after===id).map(x=>{ const op=AS(id).quiz.done, tl=tasksFor(x.id), d=tl.filter(t=>TS(x.id,t.id).done).length; return `<button class="tile ${!op?'locked':(d===tl.length?'done':'next')}" style="border-style:dashed" ${op?`data-act="go" data-arg="akte:${x.id}"`:'disabled'}><span class="t">${x.title}</span><span class="s">${x.sub} · Pflicht · ${!op?'Gesperrt':(d===tl.length?'Abgeschlossen ✓':`Aufgaben ${d}/${tl.length}`)}</span></button>`; }).join('');
   let tiles = AKTEN.map((a,i)=>{
     const open=akteOpen(i), st=AS(a.id), tl=tasksFor(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
     let s = !open ? 'Gesperrt – erst die vorige Akte lösen' : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
-    return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`;
+    return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
   }).join('');
   tiles += `<div class="tile locked"><span class="t">Akte ${AKTEN.length} · Kapitel ${AKTEN.length}</span><span class="s">Folgt bald</span></div>`;
   const ex = `<button class="tile" data-act="go" data-arg="board"><span class="t">Indizienbrett</span><span class="s">${Object.values(S.clues).reduce((n,l)=>n+l.length,0)} Indizien gesichert</span></button>
@@ -149,15 +153,15 @@ function viewHub(){
 }
 function viewAkte(aid){
   const a=A(aid), st=AS(aid);
-  const isAV=level()==='av' && LEVELS[aid] && LEVELS[aid].av; let n0=1;
+  const isAV=!a.noQuiz && level()==='av' && LEVELS[aid] && LEVELS[aid].av; let n0=1;
   let tiles='';
   if(isAV){ tiles+=`<button class="tile ${st.kurz?'done':'next'}" data-act="go" data-arg="kurz:${aid}"><span class="t">1 · Kurzfassung lesen</span><span class="s">${st.kurz?'Gelesen ✓':'Zuerst lesen'}</span></button>`; n0=2; }
   const qLocked = isAV && !st.kurz;
-  tiles += `<button class="tile ${qLocked?'locked':(st.quiz.done?'done':'next')}" ${qLocked?'disabled':`data-act="go" data-arg="quiz:${aid}"`}><span class="t">${n0} · Lesecheck</span><span class="s">${qLocked?'Gesperrt – erst die Kurzfassung lesen':(st.quiz.done?'Geschafft ✓':`${quizItems(a).length} Fragen · öffnet die Akte`)}</span></button>`;
+  if(a.noQuiz) n0=0; else tiles += `<button class="tile ${qLocked?'locked':(st.quiz.done?'done':'next')}" ${qLocked?'disabled':`data-act="go" data-arg="quiz:${aid}"`}><span class="t">${n0} · Lesecheck</span><span class="s">${qLocked?'Gesperrt – erst die Kurzfassung lesen':(st.quiz.done?'Geschafft ✓':`${quizItems(a).length} Fragen · öffnet die Akte`)}</span></button>`;
   tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
-    const locked = !st.quiz.done || (t.needs && !TS(aid,t.needs).done);
-    const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
+    const locked = (!a.noQuiz && !st.quiz.done) || (t.needs && !TS(aid,t.needs).done);
+    const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(speaker()==='merin'?a.merin:a.izzy)+`<div class="grid">${tiles}</div>`;
@@ -192,6 +196,8 @@ function viewTask(aid,tid){
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`;
   if(t.type==='steps') return head+viewSteps(aid,t);
   if(t.type==='summary') return head+viewSummary(aid,t);
+  if(t.type==='mc') return head+viewMc(aid,t);
+  if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
@@ -223,6 +229,36 @@ function viewSummary(aid,t){
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
+}
+function tipRow(help,merk){ return `<div class="row" style="justify-content:flex-end;margin-bottom:10px">${help?`<button class="btn ghost small" data-act="askHelp" data-arg="${help}">Hilfekarte</button>`:''}${merk?`<button class="btn ghost small" data-act="tipMerk" data-arg="${merk}">Tipp</button>`:''}</div>`; }
+function viewMc(aid,t){
+  const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
+  if(ts.done) return `<div class="fb ok">Alle Fragen geschafft.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`;
+  const item=t.items[ts.i], key=aid+t.id+ts.i+level();
+  if(T.li!==key){ T.lorder=shuffle(item.o.map((_,k)=>k)); T.li=key; T.lwrong=[]; T.lsolved=false; T.hide=[]; T.helpNote=''; T.shown=!t.reveal; }
+  const top=`<div class="prog">Frage ${ts.i+1} von ${t.items.length}</div><div class="bar"><i style="width:${ts.i/t.items.length*100}%"></i></div><p class="q">${item.q}</p>`;
+  if(!T.shown) return tipRow('',t.merk)+(ts.i?'':izzy(t.izzy))+top+`<p class="muted">Überlege zuerst selbst: Was ist die Antwort?</p><button class="btn" data-act="showOpts">Antworten zeigen</button>`;
+  const opts=T.lorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="mcAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
+  let fb='';
+  if(T.lsolved) fb=`<div class="fb ok"><b>Richtig.</b> ${item.x}</div><button class="btn" data-act="linkNext" data-arg="${aid}:${t.id}">Weiter</button>`;
+  else if(T.lwrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> ${item.p?`Lies ${item.p} noch einmal und versuche es erneut.`:(t.merk?'Überlege: Welche Textstelle zeigt genau diese Eigenschaft?':'Versuche es noch einmal.')}</div>`;
+  if(T.helpNote&&!T.lsolved) fb+=helpNoteBox();
+  return tipRow(T.lsolved?'':`opt:${aid}:mc:${t.id}`,t.merk)+(ts.i?'':izzy(t.izzy))+top+`<div class="opts">${opts}</div>${fb}`;
+}
+function viewFehler(aid,t){
+  const ts=TS(aid,t.id); if(!ts.found) ts.found=[];
+  if(T.feFor!==aid+t.id){ T.feFor=aid+t.id; T.feSel=null; T.feFb=''; T.feWrong=[]; }
+  const total=t.text.filter(x=>x.e).length;
+  const row=(x,i)=>{
+    if(x.e && ts.found.includes(i)) return `<div class="card" style="border-color:#2d6b4a;background:#173325"><s class="muted">${x.s}</s>${x.fix?`<br>${x.fix}`:'<br><span class="muted">(Satz gestrichen)</span>'}</div>`;
+    if(ts.done) return `<div class="card">${x.s}</div>`;
+    const mk=t.marked&&x.e;
+    return `<button class="card ${T.feSel===i?'sel':''}" ${t.marked&&!x.e?'disabled style="opacity:.75"':`data-act="feTap" data-arg="${aid}:${t.id}:${i}"`} ${mk?'style="border-color:var(--bad)"':''}>${x.s}</button>`;
+  };
+  const list=`<div class="cards">${t.text.map(row).join('')}</div>`;
+  if(ts.done) return (T.feFb||'')+`<div class="fb ok">Alle Fehler gefunden. So ist der Text richtig:</div>${list}<p></p><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`;
+  const ask=T.feSel!=null?`<div class="panel"><div class="prog">Was ist hier falsch?</div><p class="q">${t.text[T.feSel].s}</p><div class="opts" style="margin-bottom:0">${t.types.map(k=>`<button class="opt ${T.feWrong.includes(k)?'wrong':''}" ${T.feWrong.includes(k)?'disabled':`data-act="feType" data-arg="${aid}:${t.id}:${k}"`}>${FEHLER[k]}</button>`).join('')}</div></div>`:'';
+  return tipRow(t.marked?'':`fehler:${aid}:${t.id}`,t.merk)+izzy([t.izzy,t.marked?'Die falschen Sätze sind rot umrandet. Tippe sie an und wähle aus, was falsch ist.':'Tippe die falschen Sätze an. Wähle dann aus, was falsch ist.'])+`<div class="prog">Gefunden: ${ts.found.length} von ${total}</div>${T.feFb||''}${ask}${list}`;
 }
 function viewVerdacht(aid,t){
   const ts=TS(aid,t.id), L=level(), av=L==='av', starts=((LEVELS[aid]||{})[av?'av':'f']||{}).vstarts;
@@ -258,7 +294,7 @@ function viewClues(aid,t){
   if(!open.length) ts.done=true;
   const cards = open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t}</button>`).join('');
   const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null||(T.chipHide||[]).includes(p)?'disabled':''} ${(T.chipHide||[]).includes(p)?'style="opacity:.25"':''}>${chip(p)}</button>`).join('');
-  return (open.length?helpBtn(`chip:${aid}:clue:${t.id}`):'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store==='motive'?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
+  return (open.length?helpBtn(`chip:${aid}:clue:${t.id}`):'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
 }
 function viewRels(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
@@ -407,11 +443,20 @@ const ACT = {
   },
   tick(arg){ const [aid,tid,i]=arg.split(':'); const ts=TS(aid,tid); const n=+i; ts.checks = ts.checks.includes(n)?ts.checks.filter(x=>x!==n):[...ts.checks,n]; save(); render(); },
   summaryDone(arg){ const [aid,tid]=arg.split(':'); TS(aid,tid).done=true; save(); render(); },
+  showOpts(){ T.shown=true; render(); },
+  mcAns(arg){ const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid); if(+k===0) T.lsolved=true; else { T.lwrong.push(+k); ts.fails++; } save(); render(); },
+  feTap(arg){ const [aid,tid,i]=arg.split(':'); const x=TK(aid,tid).text[+i], ts=TS(aid,tid); T.feWrong=[];
+    if(x.e){ T.feSel=+i; T.feFb=''; } else { T.feSel=null; ts.fails++; save(); T.feFb=`<div class="fb no"><b>Dieser Satz ist richtig:</b> ${x.s} Suche weiter.</div>`; } render(); },
+  feType(arg){ const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.text[T.feSel];
+    if(x.e===k){ ts.found.push(T.feSel); T.feSel=null; T.feWrong=[]; T.feFb=`<div class="fb ok"><b>${FEHLER[k]}.</b> ${x.x}</div>`; if(ts.found.length===t.text.filter(y=>y.e).length) ts.done=true; }
+    else if(x.also===k){ T.feWrong.push(k); T.feFb='<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Das stimmt auch.</b> Es gibt aber einen wichtigeren Fehler. Welchen?</div>'; }
+    else { T.feWrong.push(k); ts.fails++; T.feFb='<div class="fb no"><b>Noch nicht.</b> Lies den Satz noch einmal genau. Der Tipp hilft dir.</div>'; }
+    save(); render(); },
   suspect(p){ const y=window.scrollY; S.verdacht={p,at:new Date().toISOString()}; save(); render(); window.scrollTo(0,y); },
   pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){
     const [aid,tid,p]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
-    if(item.a===p){ ts.got.push(T.clueSel); if(t.store==='motive') (S.motive[p]=S.motive[p]||[]).push({t:item.t,p:item.p,k:item.k}); else (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>Gesichert:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
+    if(item.a===p){ ts.got.push(T.clueSel); if(t.store==='motive') (S.motive[p]=S.motive[p]||[]).push({t:item.t,p:item.p,k:item.k}); else if(!t.store) (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>${t.store?'Richtig':'Gesichert'}:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
     else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Lies ${item.p} noch einmal. Wer ist hier gemeint?</div>`; }
     save(); render();
   },
@@ -436,7 +481,7 @@ const ACT = {
   },
   linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
   traitMerkOk(k){ T.traitMerk=k; render(); },
-  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
+  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(k==='inhalt'?MERK_INHALT:k==='char2'?MERK_CHARAKTER2:MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
   assignTrait(arg){
     const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
     const lbl=TRAIT_CATS.find(c=>c[0]===item.a)[1];
@@ -457,12 +502,14 @@ const ACT = {
       else { const t=TK(aid,tid), ts=TS(aid,tid);
         if(ctx==='rel'){ order=T.rorder; wrong=T.rwrong; p=t.items[ts.i].p; }
         if(ctx==='time'){ order=T.torder; wrong=T.twrong; p=t.p; }
+        if(ctx==='mc'){ order=T.lorder; wrong=T.lwrong; p=t.items[ts.i].p; }
         if(ctx==='link'){ order=T.lorder; wrong=T.lwrong; p=null; } }
       T.hide=T.hide||[];
       const cand=order.filter(k=>k!==0 && !wrong.includes(k) && !T.hide.includes(k));
       if(cand.length>1) T.hide.push(cand[Math.floor(Math.random()*cand.length)]);
-      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Was haben beide gemeinsam?'}`;
+      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:ctx==='mc'?'Lies die Antworten noch einmal genau.':'Lies beide Spuren genau. Was haben beide gemeinsam?'}`;
     }
+    if(kind==='fehler'){ const t=TK(aid,ctx), ts=TS(aid,ctx); T.feSel=t.text.findIndex((x,i)=>x.e&&!ts.found.includes(i)); T.feWrong=[]; T.feFb='<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Dieser Satz hat einen Fehler. Was ist falsch?</div>'; logHelp(aid,'fehler:'+ctx); render(); return; }
     if(kind==='step'){ const tidd=ctx; let n=0; while(n<T.steps.length && T.steps[n]===n) n++; T.steps=T.steps.slice(0,n); T.steps.push(n); T.stepFb=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Schritt ${n+1} liegt jetzt richtig.</div>`; logHelp(aid,'steps:'+tidd); render(); return; }
     if(kind==='chip'){
       const t=TK(aid,tid), ts=TS(aid,tid);

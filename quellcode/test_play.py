@@ -19,26 +19,26 @@ def run(w, h, tag, q=''):
             pg.locator(sel).first.click()
         pg.fill('#codein', 'm417'); shot('login'); click('button[type=submit]')
         shot('intro'); click('[data-act=go][data-arg=howto]'); shot('howto'); click('[data-act=introDone]'); shot('hub')
-        for ai in range(pg.evaluate('AKTEN.length')):
-            aid = f'a{ai}'
+        for aid in pg.evaluate('AKTEN.map(a=>a.id).concat(EXTRA.map(a=>a.id))'):
             click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte')
-            if pg.locator(f'[data-arg="kurz:{aid}"]').count():
-                click(f'[data-arg="kurz:{aid}"]'); click('[data-act=wk][data-arg="0"]'); shot(f'{aid}_kurz'); click('[data-act=kurzDone]')
-            click(f'[data-arg="quiz:{aid}"]'); shot(f'{aid}_merk')
-            if pg.locator('[data-act=merkOk]').count(): click('[data-act=merkOk]')
-            nq = pg.evaluate(f'quizItems(A("{aid}")).length')
-            for i in range(nq):
-                if i == 1 and pg.locator('[data-act=askHelp]').count():
-                    click('[data-act=askHelp]')
-                    if pg.locator('[data-act=doHelp]').count(): shot(f'{aid}_help_confirm'); click('[data-act=doHelp]')
-                    shot(f'{aid}_help_done')
-                if i == 0:
-                    wrong = pg.locator('[data-act=answer]:not([data-arg$=":0"])').first
-                    wrong.click(); shot(f'{aid}_q_wrong')
-                click(f'[data-act=answer][data-arg="{aid}:0"]')
-                if i == 0: shot(f'{aid}_q_right')
-                click('[data-act=nextQ]')
-            shot(f'{aid}_quizend'); click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte_open')
+            if not pg.evaluate(f'!!A("{aid}").noQuiz'):
+                if pg.locator(f'[data-arg="kurz:{aid}"]').count():
+                    click(f'[data-arg="kurz:{aid}"]'); click('[data-act=wk][data-arg="0"]'); shot(f'{aid}_kurz'); click('[data-act=kurzDone]')
+                click(f'[data-arg="quiz:{aid}"]'); shot(f'{aid}_merk')
+                if pg.locator('[data-act=merkOk]').count(): click('[data-act=merkOk]')
+                nq = pg.evaluate(f'quizItems(A("{aid}")).length')
+                for i in range(nq):
+                    if i == 1 and pg.locator('[data-act=askHelp]').count():
+                        click('[data-act=askHelp]')
+                        if pg.locator('[data-act=doHelp]').count(): shot(f'{aid}_help_confirm'); click('[data-act=doHelp]')
+                        shot(f'{aid}_help_done')
+                    if i == 0:
+                        wrong = pg.locator('[data-act=answer]:not([data-arg$=":0"])').first
+                        wrong.click(); shot(f'{aid}_q_wrong')
+                    click(f'[data-act=answer][data-arg="{aid}:0"]')
+                    if i == 0: shot(f'{aid}_q_right')
+                    click('[data-act=nextQ]')
+                shot(f'{aid}_quizend'); click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte_open')
             tasks = pg.evaluate(f'tasksFor("{aid}").map(t=>[t.id,t.type])')
             for tid, typ in tasks:
                 click(f'[data-arg="task:{aid}:{tid}"]')
@@ -72,6 +72,29 @@ def run(w, h, tag, q=''):
                     shot(f'{aid}_{tid}_start')
                     for i in range(5): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'mc':
+                    shot(f'{aid}_{tid}_start')
+                    for i in range(pg.evaluate(f'TK("{aid}","{tid}").items.length')):
+                        if pg.locator('[data-act=showOpts]').count(): click('[data-act=showOpts]')
+                        if i == 0:
+                            pg.locator('[data-act=mcAns]:not([data-arg$=":0"])').first.click(); shot(f'{aid}_{tid}_wrong')
+                        if i == 1:
+                            click('[data-act=askHelp]')
+                            if pg.locator('[data-act=doHelp]').count(): click('[data-act=doHelp]')
+                            shot(f'{aid}_{tid}_help')
+                        click(f'[data-act=mcAns][data-arg="{aid}:{tid}:0"]'); click('[data-act=linkNext]')
+                    shot(f'{aid}_{tid}_done')
+                elif typ == 'fehler':
+                    shot(f'{aid}_{tid}_start')
+                    tx = pg.evaluate(f'TK("{aid}","{tid}").text.map(x=>x.e||null)'); types = pg.evaluate(f'TK("{aid}","{tid}").types')
+                    if pg.locator(f'[data-act=feTap][data-arg="{aid}:{tid}:0"]').count(): click(f'[data-act=feTap][data-arg="{aid}:{tid}:0"]'); shot(f'{aid}_{tid}_falschertipp')
+                    if pg.locator('[data-act=askHelp]').count(): click('[data-act=askHelp]'); click('[data-act=doHelp]'); shot(f'{aid}_{tid}_help')
+                    for i, e in enumerate(tx):
+                        if not e: continue
+                        click(f'[data-act=feTap][data-arg="{aid}:{tid}:{i}"]')
+                        w = [k for k in types if k != e][0]; click(f'[data-act=feType][data-arg="{aid}:{tid}:{w}"]'); shot(f'{aid}_{tid}_typ')
+                        click(f'[data-act=feType][data-arg="{aid}:{tid}:{e}"]')
+                    shot(f'{aid}_{tid}_done')
                 elif typ == 'verdacht':
                     shot(f'{aid}_{tid}_start'); click('[data-act=suspect][data-arg=fergus]'); click('[data-act=suspect][data-arg=izzy]')
                     nt = pg.locator('[data-act=tick]').count()

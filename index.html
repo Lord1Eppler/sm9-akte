@@ -906,6 +906,71 @@ const AKTEN = [
 ];
 
 
+const MERK_INHALT = {title:'Merkkasten: Inhaltsangabe', items:[
+    'Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.',
+    '<b>Keine</b> wörtliche Rede. Benutze einen dass-Satz: <em>Kassidy sagt, dass …</em>',
+    '<b>Keine</b> eigene Meinung.',
+    'Der <b>Inhalt</b> muss stimmen.']};
+const FEHLER = {zeit:'Falsche Zeitform', meinung:'Eigene Meinung', inhalt:'Falscher Inhalt', rede:'Wörtliche Rede', beleg:'Beleg fehlt'};
+// Fallbesprechungen: eigene Kacheln zwischen den Akten. Sie sperren die nächste Akte nicht.
+const EXTRA = [
+ {id:'b1', after:'a13', noQuiz:true, by:'merin', title:'Fallbesprechung 1', sub:'Kapitel 1–13', pages:'Pflichtaufgabe · Training für die Klassenarbeit',
+  merin:['Bevor wir weiter ermitteln, prüfen wir unser Wissen.','Was wissen wir sicher? Und wer schreibt einen guten Bericht?'],
+  tasks:[
+   {type:'mc', id:'t1', title:'Was wissen wir?', reveal:true, izzy:'Beantworte die Fragen zu Kapitel 1 bis 13.', items:[
+    {q:'Warum ist die Gruppe auf Ashwood Manor?', o:['Kassidy hat die Woche zum Schulabschluss verschenkt.','Blaine feiert dort seinen Geburtstag.','Dort wird ein Film gedreht.'], p:'S. 17 und 23', x:'Die Woche ist Kassidys Geschenk zum Schulabschluss.'},
+    {q:'Welches Motto hat die Woche?', o:['Die 1920er-Jahre','Halloween','Berühmte Sportler'], p:'S. 41', x:'Alle leben eine Woche lang wie in den 1920er-Jahren.'},
+    {q:'Warum können die Freunde niemandem schreiben?', o:['Sie mussten ihre Handys abgeben.','Der Strom ist ausgefallen.','Sie haben ihre Handys verloren.'], p:'S. 42', x:'Die Handys wurden aufs Festland gebracht.'},
+    {q:'Warum hat Kassidy Chloe eingeladen?', o:['Ihr Vater hat es verlangt.','Chloe ist ihre beste Freundin.','Ellison hat darum gebeten.'], p:'S. 48', x:'Kassidys Vater macht ein Geschäft mit Chloes Mutter.'},
+    {q:'Woher kennt Marlowe den Namen „Isadora“?', o:['Von Izzys Namensschild in der Buchhandlung','Von Kassidy','Aus einem Brief'], p:'S. 71', x:'Auf dem Namensschild steht ISADORA MORALES.'},
+    {q:'In wen ist Fergus verliebt?', o:['In Ellison','In Chloe','In Marlowe'], p:'S. 54', x:'Blaine verrät es vor Izzy und Kassidy.'},
+    {q:'Wer schreibt heimlich mit Blaine?', o:['Chloe','June','Gia'], p:'S. 84', x:'Chloe und Blaine haben eine heimliche Affäre.'},
+    {q:'Warum hat die Polizei Ellison früher schon einmal verhört?', o:['Wegen eines Gerüchts von Blaine','Wegen eines Autounfalls','Wegen eines Diebstahls'], p:'S. 96–97', x:'Blaine hatte das Gerücht verbreitet, dass Ellison Mr Benson getötet hat.'},
+    {q:'Wer ist Caye?', o:['Izzys jüngere Schwester','Kassidys Cousine','Blaines Schwester'], p:'S. 101', x:'Caye ist zwei Jahre jünger als Izzy.'},
+    {q:'Wo hatte Izzy das Messer auf der Yacht versteckt?', o:['Im Rucksack','Unter der Matratze','Im Ärmel ihrer Jacke'], p:'S. 11', x:'Auf der Yacht war das Messer im Rucksack, eingewickelt in eine Jeans.'},
+    {q:'Welches Kapitel erzählt Izzy <b>nicht</b> selbst?', o:['Kapitel 9','Kapitel 10','Kapitel 12'], p:'S. 84', x:'Kapitel 9 hat einen Er/Sie-Erzähler und zeigt Chloes Sicht.'},
+    {q:'Was passiert zuerst?', o:['Marlowe trifft Izzy in der Buchhandlung.','Blaine tanzt im Regen.','Chloe und Blaine schreiben sich heimlich Nachrichten.'], p:'S. 69', x:'Das Treffen in der Buchhandlung ist neun Monate vor der Fahrt nach Ashwood Manor.'},
+    {q:'Wer sieht Izzy aus Blaines Zimmer kommen?', o:['Marlowe','Ellison','Mr Jimenez'], p:'S. 117', x:'Marlowe steht vor der Tür und fragt, was sie dort gemacht hat.'},
+    {q:'Wer findet Blaines Leiche?', o:['Kassidy','Izzy','Fergus'], p:'S. 123', x:'Kassidy will Blaine zum Essen holen.'}
+   ]},
+   {type:'clues', id:'t2', title:'Wer bin ich?', store:'none', izzy:'Lies jede Karte. Wer sagt das über sich?', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'], items:[
+    {t:'Ich will Kostümdesignerin werden.', a:'kassidy', p:'S. 33'},
+    {t:'Ich habe die Abschlussrede gehalten.', a:'chloe', p:'S. 9'},
+    {t:'Ich will mich im Rudern für Olympia qualifizieren.', a:'ellison', p:'S. 12'},
+    {t:'Ich war Junior-Landesmeister im Tennis.', a:'fergus', p:'S. 77'},
+    {t:'Mein Bruder ist gestorben.', a:'marlowe', p:'S. 70'},
+    {t:'Meine Mutter unterrichtet Mathe an meiner Schule.', a:'izzy', p:'S. 11'}
+   ]},
+   {type:'fehler', id:'t3', title:'Fehler finden: Inhaltsangabe', merk:'inhalt', types:['zeit','meinung','inhalt','rede'], izzy:'Das ist eine Inhaltsangabe zu Kapitel 11. Vier Sätze haben einen Fehler.', text:[
+    {s:'In Kapitel 11 des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um einen Besuch von Blaine bei Izzy.'},
+    {s:'Blaine bringt Izzy Blumen für den Ball.'},
+    {s:'Dann fütterte er Izzys Schwester Caye mit Apfelmus.', e:'zeit', fix:'Dann füttert er Izzys Schwester Caye mit Apfelmus.', x:'Eine Inhaltsangabe steht im Präsens: füttert.'},
+    {s:'Ich finde das sehr nett von ihm.', e:'meinung', fix:'', x:'Deine Meinung gehört nicht in eine Inhaltsangabe. Der Satz fällt weg.'},
+    {s:'Kurz darauf kommt Izzys Mutter nach Hause.'},
+    {s:'Als es regnet, gehen alle nach draußen.'},
+    {s:'Blaine tanzt auf der Yacht im Regen.', e:'inhalt', fix:'Blaine tanzt im Hof im Regen.', x:'Blaine tanzt im Hof von Izzys Apartmenthaus (S. 106–107).'},
+    {s:'Danach fährt er weg.'},
+    {s:'Die Mutter sagt: „Du sollst nicht mit Blaine allein sein!“', e:'rede', fix:'Die Mutter sagt, dass Izzy nicht mit Blaine allein sein soll.', x:'Statt wörtlicher Rede schreibst du einen dass-Satz.'}
+   ]},
+   {type:'mc', id:'t4', title:'Der passende Beleg', merk:'char2', izzy:'Eine Behauptung braucht einen Beleg. Welche Textstelle beweist die Behauptung?', items:[
+    {q:'Behauptung: Izzy ist vorsichtig.', o:['Sie gibt ihren Rucksack nicht ab (S. 37).','Sie arbeitet in einer Buchhandlung (S. 70).','Sie hat lange Locken (S. 11).'], x:'Izzy passt genau auf, dass niemand in ihren Rucksack schaut.'},
+    {q:'Behauptung: Fergus ist eifersüchtig.', o:['Er beobachtet Ellison und Chloe verbittert (S. 16).','Er spielt Klavier (S. 64).','Er war Junior-Landesmeister im Tennis (S. 77).'], x:'Fergus ist in Ellison verliebt. Deshalb stört es ihn, dass Chloe mit Ellison flirtet.'},
+    {q:'Behauptung: Kassidy ist großzügig.', o:['Sie schenkt Izzy ein wertvolles Kleid (S. 49–50).','Sie lästert über Chloe (S. 9).','Sie hat blonde Haare (S. 10).'], x:'Kassidy macht ihrer Freundin ein sehr teures Geschenk.'},
+    {q:'Behauptung: Blaine ist unehrlich.', o:['Er behauptet, dass mit Kassidy Schluss ist (S. 84).','Er füttert Caye mit Apfelmus (S. 105).','Er hat rote Haare (S. 8).'], x:'Blaine lügt Chloe an. Er ist noch mit Kassidy zusammen.'},
+    {q:'Behauptung: Marlowe ist hilfsbereit.', o:['Er hilft Izzy, damit ihre Chefin nicht schimpft (S. 72).','Er liest „Anna Karenina“ (S. 33).','Er hat dunkle Locken (S. 30).'], x:'Marlowe tut so, als hätte Izzy ihm beim Suchen geholfen.'}
+   ]},
+   {type:'fehler', id:'t5', title:'Fehler finden: Charakterisierung', merk:'char2', types:['zeit','meinung','beleg','rede'], izzy:'Das ist eine kurze Charakterisierung von Kassidy. Drei Sätze haben einen Fehler.', text:[
+    {s:'In dem Roman „Suddenly a Murder“ von Lauren Muñoz ist Kassidy die beste Freundin von Izzy.'},
+    {s:'Kassidy hat blonde Haare (S. 10).'},
+    {s:'Sie kam aus einer reichen Familie (S. 9–10).', e:'zeit', fix:'Sie kommt aus einer reichen Familie (S. 9–10).', x:'Eine Charakterisierung steht im Präsens: kommt.'},
+    {s:'Kassidy ist großzügig. Sie schenkt Izzy ein wertvolles Kleid (S. 49–50). Das zeigt, dass Izzy ihr wichtig ist.'},
+    {s:'Kassidy kann auch gemein sein.', e:'beleg', fix:'Kassidy kann auch gemein sein. Beim Essen stellt sie Chloes Mutter vor allen bloß (S. 94). Das zeigt, dass sie andere verletzen will.', x:'Zu jeder Behauptung gehören ein Beleg mit Seitenzahl und eine Erklärung.'},
+    {s:'Ich finde Kassidy total nervig.', e:'meinung', fix:'', also:'beleg', x:'Eine Charakterisierung ist sachlich. Der Satz fällt weg.'},
+    {s:'Insgesamt wirkt Kassidy selbstbewusst, aber auch verletzlich.'}
+   ]}
+  ]}
+];
+
 // Avatar-Baukasten: Bausteine
 const AV = {
   skin:{label:'Hautton', kind:'sw', opts:[['s1','#f6d7c3'],['s2','#e9b894'],['s3','#c98e64'],['s4','#a06a43'],['s5','#7a4a2c'],['s6','#4f2f1c']]},
@@ -1189,6 +1254,26 @@ const LEVELS = {
     {q:'Wie heißt der See? Schau auf Seite 131 nach.', o:['Pine Lake','Blue Lake','Moon Lake'], x:'Der See heißt Pine Lake.'},
     {q:'Welche Farbe haben die Jogginganzüge? Schau auf Seite 132 nach.', o:['blau','rot','gelb'], x:'Die Jogginganzüge sind blau.'}
    ]}
+ },
+ b1:{
+  f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
+  av:{tasks:[
+   {type:'mc', id:'t1', title:'Was wissen wir?', izzy:'Was weißt du noch? Tippe die richtige Antwort an.', items:[
+    {q:'Richtig oder falsch? Izzy und Kassidy sind beste Freundinnen.', o:['Richtig','Falsch'], x:'Richtig. Sie kennen sich seit der Schule.'},
+    {q:'Richtig oder falsch? Izzy hat eine Schwester.', o:['Richtig','Falsch'], x:'Richtig. Sie heißt Caye.'},
+    {q:'Richtig oder falsch? Marlowe ist der Freund von Kassidy.', o:['Falsch','Richtig'], x:'Falsch. Blaine ist der Freund von Kassidy.'},
+    {q:'Wo arbeitet Izzy?', o:['in einer Buchhandlung','in einer Bäckerei','in einem Krankenhaus'], x:'Izzy arbeitet in der Pegasus-Buchhandlung.'},
+    {q:'Wer ist tot?', o:['Blaine','Fergus','Chloe'], x:'Blaine ist tot. Jemand hat ihn getötet.'},
+    {q:'Wer ruft die Polizei?', o:['Marlowe','Ellison','Kassidy'], x:'Marlowe ruft die Polizei.'}]},
+   {type:'clues', id:'t2', title:'Wer bin ich?', store:'none', izzy:'Lies die Karte. Wer sagt das? Tippe die Karte an. Tippe dann die Person an.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'], items:[
+    {t:'Blaine ist mein Freund. Das Fest war meine Idee.', a:'kassidy', p:'S. 41'},
+    {t:'Meine Schwester heißt Caye.', a:'izzy', p:'S. 101'},
+    {t:'Mein Sport ist Rudern.', a:'ellison', p:'S. 12'},
+    {t:'Mein Bruder ist tot.', a:'marlowe', p:'S. 70'}]},
+   {type:'cloze', id:'t3', title:'Was ist bis jetzt passiert?', cloze:{sheet:'Schreibe den Text jetzt auf ein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.', doneLabel:'Fertig',
+    text:'Izzy und ihre Freunde fahren auf eine {0}.<br>Sie wohnen in einem alten {1}.<br>Alle müssen ihr {2} abgeben.<br>Izzy hat ein {3} im Rucksack.<br>Blaine betrügt seine Freundin {4}.<br>Am dritten Abend ist Blaine {5}.<br>Dann kommt die {6}.',
+    gaps:['Insel','Haus','Handy','Messer','Kassidy','tot','Polizei'], wrong:['Baustelle','Zelt','Geld','Fahrrad','Caye','krank','Feuerwehr']}}
+  ]}
  }
 };
 
@@ -1211,7 +1296,7 @@ function sync(){
   if(!SYNC_URL) return;
   try{ fetch(SYNC_URL,{method:'POST',body:JSON.stringify({project:'murder',code:S.code,state:S})}).catch(()=>{}); }catch(e){}
 }
-function A(id){ return AKTEN.find(a=>a.id===id); }
+function A(id){ return AKTEN.find(a=>a.id===id) || EXTRA.find(a=>a.id===id); }
 function AS(id){ if(!S.akten[id]) S.akten[id]={quiz:{i:0,done:false,score:0,fails:0}, tasks:{}}; return S.akten[id]; }
 function TS(aid,tid){ const a=AS(aid); if(!a.tasks[tid]) a.tasks[tid]={done:false,fails:0}; return a.tasks[tid]; }
 function level(){ let u=null; try{ u=new URLSearchParams(location.search).get('stufe'); }catch(e){} if(u==='foerder'||u==='av') return u; return (S&&S.level)||'regel'; }
@@ -1223,10 +1308,13 @@ function quizItems(a){
 }
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
+  if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
   if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
+    if(t.type==='mc') return Object.assign({},pick(t,f.items&&f.items[t.id]),{reveal:false, items:((f.items&&f.items[t.id])||t.items.map((_,i)=>i)).map(i=>Object.assign({},t.items[i],{q:t.items[i].q+(t.items[i].p?' ('+t.items[i].p+')':''), o:t.items[i].o.slice(0,2)}))});
+    if(t.type==='fehler') return Object.assign({},t,{marked:true});
     if(f.items && f.items[t.id]) return pick(t,f.items[t.id]);
     if(t.type==='steps') return pick(t,f.steps);
     if(t.type==='summary' && f.cloze) return Object.assign({},t,{type:'cloze',cloze:f.cloze});
@@ -1327,11 +1415,12 @@ function viewHowto(){
   return topBar()+`<div class="panel"><h2>So funktioniert's</h2><ul>${HOWTO.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul></div><button class="btn" data-act="introDone">Verstanden – los geht's</button>`;
 }
 function viewHub(){
+  const extra=id=>EXTRA.filter(x=>x.after===id).map(x=>{ const op=AS(id).quiz.done, tl=tasksFor(x.id), d=tl.filter(t=>TS(x.id,t.id).done).length; return `<button class="tile ${!op?'locked':(d===tl.length?'done':'next')}" style="border-style:dashed" ${op?`data-act="go" data-arg="akte:${x.id}"`:'disabled'}><span class="t">${x.title}</span><span class="s">${x.sub} · Pflicht · ${!op?'Gesperrt':(d===tl.length?'Abgeschlossen ✓':`Aufgaben ${d}/${tl.length}`)}</span></button>`; }).join('');
   let tiles = AKTEN.map((a,i)=>{
     const open=akteOpen(i), st=AS(a.id), tl=tasksFor(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
     let s = !open ? 'Gesperrt – erst die vorige Akte lösen' : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
-    return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`;
+    return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
   }).join('');
   tiles += `<div class="tile locked"><span class="t">Akte ${AKTEN.length} · Kapitel ${AKTEN.length}</span><span class="s">Folgt bald</span></div>`;
   const ex = `<button class="tile" data-act="go" data-arg="board"><span class="t">Indizienbrett</span><span class="s">${Object.values(S.clues).reduce((n,l)=>n+l.length,0)} Indizien gesichert</span></button>
@@ -1343,15 +1432,15 @@ function viewHub(){
 }
 function viewAkte(aid){
   const a=A(aid), st=AS(aid);
-  const isAV=level()==='av' && LEVELS[aid] && LEVELS[aid].av; let n0=1;
+  const isAV=!a.noQuiz && level()==='av' && LEVELS[aid] && LEVELS[aid].av; let n0=1;
   let tiles='';
   if(isAV){ tiles+=`<button class="tile ${st.kurz?'done':'next'}" data-act="go" data-arg="kurz:${aid}"><span class="t">1 · Kurzfassung lesen</span><span class="s">${st.kurz?'Gelesen ✓':'Zuerst lesen'}</span></button>`; n0=2; }
   const qLocked = isAV && !st.kurz;
-  tiles += `<button class="tile ${qLocked?'locked':(st.quiz.done?'done':'next')}" ${qLocked?'disabled':`data-act="go" data-arg="quiz:${aid}"`}><span class="t">${n0} · Lesecheck</span><span class="s">${qLocked?'Gesperrt – erst die Kurzfassung lesen':(st.quiz.done?'Geschafft ✓':`${quizItems(a).length} Fragen · öffnet die Akte`)}</span></button>`;
+  if(a.noQuiz) n0=0; else tiles += `<button class="tile ${qLocked?'locked':(st.quiz.done?'done':'next')}" ${qLocked?'disabled':`data-act="go" data-arg="quiz:${aid}"`}><span class="t">${n0} · Lesecheck</span><span class="s">${qLocked?'Gesperrt – erst die Kurzfassung lesen':(st.quiz.done?'Geschafft ✓':`${quizItems(a).length} Fragen · öffnet die Akte`)}</span></button>`;
   tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
-    const locked = !st.quiz.done || (t.needs && !TS(aid,t.needs).done);
-    const why = !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
+    const locked = (!a.noQuiz && !st.quiz.done) || (t.needs && !TS(aid,t.needs).done);
+    const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(speaker()==='merin'?a.merin:a.izzy)+`<div class="grid">${tiles}</div>`;
@@ -1386,6 +1475,8 @@ function viewTask(aid,tid){
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`;
   if(t.type==='steps') return head+viewSteps(aid,t);
   if(t.type==='summary') return head+viewSummary(aid,t);
+  if(t.type==='mc') return head+viewMc(aid,t);
+  if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
@@ -1417,6 +1508,36 @@ function viewSummary(aid,t){
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
+}
+function tipRow(help,merk){ return `<div class="row" style="justify-content:flex-end;margin-bottom:10px">${help?`<button class="btn ghost small" data-act="askHelp" data-arg="${help}">Hilfekarte</button>`:''}${merk?`<button class="btn ghost small" data-act="tipMerk" data-arg="${merk}">Tipp</button>`:''}</div>`; }
+function viewMc(aid,t){
+  const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
+  if(ts.done) return `<div class="fb ok">Alle Fragen geschafft.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`;
+  const item=t.items[ts.i], key=aid+t.id+ts.i+level();
+  if(T.li!==key){ T.lorder=shuffle(item.o.map((_,k)=>k)); T.li=key; T.lwrong=[]; T.lsolved=false; T.hide=[]; T.helpNote=''; T.shown=!t.reveal; }
+  const top=`<div class="prog">Frage ${ts.i+1} von ${t.items.length}</div><div class="bar"><i style="width:${ts.i/t.items.length*100}%"></i></div><p class="q">${item.q}</p>`;
+  if(!T.shown) return tipRow('',t.merk)+(ts.i?'':izzy(t.izzy))+top+`<p class="muted">Überlege zuerst selbst: Was ist die Antwort?</p><button class="btn" data-act="showOpts">Antworten zeigen</button>`;
+  const opts=T.lorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.lsolved&&k===0?'right':(T.lwrong.includes(k)?'wrong':'')}" ${T.lsolved||T.lwrong.includes(k)?'disabled':`data-act="mcAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
+  let fb='';
+  if(T.lsolved) fb=`<div class="fb ok"><b>Richtig.</b> ${item.x}</div><button class="btn" data-act="linkNext" data-arg="${aid}:${t.id}">Weiter</button>`;
+  else if(T.lwrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> ${item.p?`Lies ${item.p} noch einmal und versuche es erneut.`:(t.merk?'Überlege: Welche Textstelle zeigt genau diese Eigenschaft?':'Versuche es noch einmal.')}</div>`;
+  if(T.helpNote&&!T.lsolved) fb+=helpNoteBox();
+  return tipRow(T.lsolved?'':`opt:${aid}:mc:${t.id}`,t.merk)+(ts.i?'':izzy(t.izzy))+top+`<div class="opts">${opts}</div>${fb}`;
+}
+function viewFehler(aid,t){
+  const ts=TS(aid,t.id); if(!ts.found) ts.found=[];
+  if(T.feFor!==aid+t.id){ T.feFor=aid+t.id; T.feSel=null; T.feFb=''; T.feWrong=[]; }
+  const total=t.text.filter(x=>x.e).length;
+  const row=(x,i)=>{
+    if(x.e && ts.found.includes(i)) return `<div class="card" style="border-color:#2d6b4a;background:#173325"><s class="muted">${x.s}</s>${x.fix?`<br>${x.fix}`:'<br><span class="muted">(Satz gestrichen)</span>'}</div>`;
+    if(ts.done) return `<div class="card">${x.s}</div>`;
+    const mk=t.marked&&x.e;
+    return `<button class="card ${T.feSel===i?'sel':''}" ${t.marked&&!x.e?'disabled style="opacity:.75"':`data-act="feTap" data-arg="${aid}:${t.id}:${i}"`} ${mk?'style="border-color:var(--bad)"':''}>${x.s}</button>`;
+  };
+  const list=`<div class="cards">${t.text.map(row).join('')}</div>`;
+  if(ts.done) return (T.feFb||'')+`<div class="fb ok">Alle Fehler gefunden. So ist der Text richtig:</div>${list}<p></p><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`;
+  const ask=T.feSel!=null?`<div class="panel"><div class="prog">Was ist hier falsch?</div><p class="q">${t.text[T.feSel].s}</p><div class="opts" style="margin-bottom:0">${t.types.map(k=>`<button class="opt ${T.feWrong.includes(k)?'wrong':''}" ${T.feWrong.includes(k)?'disabled':`data-act="feType" data-arg="${aid}:${t.id}:${k}"`}>${FEHLER[k]}</button>`).join('')}</div></div>`:'';
+  return tipRow(t.marked?'':`fehler:${aid}:${t.id}`,t.merk)+izzy([t.izzy,t.marked?'Die falschen Sätze sind rot umrandet. Tippe sie an und wähle aus, was falsch ist.':'Tippe die falschen Sätze an. Wähle dann aus, was falsch ist.'])+`<div class="prog">Gefunden: ${ts.found.length} von ${total}</div>${T.feFb||''}${ask}${list}`;
 }
 function viewVerdacht(aid,t){
   const ts=TS(aid,t.id), L=level(), av=L==='av', starts=((LEVELS[aid]||{})[av?'av':'f']||{}).vstarts;
@@ -1452,7 +1573,7 @@ function viewClues(aid,t){
   if(!open.length) ts.done=true;
   const cards = open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t}</button>`).join('');
   const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null||(T.chipHide||[]).includes(p)?'disabled':''} ${(T.chipHide||[]).includes(p)?'style="opacity:.25"':''}>${chip(p)}</button>`).join('');
-  return (open.length?helpBtn(`chip:${aid}:clue:${t.id}`):'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store==='motive'?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
+  return (open.length?helpBtn(`chip:${aid}:clue:${t.id}`):'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
 }
 function viewRels(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
@@ -1601,11 +1722,20 @@ const ACT = {
   },
   tick(arg){ const [aid,tid,i]=arg.split(':'); const ts=TS(aid,tid); const n=+i; ts.checks = ts.checks.includes(n)?ts.checks.filter(x=>x!==n):[...ts.checks,n]; save(); render(); },
   summaryDone(arg){ const [aid,tid]=arg.split(':'); TS(aid,tid).done=true; save(); render(); },
+  showOpts(){ T.shown=true; render(); },
+  mcAns(arg){ const [aid,tid,k]=arg.split(':'); const ts=TS(aid,tid); if(+k===0) T.lsolved=true; else { T.lwrong.push(+k); ts.fails++; } save(); render(); },
+  feTap(arg){ const [aid,tid,i]=arg.split(':'); const x=TK(aid,tid).text[+i], ts=TS(aid,tid); T.feWrong=[];
+    if(x.e){ T.feSel=+i; T.feFb=''; } else { T.feSel=null; ts.fails++; save(); T.feFb=`<div class="fb no"><b>Dieser Satz ist richtig:</b> ${x.s} Suche weiter.</div>`; } render(); },
+  feType(arg){ const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.text[T.feSel];
+    if(x.e===k){ ts.found.push(T.feSel); T.feSel=null; T.feWrong=[]; T.feFb=`<div class="fb ok"><b>${FEHLER[k]}.</b> ${x.x}</div>`; if(ts.found.length===t.text.filter(y=>y.e).length) ts.done=true; }
+    else if(x.also===k){ T.feWrong.push(k); T.feFb='<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Das stimmt auch.</b> Es gibt aber einen wichtigeren Fehler. Welchen?</div>'; }
+    else { T.feWrong.push(k); ts.fails++; T.feFb='<div class="fb no"><b>Noch nicht.</b> Lies den Satz noch einmal genau. Der Tipp hilft dir.</div>'; }
+    save(); render(); },
   suspect(p){ const y=window.scrollY; S.verdacht={p,at:new Date().toISOString()}; save(); render(); window.scrollTo(0,y); },
   pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){
     const [aid,tid,p]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
-    if(item.a===p){ ts.got.push(T.clueSel); if(t.store==='motive') (S.motive[p]=S.motive[p]||[]).push({t:item.t,p:item.p,k:item.k}); else (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>Gesichert:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
+    if(item.a===p){ ts.got.push(T.clueSel); if(t.store==='motive') (S.motive[p]=S.motive[p]||[]).push({t:item.t,p:item.p,k:item.k}); else if(!t.store) (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>${t.store?'Richtig':'Gesichert'}:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
     else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Lies ${item.p} noch einmal. Wer ist hier gemeint?</div>`; }
     save(); render();
   },
@@ -1630,7 +1760,7 @@ const ACT = {
   },
   linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
   traitMerkOk(k){ T.traitMerk=k; render(); },
-  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
+  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(k==='inhalt'?MERK_INHALT:k==='char2'?MERK_CHARAKTER2:MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
   assignTrait(arg){
     const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
     const lbl=TRAIT_CATS.find(c=>c[0]===item.a)[1];
@@ -1651,12 +1781,14 @@ const ACT = {
       else { const t=TK(aid,tid), ts=TS(aid,tid);
         if(ctx==='rel'){ order=T.rorder; wrong=T.rwrong; p=t.items[ts.i].p; }
         if(ctx==='time'){ order=T.torder; wrong=T.twrong; p=t.p; }
+        if(ctx==='mc'){ order=T.lorder; wrong=T.lwrong; p=t.items[ts.i].p; }
         if(ctx==='link'){ order=T.lorder; wrong=T.lwrong; p=null; } }
       T.hide=T.hide||[];
       const cand=order.filter(k=>k!==0 && !wrong.includes(k) && !T.hide.includes(k));
       if(cand.length>1) T.hide.push(cand[Math.floor(Math.random()*cand.length)]);
-      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:'Lies beide Spuren genau. Was haben beide gemeinsam?'}`;
+      T.helpNote=`<b>Hilfekarte:</b> ${cand.length>1?'Eine falsche Antwort ist weg. ':''}${p?`Lies noch einmal ${p}.`:ctx==='mc'?'Lies die Antworten noch einmal genau.':'Lies beide Spuren genau. Was haben beide gemeinsam?'}`;
     }
+    if(kind==='fehler'){ const t=TK(aid,ctx), ts=TS(aid,ctx); T.feSel=t.text.findIndex((x,i)=>x.e&&!ts.found.includes(i)); T.feWrong=[]; T.feFb='<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Dieser Satz hat einen Fehler. Was ist falsch?</div>'; logHelp(aid,'fehler:'+ctx); render(); return; }
     if(kind==='step'){ const tidd=ctx; let n=0; while(n<T.steps.length && T.steps[n]===n) n++; T.steps=T.steps.slice(0,n); T.steps.push(n); T.stepFb=`<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Hilfekarte:</b> Schritt ${n+1} liegt jetzt richtig.</div>`; logHelp(aid,'steps:'+tidd); render(); return; }
     if(kind==='chip'){
       const t=TK(aid,tid), ts=TS(aid,tid);

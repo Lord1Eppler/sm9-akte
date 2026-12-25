@@ -812,6 +812,71 @@ const AKTEN = [
 ];
 
 
+const MERK_INHALT = {title:'Merkkasten: Inhaltsangabe', items:[
+    'Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.',
+    '<b>Keine</b> wörtliche Rede. Benutze einen dass-Satz: <em>Kassidy sagt, dass …</em>',
+    '<b>Keine</b> eigene Meinung.',
+    'Der <b>Inhalt</b> muss stimmen.']};
+const FEHLER = {zeit:'Falsche Zeitform', meinung:'Eigene Meinung', inhalt:'Falscher Inhalt', rede:'Wörtliche Rede', beleg:'Beleg fehlt'};
+// Fallbesprechungen: eigene Kacheln zwischen den Akten. Sie sperren die nächste Akte nicht.
+const EXTRA = [
+ {id:'b1', after:'a13', noQuiz:true, by:'merin', title:'Fallbesprechung 1', sub:'Kapitel 1–13', pages:'Pflichtaufgabe · Training für die Klassenarbeit',
+  merin:['Bevor wir weiter ermitteln, prüfen wir unser Wissen.','Was wissen wir sicher? Und wer schreibt einen guten Bericht?'],
+  tasks:[
+   {type:'mc', id:'t1', title:'Was wissen wir?', reveal:true, izzy:'Beantworte die Fragen zu Kapitel 1 bis 13.', items:[
+    {q:'Warum ist die Gruppe auf Ashwood Manor?', o:['Kassidy hat die Woche zum Schulabschluss verschenkt.','Blaine feiert dort seinen Geburtstag.','Dort wird ein Film gedreht.'], p:'S. 17 und 23', x:'Die Woche ist Kassidys Geschenk zum Schulabschluss.'},
+    {q:'Welches Motto hat die Woche?', o:['Die 1920er-Jahre','Halloween','Berühmte Sportler'], p:'S. 41', x:'Alle leben eine Woche lang wie in den 1920er-Jahren.'},
+    {q:'Warum können die Freunde niemandem schreiben?', o:['Sie mussten ihre Handys abgeben.','Der Strom ist ausgefallen.','Sie haben ihre Handys verloren.'], p:'S. 42', x:'Die Handys wurden aufs Festland gebracht.'},
+    {q:'Warum hat Kassidy Chloe eingeladen?', o:['Ihr Vater hat es verlangt.','Chloe ist ihre beste Freundin.','Ellison hat darum gebeten.'], p:'S. 48', x:'Kassidys Vater macht ein Geschäft mit Chloes Mutter.'},
+    {q:'Woher kennt Marlowe den Namen „Isadora“?', o:['Von Izzys Namensschild in der Buchhandlung','Von Kassidy','Aus einem Brief'], p:'S. 71', x:'Auf dem Namensschild steht ISADORA MORALES.'},
+    {q:'In wen ist Fergus verliebt?', o:['In Ellison','In Chloe','In Marlowe'], p:'S. 54', x:'Blaine verrät es vor Izzy und Kassidy.'},
+    {q:'Wer schreibt heimlich mit Blaine?', o:['Chloe','June','Gia'], p:'S. 84', x:'Chloe und Blaine haben eine heimliche Affäre.'},
+    {q:'Warum hat die Polizei Ellison früher schon einmal verhört?', o:['Wegen eines Gerüchts von Blaine','Wegen eines Autounfalls','Wegen eines Diebstahls'], p:'S. 96–97', x:'Blaine hatte das Gerücht verbreitet, dass Ellison Mr Benson getötet hat.'},
+    {q:'Wer ist Caye?', o:['Izzys jüngere Schwester','Kassidys Cousine','Blaines Schwester'], p:'S. 101', x:'Caye ist zwei Jahre jünger als Izzy.'},
+    {q:'Wo hatte Izzy das Messer auf der Yacht versteckt?', o:['Im Rucksack','Unter der Matratze','Im Ärmel ihrer Jacke'], p:'S. 11', x:'Auf der Yacht war das Messer im Rucksack, eingewickelt in eine Jeans.'},
+    {q:'Welches Kapitel erzählt Izzy <b>nicht</b> selbst?', o:['Kapitel 9','Kapitel 10','Kapitel 12'], p:'S. 84', x:'Kapitel 9 hat einen Er/Sie-Erzähler und zeigt Chloes Sicht.'},
+    {q:'Was passiert zuerst?', o:['Marlowe trifft Izzy in der Buchhandlung.','Blaine tanzt im Regen.','Chloe und Blaine schreiben sich heimlich Nachrichten.'], p:'S. 69', x:'Das Treffen in der Buchhandlung ist neun Monate vor der Fahrt nach Ashwood Manor.'},
+    {q:'Wer sieht Izzy aus Blaines Zimmer kommen?', o:['Marlowe','Ellison','Mr Jimenez'], p:'S. 117', x:'Marlowe steht vor der Tür und fragt, was sie dort gemacht hat.'},
+    {q:'Wer findet Blaines Leiche?', o:['Kassidy','Izzy','Fergus'], p:'S. 123', x:'Kassidy will Blaine zum Essen holen.'}
+   ]},
+   {type:'clues', id:'t2', title:'Wer bin ich?', store:'none', izzy:'Lies jede Karte. Wer sagt das über sich?', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'], items:[
+    {t:'Ich will Kostümdesignerin werden.', a:'kassidy', p:'S. 33'},
+    {t:'Ich habe die Abschlussrede gehalten.', a:'chloe', p:'S. 9'},
+    {t:'Ich will mich im Rudern für Olympia qualifizieren.', a:'ellison', p:'S. 12'},
+    {t:'Ich war Junior-Landesmeister im Tennis.', a:'fergus', p:'S. 77'},
+    {t:'Mein Bruder ist gestorben.', a:'marlowe', p:'S. 70'},
+    {t:'Meine Mutter unterrichtet Mathe an meiner Schule.', a:'izzy', p:'S. 11'}
+   ]},
+   {type:'fehler', id:'t3', title:'Fehler finden: Inhaltsangabe', merk:'inhalt', types:['zeit','meinung','inhalt','rede'], izzy:'Das ist eine Inhaltsangabe zu Kapitel 11. Vier Sätze haben einen Fehler.', text:[
+    {s:'In Kapitel 11 des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um einen Besuch von Blaine bei Izzy.'},
+    {s:'Blaine bringt Izzy Blumen für den Ball.'},
+    {s:'Dann fütterte er Izzys Schwester Caye mit Apfelmus.', e:'zeit', fix:'Dann füttert er Izzys Schwester Caye mit Apfelmus.', x:'Eine Inhaltsangabe steht im Präsens: füttert.'},
+    {s:'Ich finde das sehr nett von ihm.', e:'meinung', fix:'', x:'Deine Meinung gehört nicht in eine Inhaltsangabe. Der Satz fällt weg.'},
+    {s:'Kurz darauf kommt Izzys Mutter nach Hause.'},
+    {s:'Als es regnet, gehen alle nach draußen.'},
+    {s:'Blaine tanzt auf der Yacht im Regen.', e:'inhalt', fix:'Blaine tanzt im Hof im Regen.', x:'Blaine tanzt im Hof von Izzys Apartmenthaus (S. 106–107).'},
+    {s:'Danach fährt er weg.'},
+    {s:'Die Mutter sagt: „Du sollst nicht mit Blaine allein sein!“', e:'rede', fix:'Die Mutter sagt, dass Izzy nicht mit Blaine allein sein soll.', x:'Statt wörtlicher Rede schreibst du einen dass-Satz.'}
+   ]},
+   {type:'mc', id:'t4', title:'Der passende Beleg', merk:'char2', izzy:'Eine Behauptung braucht einen Beleg. Welche Textstelle beweist die Behauptung?', items:[
+    {q:'Behauptung: Izzy ist vorsichtig.', o:['Sie gibt ihren Rucksack nicht ab (S. 37).','Sie arbeitet in einer Buchhandlung (S. 70).','Sie hat lange Locken (S. 11).'], x:'Izzy passt genau auf, dass niemand in ihren Rucksack schaut.'},
+    {q:'Behauptung: Fergus ist eifersüchtig.', o:['Er beobachtet Ellison und Chloe verbittert (S. 16).','Er spielt Klavier (S. 64).','Er war Junior-Landesmeister im Tennis (S. 77).'], x:'Fergus ist in Ellison verliebt. Deshalb stört es ihn, dass Chloe mit Ellison flirtet.'},
+    {q:'Behauptung: Kassidy ist großzügig.', o:['Sie schenkt Izzy ein wertvolles Kleid (S. 49–50).','Sie lästert über Chloe (S. 9).','Sie hat blonde Haare (S. 10).'], x:'Kassidy macht ihrer Freundin ein sehr teures Geschenk.'},
+    {q:'Behauptung: Blaine ist unehrlich.', o:['Er behauptet, dass mit Kassidy Schluss ist (S. 84).','Er füttert Caye mit Apfelmus (S. 105).','Er hat rote Haare (S. 8).'], x:'Blaine lügt Chloe an. Er ist noch mit Kassidy zusammen.'},
+    {q:'Behauptung: Marlowe ist hilfsbereit.', o:['Er hilft Izzy, damit ihre Chefin nicht schimpft (S. 72).','Er liest „Anna Karenina“ (S. 33).','Er hat dunkle Locken (S. 30).'], x:'Marlowe tut so, als hätte Izzy ihm beim Suchen geholfen.'}
+   ]},
+   {type:'fehler', id:'t5', title:'Fehler finden: Charakterisierung', merk:'char2', types:['zeit','meinung','beleg','rede'], izzy:'Das ist eine kurze Charakterisierung von Kassidy. Drei Sätze haben einen Fehler.', text:[
+    {s:'In dem Roman „Suddenly a Murder“ von Lauren Muñoz ist Kassidy die beste Freundin von Izzy.'},
+    {s:'Kassidy hat blonde Haare (S. 10).'},
+    {s:'Sie kam aus einer reichen Familie (S. 9–10).', e:'zeit', fix:'Sie kommt aus einer reichen Familie (S. 9–10).', x:'Eine Charakterisierung steht im Präsens: kommt.'},
+    {s:'Kassidy ist großzügig. Sie schenkt Izzy ein wertvolles Kleid (S. 49–50). Das zeigt, dass Izzy ihr wichtig ist.'},
+    {s:'Kassidy kann auch gemein sein.', e:'beleg', fix:'Kassidy kann auch gemein sein. Beim Essen stellt sie Chloes Mutter vor allen bloß (S. 94). Das zeigt, dass sie andere verletzen will.', x:'Zu jeder Behauptung gehören ein Beleg mit Seitenzahl und eine Erklärung.'},
+    {s:'Ich finde Kassidy total nervig.', e:'meinung', fix:'', also:'beleg', x:'Eine Charakterisierung ist sachlich. Der Satz fällt weg.'},
+    {s:'Insgesamt wirkt Kassidy selbstbewusst, aber auch verletzlich.'}
+   ]}
+  ]}
+];
+
 // Avatar-Baukasten: Bausteine
 const AV = {
   skin:{label:'Hautton', kind:'sw', opts:[['s1','#f6d7c3'],['s2','#e9b894'],['s3','#c98e64'],['s4','#a06a43'],['s5','#7a4a2c'],['s6','#4f2f1c']]},

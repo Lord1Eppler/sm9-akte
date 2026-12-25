@@ -255,5 +255,25 @@ const LEVELS = {
     {q:'Wie heißt der See? Schau auf Seite 131 nach.', o:['Pine Lake','Blue Lake','Moon Lake'], x:'Der See heißt Pine Lake.'},
     {q:'Welche Farbe haben die Jogginganzüge? Schau auf Seite 132 nach.', o:['blau','rot','gelb'], x:'Die Jogginganzüge sind blau.'}
    ]}
+ },
+ b1:{
+  f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
+  av:{tasks:[
+   {type:'mc', id:'t1', title:'Was wissen wir?', izzy:'Was weißt du noch? Tippe die richtige Antwort an.', items:[
+    {q:'Richtig oder falsch? Izzy und Kassidy sind beste Freundinnen.', o:['Richtig','Falsch'], x:'Richtig. Sie kennen sich seit der Schule.'},
+    {q:'Richtig oder falsch? Izzy hat eine Schwester.', o:['Richtig','Falsch'], x:'Richtig. Sie heißt Caye.'},
+    {q:'Richtig oder falsch? Marlowe ist der Freund von Kassidy.', o:['Falsch','Richtig'], x:'Falsch. Blaine ist der Freund von Kassidy.'},
+    {q:'Wo arbeitet Izzy?', o:['in einer Buchhandlung','in einer Bäckerei','in einem Krankenhaus'], x:'Izzy arbeitet in der Pegasus-Buchhandlung.'},
+    {q:'Wer ist tot?', o:['Blaine','Fergus','Chloe'], x:'Blaine ist tot. Jemand hat ihn getötet.'},
+    {q:'Wer ruft die Polizei?', o:['Marlowe','Ellison','Kassidy'], x:'Marlowe ruft die Polizei.'}]},
+   {type:'clues', id:'t2', title:'Wer bin ich?', store:'none', izzy:'Lies die Karte. Wer sagt das? Tippe die Karte an. Tippe dann die Person an.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'], items:[
+    {t:'Blaine ist mein Freund. Das Fest war meine Idee.', a:'kassidy', p:'S. 41'},
+    {t:'Meine Schwester heißt Caye.', a:'izzy', p:'S. 101'},
+    {t:'Mein Sport ist Rudern.', a:'ellison', p:'S. 12'},
+    {t:'Mein Bruder ist tot.', a:'marlowe', p:'S. 70'}]},
+   {type:'cloze', id:'t3', title:'Was ist bis jetzt passiert?', cloze:{sheet:'Schreibe den Text jetzt auf ein Inhaltsangabe-Blatt. Lege das Blatt danach in deine Mappe.', doneLabel:'Fertig',
+    text:'Izzy und ihre Freunde fahren auf eine {0}.<br>Sie wohnen in einem alten {1}.<br>Alle müssen ihr {2} abgeben.<br>Izzy hat ein {3} im Rucksack.<br>Blaine betrügt seine Freundin {4}.<br>Am dritten Abend ist Blaine {5}.<br>Dann kommt die {6}.',
+    gaps:['Insel','Haus','Handy','Messer','Kassidy','tot','Polizei'], wrong:['Baustelle','Zelt','Geld','Fahrrad','Caye','krank','Feuerwehr']}}
+  ]}
  }
 };
