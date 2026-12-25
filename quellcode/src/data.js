@@ -20,7 +20,7 @@ const INTRO = [
 const HOWTO = [
   'Jede Akte gehört zu einem Kapitel.',
   'Zuerst kommt der Lesecheck. Erst wenn du ihn schaffst, öffnen sich die anderen Aufgaben.',
-  'Sammle Indizien und ordne sie den Personen zu.',
+  'Sammle <b>Indizien</b>. Das sind Hinweise, die helfen, den Fall zu lösen.',
   'Baue die Personen im Avatar-Baukasten.',
   'Inhaltsangaben und Schreibaufträge schreibst du auf Papier. Sie kommen in deine Mappe.'
 ];
@@ -70,7 +70,7 @@ const AKTEN = [
    {q:'Richtig oder falsch? Das „Ich“ kennt Blaine schon länger.', o:['Richtig','Falsch'], p:'S. 8', x:'Das „Ich“ erinnert sich, wie Blaine im Hof eines Apartmenthauses im Gewitter getanzt hat.'}
   ],
   tasks:[
-   {type:'clues', id:'c0', title:'Indizien sichern', izzy:'Ordne jede Spur einer Person zu. Wer das „Ich“ ist, wissen wir noch nicht. Dafür gibt es die Karte „Unbekannt“.',
+   {type:'clues', id:'c0', title:'Indizien sichern', izzy:'Ordne jedes Indiz einer Person zu. Wer das „Ich“ ist, wissen wir noch nicht. Dafür gibt es die Karte „Unbekannt“.',
     persons:['unbekannt','blaine','kassidy'],
     items:[
      {t:'Hält ein Messer mit goldener Klinge', a:'unbekannt', p:'S. 7'},
@@ -120,7 +120,7 @@ const AKTEN = [
      'Kassidy hält Izzy zurück und kündigt eine Überraschung an.'
     ]},
    {type:'summary', id:'w1', title:'Inhaltsangabe schreiben', needs:'s1'},
-   {type:'clues', id:'c1', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c1', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Hat ein Messer im Rucksack, eingewickelt in eine Jeans', a:'izzy', p:'S. 11'},
@@ -182,7 +182,7 @@ const AKTEN = [
      'Auf dem Sofa beschließt Izzy, alles zu tun, um aus der Wohnung herauszukommen.'
     ]},
    {type:'summary', id:'w2', title:'Inhaltsangabe schreiben', needs:'s2'},
-   {type:'clues', id:'c2', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c2', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Verschweigt ihrer besten Freundin ein Geheimnis', a:'izzy', p:'S. 22'},
@@ -191,7 +191,7 @@ const AKTEN = [
      {t:'Für sie ist die Woche „die Lösung“ – wenn sie den Mut hat', a:'izzy', p:'S. 29'},
      {t:'Ihre Eltern schreien sich an. Sie sagt nur: „Nur Drama bei Dads Arbeit.“', a:'kassidy', p:'S. 26'}
     ]},
-   {type:'link', id:'l2', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l2', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 2, S. 26', q:'Izzy wohnt in einem Apartmenthaus am Stadtrand.', o:['Prolog: Das „Ich“ kennt Blaine aus einem Apartmenthaus.','Prolog: Blaine hat rote Haare und Sommersprossen.','Kapitel 1: Chloe flirtet mit Ellison.'], x:'In beiden Spuren geht es um ein Apartmenthaus.'},
      {src:'Kapitel 1, S. 11', q:'Izzy hat ein Messer im Rucksack.', o:['Prolog: Das „Ich“ hält ein Messer mit goldener Klinge.','Kapitel 1: Kassidy plant eine Überraschung.','Kapitel 1: Fergus beobachtet Ellison und Chloe verbittert.'], x:'In beiden Spuren geht es um ein Messer.'},
@@ -238,7 +238,7 @@ const AKTEN = [
      'Izzy gibt ihren Rucksack nicht ab: Niemand darf das Messer sehen.'
     ]},
    {type:'summary', id:'w3', title:'Inhaltsangabe schreiben', needs:'s3'},
-   {type:'clues', id:'c3', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c3', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Hat eine kleine rote Ampulle ohne Etikett und reißt sie Izzy aus der Hand', a:'chloe', p:'S. 34'},
@@ -246,7 +246,7 @@ const AKTEN = [
      {t:'Kennt das Haus schon von innen', a:'marlowe', p:'S. 35'},
      {t:'„Ich habe nur einen Versuch. Ich habe nur eine Chance.“', a:'izzy', p:'S. 37'}
     ]},
-   {type:'link', id:'l3', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l3', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 3, S. 37', q:'Izzy denkt: „Ich habe nur eine Chance.“', o:['Kapitel 2: Für Izzy ist die Woche „die Lösung“ – wenn sie den Mut hat.','Kapitel 1: Ellison trainiert für Olympia.','Kapitel 2: Kassidys Eltern streiten.'], x:'In beiden Spuren plant Izzy etwas für diese Woche.'},
      {src:'Kapitel 3, S. 31', q:'Izzy und Blaine hatten Streit. Seitdem piesackt er sie.', o:['Kapitel 1: Blaine schaut Izzy schuldbewusst an.','Kapitel 1: Fergus bringt Sektgläser.','Prolog: Das „Ich“ hält ein Messer mit goldener Klinge.'], x:'Beide Spuren zeigen: Zwischen Izzy und Blaine stimmt etwas nicht.'}
@@ -298,7 +298,7 @@ const AKTEN = [
      'Kassidy schenkt Izzy das Kleid von Marla Nevercross.'
     ]},
    {type:'summary', id:'w4', title:'Inhaltsangabe schreiben', needs:'s4'},
-   {type:'clues', id:'c4', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c4', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Vermutet, dass Blaine „wieder eine andere“ hat', a:'kassidy', p:'S. 47'},
@@ -307,7 +307,7 @@ const AKTEN = [
      {t:'Will sein Handy und seine teure Uhr nicht abgeben', a:'blaine', p:'S. 43–44'},
      {t:'War dieses Jahr nicht mehr unter den Jahrgangsbesten', a:'blaine', p:'S. 47'}
     ]},
-   {type:'link', id:'l4', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l4', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 4, S. 47', q:'Izzy bekommt Schuldgefühle, als es um Blaines Untreue geht.', o:['Kapitel 2: Izzy verschweigt ihrer besten Freundin ein Geheimnis.','Kapitel 3: Marlowe kennt das Haus schon von innen.','Kapitel 1: Ellison trainiert für Olympia.'], x:'In beiden Spuren geht es um etwas, das Izzy vor Kassidy verbirgt.'},
      {src:'Kapitel 4, S. 48', q:'Kassidy hat Chloe nur eingeladen, weil ihr Vater es verlangt hat.', o:['Kapitel 1: Kassidy lästert über Chloes Rede.','Kapitel 3: Chloe hat eine rote Ampulle.','Prolog: Blaine hat rote Haare.'], x:'Beide Spuren zeigen: Kassidy mag Chloe nicht.'}
@@ -344,7 +344,7 @@ const AKTEN = [
    {type:'steps', id:'s5', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Fergus und Blaine warten im Innenhof auf Izzy und Kassidy.','Blaine macht sich darüber lustig, dass Fergus zur Ruderregatta will.','Blaine verrät vor den Mädchen, dass Fergus in Ellison verliebt ist.','Fergus erinnert sich, wie Blaine sich verändert hat.','Fergus stellt sich vor, Blaine zu verletzen.','Blaine erzählt die Geschichte von Schwester Mary.','Fergus unterdrückt seine Wut und wartet auf die Schulglocke.']},
    {type:'summary', id:'w5', title:'Inhaltsangabe schreiben', needs:'s5'},
-   {type:'clues', id:'c5', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c5', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Stellt sich vor, Blaines Kopf gegen die Wand zu schlagen', a:'fergus', p:'S. 55'},
@@ -353,7 +353,7 @@ const AKTEN = [
      {t:'Verrät vor den Mädchen, dass Fergus in Ellison verliebt ist', a:'blaine', p:'S. 54'},
      {t:'Ließ Fergus versprechen, über ihre Affäre zu schweigen', a:'ellison', p:'S. 53'}
     ]},
-   {type:'link', id:'l5', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l5', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 5, S. 54', q:'Fergus ist in Ellison verliebt.', o:['Kapitel 1: Fergus beobachtet Ellison und Chloe verbittert.','Kapitel 3: Chloe hat eine rote Ampulle.','Kapitel 2: Kassidys Eltern streiten.'], x:'Fergus ist eifersüchtig, weil er in Ellison verliebt ist.'}
     ]}
@@ -382,7 +382,7 @@ const AKTEN = [
    {type:'steps', id:'s6', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Izzy kommt in Marlas grünem Kleid die Treppe herunter.','Chloe erzählt Izzy, dass Marlowe nach „Isadora“ gefragt hat.','Izzy redet mit Marlowe vor den Gemälden.','Fergus spielt Klavier, und Izzy und Kassidy tanzen Charleston.','Mr Jimenez bittet alle zum Abendessen.','Kassidy spricht betrunken einen Toast.','Marlowe flüstert Izzy zu, dass er ihr Geheimnis um Blaine kennt.']},
    {type:'summary', id:'w6', title:'Inhaltsangabe schreiben', needs:'s6'},
-   {type:'clues', id:'c6', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c6', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Versteckt das Messer unter der Matratze', a:'izzy', p:'S. 63'},
@@ -391,7 +391,7 @@ const AKTEN = [
      {t:'Wechselt schnell das Thema, als Izzy nach dem Fläschchen aus der Tasche fragt', a:'chloe', p:'S. 61'},
      {t:'Weicht Izzys Blick aus', a:'blaine', p:'S. 59'}
     ]},
-   {type:'link', id:'l6', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l6', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 6, S. 68', q:'Marlowe weiß, dass Izzy ein Geheimnis um Blaine hat.', o:['Kapitel 4: Izzy bekommt Schuldgefühle, als es um Blaines Untreue geht.','Kapitel 5: Fergus zerschlägt Fliesen.','Kapitel 3: Kassidy will Kostümdesignerin werden.'], x:'Beide Spuren zeigen: Izzys Geheimnis hat mit Blaine zu tun.'},
      {src:'Kapitel 6, S. 63', q:'Izzy versteckt das Messer unter der Matratze.', o:['Kapitel 3: „Niemand darf das Messer sehen.“','Kapitel 4: Blaine will sein Handy nicht abgeben.','Kapitel 2: Kassidy schenkt Izzy die Reise.'], x:'In beiden Spuren versteckt Izzy das Messer.'}
@@ -432,7 +432,7 @@ const AKTEN = [
    {type:'steps', id:'s7', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Marlowe kommt wie jeden Sonntag in die Pegasus-Buchhandlung.','Er entdeckt Izzy, die dort arbeitet.','Marlowe denkt wütend an Blaine.','Er liest „Isadora“ auf Izzys Namensschild und erinnert sich an etwas.','Marlowe hilft Izzy, damit die Chefin nicht schimpft.','An der Kasse macht Izzy einen Witz über seinen Magneten.','Im Auto denkt Marlowe an seine Regel und daran, dass Regeln gebrochen werden können.']},
    {type:'summary', id:'w7', title:'Inhaltsangabe schreiben', needs:'s7'},
-   {type:'clues', id:'c7', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c7', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Träumt davon, Blaine ins Gesicht zu schlagen', a:'marlowe', p:'S. 70'},
@@ -440,7 +440,7 @@ const AKTEN = [
      {t:'Der Name „Isadora“ weckt in ihm eine alte Erinnerung', a:'marlowe', p:'S. 71'},
      {t:'Arbeitet in der Pegasus-Buchhandlung', a:'izzy', p:'S. 70'}
     ]},
-   {type:'link', id:'l7', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l7', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 7, S. 70', q:'Marlowe träumt davon, Blaine ins Gesicht zu schlagen.', o:['Kapitel 5: Fergus stellt sich vor, Blaines Kopf gegen die Wand zu schlagen.','Kapitel 6: Kassidy spricht einen Toast.','Kapitel 4: Izzy teilt ein Zimmer mit Kassidy.'], x:'Zwei Personen sind so wütend auf Blaine, dass sie an Gewalt denken.'},
      {src:'Kapitel 7, S. 71', q:'Marlowe liest „Isadora“ auf Izzys Namensschild.', o:['Kapitel 6: Marlowe fragt Chloe: „Ist Isadora schon unten?“','Kapitel 3: Marlowe liest „Anna Karenina“.','Kapitel 1: Ellison trainiert für Olympia.'], x:'Seit dem Tag in der Buchhandlung nennt Marlowe sie Isadora.'}
@@ -479,7 +479,7 @@ const AKTEN = [
    {type:'steps', id:'s8', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Am Morgen ist Kassidys Bett leer.','Beim Frühstück schlägt Kassidy Tennis vor.','Marlowe besiegt Fergus im Einzel.','Fergus wirft wütend seinen Schläger weg.','Kassidy spielt mit Ellison und lässt Chloe stehen.','Am Brunnen belauscht Izzy einen Streit zwischen Fergus und Blaine.','Marlowe taucht auf und stellt Izzy Fragen.']},
    {type:'summary', id:'w8', title:'Inhaltsangabe schreiben', needs:'s8'},
-   {type:'clues', id:'c8', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c8', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Will etwas „erst am Ende der Woche“ tun, Kassidy zuliebe', a:'blaine', p:'S. 81'},
@@ -488,7 +488,7 @@ const AKTEN = [
      {t:'Glaubt, ihr bleibt nicht mehr viel Zeit', a:'izzy', p:'S. 83'},
      {t:'Sitzt schon vor den anderen am Brunnen und hört alles mit', a:'marlowe', p:'S. 82'}
     ]},
-   {type:'link', id:'l8', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l8', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 8, S. 75', q:'Izzy weiß von einem Muttermal an Blaines Oberschenkel.', o:['Kapitel 4: Izzy bekommt Schuldgefühle, als es um Blaines Untreue geht.','Kapitel 7: Izzy arbeitet in einer Buchhandlung.','Kapitel 5: Fergus zerschlägt Fliesen.'], x:'Beide Spuren deuten auf eine Verbindung zwischen Izzy und Blaine.'}
     ]},
@@ -522,7 +522,7 @@ const AKTEN = [
    {type:'steps', id:'s9', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Chloe sitzt auf dem Bett und wartet auf Blaines Nachricht.','Blaine schreibt, dass er verwirrt ist.','Blaine erzählt von seinem Vater und dessen Freundin.','Blaine kündigt an, bald mit Kassidy Schluss zu machen.','Chloe löscht eine Zeile, damit Blaine sich nicht schuldiger fühlt.','Chloe schreibt, dass sie weitermachen will wie bisher.','Chloe fragt nach dem Treffen am nächsten Tag.']},
    {type:'summary', id:'w9', title:'Inhaltsangabe schreiben', needs:'s9'},
-   {type:'clues', id:'c9', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c9', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Hat seit der Afterparty in Boston eine heimliche Affäre mit Blaine', a:'chloe', p:'S. 86'},
@@ -530,7 +530,7 @@ const AKTEN = [
      {t:'Hat behauptet, dass mit Kassidy Schluss ist', a:'blaine', p:'S. 84'},
      {t:'Nennt sich selbst zu feige, um Kassidy die Wahrheit zu sagen', a:'blaine', p:'S. 85'}
     ]},
-   {type:'link', id:'l9', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l9', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 9, S. 86', q:'Chloe hat eine heimliche Affäre mit Blaine.', o:['Kapitel 4: Kassidy vermutet, dass Blaine „wieder eine andere“ hat.','Kapitel 7: Marlowe liest jeden Sonntag in der Buchhandlung.','Kapitel 5: Fergus zerschlägt Fliesen.'], x:'Kassidys Vermutung stimmt: Blaine betrügt sie.'}
     ]},
@@ -572,7 +572,7 @@ const AKTEN = [
    {type:'steps', id:'s10', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Izzy setzt sich zu dem betrunkenen Fergus ans Klavier.','Fergus erzählt, dass Marlowe jeden Tag einen Umweg gemacht hat, um Izzy zu sehen.','Beim Essen deutet Kassidy eine Affäre von Chloes Mutter an.','Fergus spricht über den Tod von Mr Benson.','Es kommt heraus, dass Blaine das Gerücht über Ellison verbreitet hat.','Kassidy beendet den Streit und verlangt Entschuldigungen.','Izzy und Marlowe reden in der Bibliothek über ihre Familien.']},
    {type:'summary', id:'w10', title:'Inhaltsangabe schreiben', needs:'s10'},
-   {type:'clues', id:'c10', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c10', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Wurde wegen eines Gerüchts von der Polizei verhört', a:'ellison', p:'S. 97'},
@@ -582,7 +582,7 @@ const AKTEN = [
      {t:'Hat den Brief von Fergus’ Eltern gesehen', a:'marlowe', p:'S. 98'},
      {t:'Denkt an den Satz: „Halte deine Freunde nah bei dir, aber deine Feinde noch näher“', a:'izzy', p:'S. 93'}
     ]},
-   {type:'link', id:'l10', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l10', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 10, S. 100', q:'Marlowes Bruder ist an einer Überdosis gestorben.', o:['Kapitel 7: Seit dem Tod seines Bruders will Marlowe nichts mit Kassidy zu tun haben.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'In beiden Spuren geht es um den Tod von Marlowes Bruder.'},
      {src:'Kapitel 10, S. 92', q:'Marlowe hat jeden Tag einen Umweg gemacht, um Izzy zu sehen.', o:['Kapitel 7: Marlowe überlegt, seine Regel zu brechen: kein Mädchen von der eigenen Schule.','Kapitel 1: Ellison trainiert für Olympia.','Kapitel 4: Blaine will sein Handy nicht abgeben.'], x:'Beide Spuren zeigen: Marlowe interessiert sich für Izzy.'}
@@ -626,14 +626,14 @@ const AKTEN = [
    {type:'steps', id:'s11', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Blaine kommt zu Izzys Wohnung und bringt ihr die Blumen.','Blaine erzählt vom Plan für den Ball und die Afterparty.','Blaine füttert Caye mit Apfelmus.','Izzys Mutter kommt nach Hause.','Alle gehen nach draußen, weil Caye den Regen sehen will.','Blaine tanzt im Hof und fährt danach weg.','Die Mutter sagt Izzy, dass sie nicht mit Blaine allein sein soll.']},
    {type:'summary', id:'w11', title:'Inhaltsangabe schreiben', needs:'s11'},
-   {type:'clues', id:'c11', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.',
+   {type:'clues', id:'c11', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.',
     persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Tanzt während eines Gewitters im Hof eines Apartmenthauses', a:'blaine', p:'S. 106–107'},
      {t:'Soll nicht mit Blaine allein sein', a:'izzy', p:'S. 107'},
      {t:'Bereitet in Boston das Haus für die Afterparty vor', a:'ellison', p:'S. 104'}
     ]},
-   {type:'link', id:'l11', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l11', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 11, S. 106–107', q:'Blaine tanzt während eines Gewitters im Hof von Izzys Apartmenthaus.', o:['Prolog: Das „Ich“ erinnert sich, wie Blaine im Gewitter in einem Hof getanzt hat.','Kapitel 6: Izzy und Kassidy tanzen Charleston.','Kapitel 8: Izzy sitzt im Garten am Brunnen.'], x:'In beiden Spuren tanzt Blaine im Gewitter. Wer hat ihn dabei gesehen? Lies S. 106–107 noch einmal.'},
      {src:'Kapitel 11, S. 107', q:'Izzys Mutter will nicht, dass Izzy mit Blaine allein ist.', o:['Kapitel 8: Izzy weiß von einem Muttermal an Blaines Oberschenkel.','Kapitel 5: Izzy ist Chefredakteurin der Schülerzeitung.','Kapitel 2: Izzy schläft auf dem Ausziehsofa.'], x:'Beide Spuren werfen die Frage auf: Wie nah stehen sich Izzy und Blaine?'}
@@ -672,7 +672,7 @@ const AKTEN = [
    {type:'steps', id:'s12', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Kassidy gerät im Meer in eine Strömung, und Blaine springt ihr nach.','Kassidy schafft es allein ans Ufer.','Izzy sucht Handtücher und entdeckt den Geheimgang.','Izzy belauscht, wie Blaine die Affäre mit Chloe beendet.','Blaine fällt vor Izzy ein zweites Handy aus der Tasche.','Izzy schleicht mit dem Messer in Blaines Zimmer.','Marlowe sieht, wie Izzy aus Blaines Zimmer kommt.']},
    {type:'summary', id:'w12', title:'Inhaltsangabe schreiben', needs:'s12'},
-   {type:'clues', id:'c12', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+   {type:'clues', id:'c12', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Schleicht mit einem goldenen Messer in Blaines Zimmer', a:'izzy', p:'S. 116–117'},
      {t:'Hatte den Zimmerschlüssel in der Jacke', a:'izzy', p:'S. 120'},
@@ -681,7 +681,7 @@ const AKTEN = [
      {t:'Schreit Blaine an und stürmt weinend die Treppe hinauf', a:'chloe', p:'S. 114'},
      {t:'Wünscht sich, dass Blaine auch sein Herz für sie riskiert', a:'kassidy', p:'S. 112'}
     ]},
-   {type:'link', id:'l12', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l12', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 12, S. 116', q:'Izzy holt das goldene Messer unter der Matratze hervor.', o:['Prolog: Das „Ich“ hält ein Messer mit goldener Klinge.','Kapitel 8: Fergus wirft seinen Tennisschläger weg.','Kapitel 4: Alle müssen ihre Handys abgeben.'], x:'In beiden Spuren gibt es ein goldenes Messer. Was könnte das bedeuten?'},
      {src:'Kapitel 12, S. 120', q:'Izzy hat Briefe von Blaine in einem Kissenbezug versteckt.', o:['Kapitel 8: Izzy weiß von einem Muttermal an Blaines Oberschenkel.','Kapitel 7: Marlowe hilft Izzy in der Buchhandlung.','Kapitel 10: Ellison wäre fast in Physik durchgefallen.'], x:'Beide Spuren deuten darauf hin: Izzy und Blaine hatten ein gemeinsames Geheimnis.'}
@@ -725,7 +725,7 @@ const AKTEN = [
    {type:'steps', id:'s13', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Alle außer Blaine warten schweigend im Salon.','Kassidy geht nach oben, um Blaine zu holen.','Izzy hört einen Schrei und rennt zu Kassidy.','Ellison trägt Kassidy in ihr Zimmer.','Izzy sieht Blaines Leiche und erfährt, dass das Messer fehlt.','Zwei Stunden später kommt die Polizei.','Die Polizei sagt, dass alle unten bleiben müssen.']},
    {type:'summary', id:'w13', title:'Inhaltsangabe schreiben', needs:'s13'},
-   {type:'clues', id:'c13', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+   {type:'clues', id:'c13', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Stopft neben der Leiche schnell etwas in die Hosentasche', a:'ellison', p:'S. 124'},
      {t:'Hat die Polizei gerufen', a:'marlowe', p:'S. 125'},
@@ -734,7 +734,7 @@ const AKTEN = [
      {t:'Sagt, dass Blaine vielleicht jemandem aus dem Weg gehen will', a:'fergus', p:'S. 122'},
      {t:'Kommt mit geröteten Augen in den Salon', a:'chloe', p:'S. 121–122'}
     ]},
-   {type:'link', id:'l13', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l13', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 13, S. 125', q:'Blaine wurde erstochen. Das Messer ist verschwunden.', o:['Kapitel 12: Izzy schleicht mit einem Messer in Blaines Zimmer.','Kapitel 12: Kassidy gerät in eine Strömung.','Kapitel 11: Blaine füttert Caye mit Apfelmus.'], x:'In beiden Spuren geht es um ein Messer in Blaines Zimmer. Ein Beweis ist das noch nicht.'}
     ]},
@@ -784,14 +784,14 @@ const AKTEN = [
    {type:'steps', id:'s14', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Fergus und Blaine warten am See auf die Regatta.','Marlowe will sich nicht zu ihnen setzen.','Blaine geht zu zwei jüngeren Schülern und verkauft ihnen Tabletten.','Das Rennen beginnt, und Ellison liegt vorn.','Ellison sieht Fergus und kommt vom Kurs ab.','Fergus sucht Ellison in der Umkleide.','Ellison packt Fergus an der Kehle und weist ihn zurück.']},
    {type:'summary', id:'w14', title:'Inhaltsangabe schreiben', needs:'s14'},
-   {type:'clues', id:'c14', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+   {type:'clues', id:'c14', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Verkauft Tabletten an jüngere Schüler', a:'blaine', p:'S. 132'},
      {t:'Behandelt Blaine eiskalt', a:'marlowe', p:'S. 132'},
      {t:'Packt vor allen jemanden an der Kehle', a:'ellison', p:'S. 136–137'},
      {t:'Gibt sich die Schuld an Ellisons schlechtem Rennen', a:'fergus', p:'S. 134'}
     ]},
-   {type:'link', id:'l14', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l14', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 14, S. 136–137', q:'Ellison packt Fergus vor allen an der Kehle.', o:['Kapitel 10: Ellison schlägt beim Streit mit der Faust auf den Tisch.','Kapitel 3: Ellison schaut durch ein Fernglas.','Kapitel 11: Ellison macht das Haus für die Afterparty fertig.'], x:'Beide Spuren zeigen: Ellison kann sehr wütend werden.'},
      {src:'Kapitel 14, S. 132', q:'Marlowe ist eiskalt zu Blaine. Fergus glaubt, das liegt an der Party, auf der Marlowes Bruder starb.', o:['Kapitel 7: Marlowe träumt davon, Blaine ins Gesicht zu schlagen.','Kapitel 6: Marlowe spricht mit Izzy über Gemälde.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'Beide Spuren zeigen: Marlowe hat eine große Wut auf Blaine.'}
@@ -836,7 +836,7 @@ const AKTEN = [
    {type:'steps', id:'s15', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Alle warten im Salon und überlegen, wer es war.','Blaines Leiche wird aus dem Haus getragen.','Ellison will seine Kleidung nicht abgeben.','Izzy schleicht nachts in Blaines Zimmer.','Izzy merkt, dass ihr Messer weg ist.','Marlowe kommt und sucht etwas auf dem Boden.','Am Morgen kommen Detective Cates und Pilar de León.']},
    {type:'summary', id:'w15', title:'Inhaltsangabe schreiben', needs:'s15'},
-   {type:'clues', id:'c15', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+   {type:'clues', id:'c15', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Hatte das goldene Messer in Blaines Hose versteckt', a:'izzy', p:'S. 143'},
      {t:'Sucht nachts etwas auf dem Boden in Blaines Zimmer', a:'marlowe', p:'S. 144'},
@@ -845,7 +845,7 @@ const AKTEN = [
      {t:'Weint und will unbedingt nach Hause', a:'chloe', p:'S. 139'},
      {t:'Bekommt von der Ärztin ein starkes Beruhigungsmittel', a:'kassidy', p:'S. 140–141'}
     ]},
-   {type:'link', id:'l15', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l15', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 15, S. 143', q:'Izzys Messer ist nicht mehr in Blaines Hose.', o:['Kapitel 13: Ellison findet die Tatwaffe nicht.','Kapitel 10: Fergus sitzt am Klavier.','Kapitel 12: Kassidy gerät in eine Strömung.'], x:'In beiden Spuren fehlt ein Messer. Ist es dasselbe?'},
      {src:'Kapitel 15, S. 144', q:'Marlowe sucht nachts etwas in Blaines Zimmer.', o:['Kapitel 12: Marlowe steht vor Blaines Zimmer, als Izzy herauskommt.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'Marlowe ist zweimal bei Blaines Zimmer. Was sucht er dort?'}
@@ -919,13 +919,13 @@ const AKTEN = [
    {type:'steps', id:'s17', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Chloe träumt von ihrem Ausflug mit Blaine.','Ihre Mutter kommt spät nach Hause und klagt über die Arbeit.','Chloe hat Angst, dass sie nicht nach Ashwood Manor darf.','Chloe behauptet, dass sie und Blaine nur befreundet sind.','Die Mutter warnt Chloe.']},
    {type:'summary', id:'w17', title:'Inhaltsangabe schreiben', needs:'s17'},
-   {type:'clues', id:'c17', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+   {type:'clues', id:'c17', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Belügt die eigene Mutter über Blaine', a:'chloe', p:'S. 165'},
      {t:'Verspricht heimliche Treffen auf der Insel', a:'blaine', p:'S. 165'},
      {t:'Hat einen Vater, dessen Firma problematische Dokumente hat', a:'kassidy', p:'S. 164'}
     ]},
-   {type:'link', id:'l17', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l17', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 17, S. 166', q:'Die Mutter warnt Chloe: Männer verlassen ihre Frau nicht für die Geliebte.', o:['Kapitel 12: Blaine beendet die Affäre mit Chloe.','Kapitel 14: Blaine sitzt am See.','Kapitel 6: Chloe benutzt ein bekanntes Parfüm.'], x:'Die Mutter hatte recht: Blaine bleibt bei Kassidy.'},
      {src:'Kapitel 17, S. 164', q:'Die Firma von Kassidys Vater hat problematische Dokumente.', o:['Kapitel 2: Kassidys Eltern streiten. Sie sagt: „Nur Drama bei Dads Arbeit.“','Kapitel 6: Kassidy spricht einen Toast.','Kapitel 1: Kassidy lästert über Chloe.'], x:'Beide Spuren zeigen: Bei der Arbeit von Kassidys Vater gibt es Probleme.'}
@@ -967,7 +967,7 @@ const AKTEN = [
      {q:'War jemand allein in Blaines Zimmer?', ans:'Ellison. Zehn Minuten lang.', o:['Kapitel 15: Marlowe sucht nachts etwas in Blaines Zimmer.','Kapitel 10: Marlowe liest in der Bibliothek.','Kapitel 14: Marlowe geht mit seinem Vater zur Regatta.'], p:'S. 144', x:'Marlowe war in der Nacht selbst allein in Blaines Zimmer. Das lässt er weg.', c:'Verschweigt im Verhör, dass er nachts in Blaines Zimmer war', cp:'S. 173'},
      {q:'Warum wurde Blaine ermordet?', ans:'Wahrscheinlich wegen Drogen. Er war der bekannteste Dealer der Schule.', ok:true, p:'S. 132', x:'In Kapitel 14 verkauft Blaine Tabletten an jüngere Schüler. Ob das der Grund für den Mord ist, wissen wir nicht.'}
     ]},
-   {type:'link', id:'l18', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l18', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 18, S. 168', q:'Pilar hat in diesem Fall etwas gefunden, das sie für verloren hielt.', o:['Kapitel 15: Pilar sieht Izzy länger an als die anderen.','Kapitel 15: Pilar trägt ein schwarzes Kleid.','Kapitel 16: Pilar trinkt Tee mit viel Zucker.'], x:'Pilar interessiert sich besonders für Izzy. Warum? Das wissen wir noch nicht.'}
     ]},
@@ -1000,12 +1000,12 @@ const AKTEN = [
    {type:'steps', id:'s19', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
     items:['Ellison und seine Mutter treffen sich im Restaurant.','Ein Mann erkennt die Mutter aus dem Fernsehen.','Die Mutter fragt nach dem Fehler bei der Regatta.','Die Mutter sagt, dass sie einen Trainer ausgesucht hat.','Ellison sagt, dass er eine neue Agentin will.','Ellison erzählt von Blaines Vater.','Ellison schämt sich und will sich in Zukunft beherrschen.']},
    {type:'summary', id:'w19', title:'Inhaltsangabe schreiben', needs:'s19'},
-   {type:'clues', id:'c19', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+   {type:'clues', id:'c19', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
     items:[
      {t:'Ist nicht sicher, die eigene Wut beherrschen zu können', a:'ellison', p:'S. 183'},
      {t:'Möchte, dass Blaines Vater sein Agent wird', a:'ellison', p:'S. 181–182'}
     ]},
-   {type:'link', id:'l19', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+   {type:'link', id:'l19', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 19, S. 181', q:'Ellisons Mutter hat einen Eintrag in der Schulakte verhindert.', o:['Kapitel 10: Blaines Gerücht über Mr Benson brachte Ellison zur Polizei.','Kapitel 3: Ellison schaut durch ein Fernglas.','Kapitel 1: Ellison trainiert für Olympia.'], x:'In beiden Spuren geht es um den Tod von Mr Benson.'},
      {src:'Kapitel 19, S. 183', q:'Ellison verspricht sich: Ab jetzt will er sich beherrschen.', o:['Kapitel 10: Ellison schlägt beim Streit mit der Faust auf den Tisch.','Kapitel 11: Ellison macht das Haus für die Afterparty fertig.','Kapitel 13: Ellison trägt Kassidy in ihr Zimmer.'], x:'Drei Monate später wird Ellison wieder sehr wütend. Sein Versprechen hält er nicht.'}
@@ -1020,6 +1020,16 @@ const AKTEN = [
   ]}
 ];
 
+const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
+    'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',
+    '<b>Beispiel:</b> Der Kuchen ist weg. Tim hat Krümel am Pullover. <em>Die Krümel sind ein Indiz.</em>',
+    '<b>Achtung:</b> Ein Indiz ist noch kein Beweis. Vielleicht hat Tim nur ein Brötchen gegessen.',
+    '<b>Deine Aufgabe:</b> Du bekommst Karten mit Hinweisen aus dem Buch. Überlege: Zu welcher Person gehört der Hinweis? Tippe zuerst die Karte an, dann die Person.',
+    '<b>Wozu?</b> Alle Indizien kommen auf dein <b>Indizienbrett</b>. Am Ende helfen sie dir herauszufinden, wer es war.']};
+const MERK_INDIZ_AV = {title:'Merkkasten: Was ist ein Indiz?', items:[
+    'Ein <b>Indiz</b> ist ein Hinweis.',
+    '<b>Beispiel:</b> Der Kuchen ist weg. Tim hat Krümel am Pullover. Vielleicht hat Tim den Kuchen gegessen.',
+    'Lies die Karte. Zu wem passt sie? Tippe die Karte an. Tippe dann die Person an.']};
 const MERK_INHALT = {title:'Merkkasten: Inhaltsangabe', items:[
     'Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.',
     '<b>Keine</b> wörtliche Rede. Benutze einen dass-Satz: <em>Kassidy sagt, dass …</em>',

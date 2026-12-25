@@ -312,7 +312,7 @@ function suspectCards(persons){
   const li=arr=>arr.map(c=>`<li style="margin-bottom:6px">${c.t} <span class="muted">(${c.p})</span></li>`).join('');
   return persons.map(p=>{ const m=S.motive[p]||[], mo=m.filter(x=>x.k==='m'), sp=m.filter(x=>x.k!=='m'), cl=S.clues[p]||[];
     return `<div class="tile" style="${sel===p?'border-color:var(--acc);background:#2e241c':''}"><span class="row" style="flex-wrap:nowrap"><span style="width:52px;height:52px;flex:0 0 52px">${avatarSVG(p,true)}</span><span class="t">${PERSONS[p].name}</span></span>
-    ${mo.length?`<b>Motiv</b><ul style="margin:0;padding-left:20px">${li(mo)}</ul>`:''}${sp.length?`<b>Spur</b><ul style="margin:0;padding-left:20px">${li(sp)}</ul>`:''}
+    ${mo.length?`<b>Motiv</b><ul style="margin:0;padding-left:20px">${li(mo)}</ul>`:''}${sp.length?`<b>Hinweis</b><ul style="margin:0;padding-left:20px">${li(sp)}</ul>`:''}
     ${cl.length?`<details style="width:100%"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--info)">Alle Indizien ansehen (${cl.length})</summary><ul style="margin:0;padding-left:20px">${li(cl)}</ul></details>`:''}
     <button class="btn small ${sel===p?'':'ghost'}" style="margin-top:auto" data-act="suspect" data-arg="${p}">${sel===p?'Dein Verdacht ✓':'Verdächtigen'}</button></div>`; }).join('');
 }
@@ -337,13 +337,17 @@ function viewChar(aid,t){
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Charakterisierung das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Charakterisierung fertig</button>`}`;
 }
+function uebersetzen(txt){ return `<a class="btn ghost" href="https://translate.google.com/?sl=de&op=translate&text=${encodeURIComponent(txt.join('\n').replace(/<[^>]+>/g,''))}" target="_blank" rel="noopener">Übersetzen</a>`; }
+function merkIndiz(){ return level()==='av' ? merkBox(MERK_INDIZ_AV)+`<p>${uebersetzen(MERK_INDIZ_AV.items)}</p>` : merkBox(MERK_INDIZ); }
+const INDIZ_BTN='<button class="btn ghost small" data-act="tipMerk" data-arg="indiz">Was ist ein Indiz?</button>';
 function viewClues(aid,t){
   const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
+  if(!t.store && !S.seenIndiz && !ts.got.length) return merkIndiz()+`<button class="btn" data-act="indizOk">Verstanden – los geht's</button>`;
   const open = t.items.map((c,i)=>i).filter(i=>!ts.got.includes(i));
   if(!open.length) ts.done=true;
   const cards = open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t}</button>`).join('');
   const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null||(T.chipHide||[]).includes(p)?'disabled':''} ${(T.chipHide||[]).includes(p)?'style="opacity:.25"':''}>${chip(p)}</button>`).join('');
-  return (open.length?helpBtn(`chip:${aid}:clue:${t.id}`):'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
+  return (open.length?`<div class="row" style="justify-content:flex-end;margin-bottom:8px;gap:10px">${t.store?'':INDIZ_BTN}<button class="btn ghost small" data-act="askHelp" data-arg="chip:${aid}:clue:${t.id}">Hilfekarte</button></div>`:'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
 }
 function viewRels(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
@@ -444,7 +448,7 @@ function viewAvatars(){
 function viewBoard(){
   const groups=Object.keys(PERSONS).filter(p=>(S.clues[p]||[]).length).map(p=>`<div class="grp panel"><h3><span style="width:40px;height:40px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h3>${S.clues[p].map(c=>`<div class="clue">${c.t} <small>(${c.a}, ${c.p})</small></div>`).join('')}</div>`).join('');
   const links=S.links.length?`<div class="panel"><h3>Verbundene Spuren</h3>${S.links.map(l=>`<div class="clue">${l.a} <b>↔</b> ${l.b}</div>`).join('')}</div>`:'';
-  return topBar()+back('hub','Alle Akten')+`<h1>Indizienbrett</h1>${S.verdacht?`<div class="panel"><h3>Dein Verdacht</h3><span class="chip" style="display:inline-flex">${chip(S.verdacht.p)}</span></div>`:''}${links}<div class="board">${groups||'<p class="muted">Noch keine Indizien. Löse zuerst einen Lesecheck.</p>'}</div>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>Indizienbrett</h1><p>${INDIZ_BTN}</p>${S.verdacht?`<div class="panel"><h3>Dein Verdacht</h3><span class="chip" style="display:inline-flex">${chip(S.verdacht.p)}</span></div>`:''}${links}<div class="board">${groups||'<p class="muted">Noch keine Indizien. Löse zuerst einen Lesecheck.</p>'}</div>`;
 }
 function viewFigs(){
   const ps=knownPersons().filter(p=>p!=='unbekannt');
@@ -541,8 +545,9 @@ const ACT = {
     save(); render();
   },
   linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  indizOk(){ S.seenIndiz=true; save(); render(); },
   traitMerkOk(k){ T.traitMerk=k; render(); },
-  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${merkBox(k==='inhalt'?MERK_INHALT:k==='char2'?MERK_CHARAKTER2:MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
+  tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${k==='indiz'?merkIndiz():merkBox(k==='inhalt'?MERK_INHALT:k==='char2'?MERK_CHARAKTER2:MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
   assignTrait(arg){
     const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
     const lbl=TRAIT_CATS.find(c=>c[0]===item.a)[1];

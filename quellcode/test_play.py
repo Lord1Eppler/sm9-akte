@@ -122,8 +122,10 @@ def run(w, h, tag, q=''):
                     for i in range(6): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
                 elif typ == 'clues':
+                    if pg.locator('[data-act=indizOk]').count(): shot(f'{aid}_{tid}_indizmerk'); click('[data-act=indizOk]')
                     items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[x.t,x.a])')
                     shot(f'{aid}_{tid}_start')
+                    if aid=='a1' and pg.locator('[data-arg=indiz]').count(): click('[data-arg=indiz]'); shot('indizmodal'); click('[data-act=closeModal]')
                     first = True
                     for t, a in items:
                         pg.locator('[data-act=pickClue]', has_text=t).first.click()
