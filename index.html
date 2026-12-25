@@ -1594,12 +1594,14 @@ function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:
 function fixState(st){ ['akten','avatars','clues','traits','motive','verhoer'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links','help'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
 function save(){ S.updated = new Date().toISOString(); lsSet(KEY+S.code, JSON.stringify(S)); lsSet(KEY+'last', S.code); sync(); }
 function sync(){
-  if(!SYNC_URL) return;
+  if(!SYNC_URL || PV()) return;
   try{ fetch(SYNC_URL,{method:'POST',body:JSON.stringify({project:'murder',code:S.code,state:S})}).catch(()=>{}); }catch(e){}
 }
 function A(id){ return AKTEN.find(a=>a.id===id) || EXTRA.find(a=>a.id===id); }
 function AS(id){ if(!S.akten[id]) S.akten[id]={quiz:{i:0,done:false,score:0,fails:0}, tasks:{}}; return S.akten[id]; }
 function TS(aid,tid){ const a=AS(aid); if(!a.tasks[tid]) a.tasks[tid]={done:false,fails:0}; return a.tasks[tid]; }
+// Lehrer-Vorschau: ?vorschau=offen öffnet alle Akten, eigener Speicherstand
+function PV(){ try{ return new URLSearchParams(location.search).get('vorschau')==='offen'; }catch(e){ return false; } }
 function level(){ let u=null; try{ u=new URLSearchParams(location.search).get('stufe'); }catch(e){} if(u==='foerder'||u==='av') return u; return (S&&S.level)||'regel'; }
 function quizItems(a){
   const L=level(), lv=LEVELS[a.id]||{};
@@ -1629,7 +1631,7 @@ function tasksFor(aid){
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
 function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
-function akteOpen(i){ return i===0 || (AS(AKTEN[i-1].id).quiz.done); }
+function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done); }
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function knownPersons(){ const set=[]; AKTEN.forEach((a,i)=>{ if(akteOpen(i)) a.persons.forEach(p=>{ if(!set.includes(p)) set.push(p); }); }); return set; }
 function buildable(){ const list=[]; AKTEN.forEach(a=>{ if(!AS(a.id).quiz.done) return; tasksFor(a.id).filter(t=>t.type==='build').forEach(t=>t.persons.forEach(p=>list.push({p,aid:a.id,tid:t.id}))); }); return list; }
@@ -1668,7 +1670,7 @@ function avatarSVG(pid, headOnly, draft){
 // ---------- Bausteine der Oberfläche ----------
 function topBar(){
   const L=level(); const pv=(L!=='regel')?`<div class="fb" style="background:#2a2440;border:1px solid #5b4a8a;margin:0 0 12px">Vorschau für die Lehrkraft: ${L==='foerder'?'Gruppe 2 (Förder)':'Gruppe 3 (AV)'}</div>`:'';
-  return pv+`<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">Code ${S.code}</span><button class="btn ghost small" data-act="askReset">Neu starten</button></div></div>`;
+  return pv+(PV()?`<div class="fb" style="background:#2a2440;border:1px solid #5b4a8a;margin:0 0 12px">Lehrer-Vorschau: Alle Akten sind offen.</div>`:'')+`<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">Code ${S.code}</span><button class="btn ghost small" data-act="askReset">Neu starten</button></div></div>`;
 }
 const MERIN_SVG='<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true"><path d="M40 10 L64 19 V40 C64 56 53 66 40 72 C27 66 16 56 16 40 V19 Z" fill="#1f3a6b" stroke="#3dd6f5" stroke-width="3"/><path d="M40 24 L44.7 34.5 L56 35.8 L47.6 43.5 L49.9 54.7 L40 49 L30.1 54.7 L32.4 43.5 L24 35.8 L35.3 34.5 Z" fill="#ffd23d"/></svg>';
 // Wer spricht? Ab Akte 13 (nach dem Lesecheck) übernimmt die Polizei.
@@ -1750,7 +1752,7 @@ function viewAkte(aid){
   if(a.noQuiz) n0=0; else tiles += `<button class="tile ${qLocked?'locked':(st.quiz.done?'done':'next')}" ${qLocked?'disabled':`data-act="go" data-arg="quiz:${aid}"`}><span class="t">${n0} · Lesecheck</span><span class="s">${qLocked?'Gesperrt – erst die Kurzfassung lesen':(st.quiz.done?'Geschafft ✓':`${quizItems(a).length} Fragen · öffnet die Akte`)}</span></button>`;
   tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
-    const locked = (!a.noQuiz && !st.quiz.done) || (t.needs && !TS(aid,t.needs).done);
+    const locked = (!a.noQuiz && !st.quiz.done) || (t.needs && !PV() && !TS(aid,t.needs).done);
     const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
@@ -1851,7 +1853,7 @@ function viewFehler(aid,t){
   const ask=T.feSel!=null?`<div class="panel"><div class="prog">Was ist hier falsch?</div><p class="q">${t.text[T.feSel].s}</p><div class="opts" style="margin-bottom:0">${t.types.map(k=>`<button class="opt ${T.feWrong.includes(k)?'wrong':''}" ${T.feWrong.includes(k)?'disabled':`data-act="feType" data-arg="${aid}:${t.id}:${k}"`}>${FEHLER[k]}</button>`).join('')}</div></div>`:'';
   return tipRow(t.marked?'':`fehler:${aid}:${t.id}`,t.merk)+izzy([t.izzy,t.marked?'Die falschen Sätze sind rot umrandet. Tippe sie an und wähle aus, was falsch ist.':'Tippe die falschen Sätze an. Wähle dann aus, was falsch ist.'])+`<div class="prog">Gefunden: ${ts.found.length} von ${total}</div>${T.feFb||''}${ask}${list}`;
 }
-function verdachtOpen(){ return !!(S.verdacht || TS('a13','m13').done); }
+function verdachtOpen(){ return !!(PV() || S.verdacht || TS('a13','m13').done); }
 function lastAkte(){ let n='Akte 13'; AKTEN.forEach(a=>{ if(AS(a.id).quiz.done) n=a.title; }); return n; }
 function viewVerdachtRoom(){
   const log=(S.verdacht&&S.verdacht.log)||[];
@@ -2040,7 +2042,7 @@ const ACT = {
   go(arg){ if(!arg.startsWith('quiz')) T.quizEnd=false; T.clueFb=''; T.clueSel=null; if(!arg.startsWith('build')) T.draftFor=null; V=arg; render(); },
   introDone(){ S.intro=true; save(); V='hub'; render(); },
   askReset(){ T.modal=`<div class="modal"><div class="panel"><h2>Neu starten?</h2><p>Dein gesamter Fortschritt auf diesem Gerät wird gelöscht. Das ist nur nötig, wenn ein anderes Kind dieses iPad benutzt.</p><div class="row"><button class="btn" data-act="doReset">Ja, alles löschen</button><button class="btn ghost" data-act="closeModal">Abbrechen</button></div></div></div>`; render(); },
-  doReset(){ lsDel(KEY+S.code); lsDel(KEY+'last'); S=null; T={}; V='login'; render(); },
+  doReset(){ lsDel(KEY+S.code); lsDel(KEY+'last'); S=null; T={}; V='login'; if(PV()) startPreview(); render(); },
   logout(){ S=null; T={}; V='login'; render(); },
   closeModal(){ T.modal=''; render(); },
   merkOk(aid){ T.merkSeen=aid; render(); },
@@ -2194,6 +2196,12 @@ document.addEventListener('submit', e=>{
   let st=null; try{ st=JSON.parse(lsGet(KEY+c)||'null'); }catch(err){}
   S=st?fixState(st):newState(c); save(); V=S.intro?'hub':'intro'; render();
 });
+function startPreview(){
+  let st=null; try{ st=JSON.parse(lsGet(KEY+'VORSCHAU')||'null'); }catch(err){}
+  S=st?fixState(st):newState('VORSCHAU'); S.intro=true;
+  AKTEN.forEach(a=>{ const x=AS(a.id); x.quiz.done=true; x.kurz=true; }); save(); V='hub';
+}
+if(PV()) startPreview();
 render();
 
 </script>
