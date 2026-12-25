@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:26px;height:5px;border-radius:3px;display:inline-block}
 .figsvg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal .panel{max-width:520px;width:100%}
+.modal .panel{max-width:520px;width:100%;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0}
 input.codein{font:inherit;font-size:28px;letter-spacing:.2em;text-transform:uppercase;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--text);width:260px;text-align:center}
 input.codein::placeholder{font-size:20px;letter-spacing:.04em;text-transform:none;color:#7d8794}
 .muted{color:var(--muted)}
@@ -902,9 +902,217 @@ const AKTEN = [
      {t:'Wird von Ellison vor allen zurückgewiesen', a:'bez', p:'S. 137'}
     ]},
    {type:'build', id:'b14', title:'Avatar-Baukasten', persons:['ellison']}
+  ]},
+ {id:'a15', title:'Akte 15', sub:'Kapitel 15', pages:'S. 138–149', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], first:'merin', by:'pilar',
+  merin:['Eine lange Nacht. Morgen früh kommt die Kriminalpolizei.','Bis dahin verlässt niemand die Insel.'],
+  pilar:['Ich bin Pilar de León, Detektivin. Ich berate die Polizei.','Ich übernehme nur Fälle, die mich interessieren. Dieser interessiert mich sehr.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 15?', o:['Izzy in der Ich-Form','Chloe in der Ich-Form','Ein Er/Sie-Erzähler'], p:'S. 138', x:'Izzy erzählt selbst, im Präsens.'},
+   {q:'Welchen Grund für den Mord nennt Marlowe?', o:['Drogen','Eifersucht','Geld'], p:'S. 138', x:'Marlowe sagt sofort: Drogen.'},
+   {q:'Wie fühlt sich Izzy nach Blaines Tod?', o:['Schuldig, aber auch frei','Nur traurig','Gelangweilt'], p:'S. 139', x:'Izzy hat Schuldgefühle. Trotzdem freut sie sich heimlich, dass sie frei ist.'},
+   {q:'Was will die Polizei mitnehmen?', o:['Die Kleidung, die alle am Abend getragen haben','Die Koffer der Jugendlichen','Den Schmuck der Mädchen'], p:'S. 141', x:'Officer Merin will die Kleidung für Tests einpacken.'},
+   {q:'Wer fragt nach einem Durchsuchungsbefehl?', o:['Ellison','Marlowe','Fergus'], p:'S. 141', x:'Ellison will seine Kleidung nicht abgeben und fragt nach dem Durchsuchungsbefehl.'},
+   {q:'Welchen Beruf hat Ellisons Mutter?', o:['Anwältin','Ärztin','Lehrerin'], p:'S. 141', x:'Ellisons Mutter ist Anwältin. Sie ist oft im Fernsehen.'},
+   {q:'Wohin schleicht Izzy in der Nacht?', o:['In Blaines Zimmer','In die Küche','An den Strand'], p:'S. 143', x:'Izzy duckt sich unter dem gelben Absperrband hindurch.'},
+   {q:'Wo hatte Izzy das Messer versteckt?', o:['In einer Hose von Blaine','Unter Blaines Bett','In Blaines Badezimmer'], p:'S. 143', x:'Das Messer war in der Hosentasche von Blaines Abendanzug.'},
+   {q:'Was stellt Izzy fest?', o:['Das Messer ist weg.','Das Messer ist blutig.','Das Messer ist zerbrochen.'], p:'S. 143', x:'Izzy sucht überall, aber das Messer ist verschwunden.'},
+   {q:'Wer kommt mit einer Taschenlampe ins Zimmer?', o:['Marlowe','Ellison','Officer Young'], p:'S. 144', x:'Izzy erkennt Marlowe an seinen dunklen Locken. Er sucht etwas auf dem Boden.'},
+   {q:'Wo versteckt sich Izzy?', o:['Im Kleiderschrank','Unter dem Bett','Hinter dem Vorhang'], p:'S. 144', x:'Izzy schaut durch den Türspalt des Kleiderschranks.'},
+   {q:'Wer ist Pilar de León?', o:['Eine Detektivin, die die Polizei berät','Eine Ärztin aus Boston','Die Tante von Blaine'], p:'S. 147', x:'Pilar ist Detektivin. Sie hilft der Polizei bei Fällen, die sie interessant findet.'},
+   {q:'Wie sieht Pilar aus?', o:['Klein, schwarze Locken, runde Brille','Groß und dünn, blaue Augen','Blond und in Uniform'], p:'S. 146–147', x:'Pilar ist klein, trägt ein schwarzes Kleid und hat eine silberne Strähne im Haar.'},
+   {q:'Was sagt Pilar über die sechs Jugendlichen?', o:['Fünf von ihnen sind unschuldig.','Alle sind unschuldig.','Alle haben es zusammen getan.'], p:'S. 149', x:'Fünf sind unschuldig. Das heißt: Eine Person war es.'}
+  ],
+  tasks:[
+   {type:'time', id:'z15', title:'Zeitleiste', izzy:'Wann passiert das? Denk an die Uhrzeiten im Kapitel.',
+    q:'Wann spielt Kapitel 15?', o:['In der Nacht nach dem Mord und am nächsten Morgen','Am Abend vor dem Mord','Fünf Wochen vor Kapitel 1'], p:'S. 138–146',
+    kap:'Kapitel 15', label:'Izzys Messer ist weg. Detective Cates und Pilar de León kommen.', when:'Tag 3', t:3},
+   {type:'steps', id:'s15', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Alle warten im Salon und überlegen, wer es war.','Blaines Leiche wird aus dem Haus getragen.','Ellison will seine Kleidung nicht abgeben.','Izzy schleicht nachts in Blaines Zimmer.','Izzy merkt, dass ihr Messer weg ist.','Marlowe kommt und sucht etwas auf dem Boden.','Am Morgen kommen Detective Cates und Pilar de León.']},
+   {type:'summary', id:'w15', title:'Inhaltsangabe schreiben', needs:'s15'},
+   {type:'clues', id:'c15', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hatte das goldene Messer in Blaines Hose versteckt', a:'izzy', p:'S. 143'},
+     {t:'Sucht nachts etwas auf dem Boden in Blaines Zimmer', a:'marlowe', p:'S. 144'},
+     {t:'Will die eigene Kleidung nicht abgeben', a:'ellison', p:'S. 141'},
+     {t:'Hatte zuletzt Streit mit dem besten Freund', a:'fergus', p:'S. 139'},
+     {t:'Weint und will unbedingt nach Hause', a:'chloe', p:'S. 139'},
+     {t:'Bekommt von der Ärztin ein starkes Beruhigungsmittel', a:'kassidy', p:'S. 140–141'}
+    ]},
+   {type:'link', id:'l15', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 15, S. 143', q:'Izzys Messer ist nicht mehr in Blaines Hose.', o:['Kapitel 13: Ellison findet die Tatwaffe nicht.','Kapitel 10: Fergus sitzt am Klavier.','Kapitel 12: Kassidy gerät in eine Strömung.'], x:'In beiden Spuren fehlt ein Messer. Ist es dasselbe?'},
+     {src:'Kapitel 15, S. 144', q:'Marlowe sucht nachts etwas in Blaines Zimmer.', o:['Kapitel 12: Marlowe steht vor Blaines Zimmer, als Izzy herauskommt.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'Marlowe ist zweimal bei Blaines Zimmer. Was sucht er dort?'}
+    ]},
+   {type:'traits', id:'f15', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Sammle Belege für die Figurenmappe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Freut sich heimlich, dass sie jetzt frei ist', a:'innen', p:'S. 139'},
+     {t:'Prüft mit einer Lupe, ob Kassidy noch atmet', a:'verhalten', p:'S. 145'}
+    ]}
+  ]},
+ {id:'a16', title:'Akte 16', sub:'Kapitel 16', pages:'S. 150–162', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Die ersten Verhöre. Hör genau zu.','Menschen lügen selten ganz. Sie lassen etwas weg.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 16?', o:['Izzy in der Ich-Form','Kassidy in der Ich-Form','Ein Er/Sie-Erzähler'], p:'S. 150', x:'Izzy erzählt selbst. Sie ist auch bei Kassidys Verhör dabei.'},
+   {q:'Wer wird zuerst verhört?', o:['Kassidy','Marlowe','Fergus'], p:'S. 150', x:'Detective Cates möchte zuerst mit Kassidy sprechen.'},
+   {q:'Wie kommt Kassidy zu den anderen?', o:['Barfuß im weißen Nachthemd','Im Ballkleid','Im Badeanzug'], p:'S. 150', x:'Kassidy sieht aus wie ein Geist: weißes Nachthemd, zerzaustes Haar, barfuß.'},
+   {q:'Wann ist Kassidy bereit zu reden?', o:['Wenn Izzy mitkommt','Wenn ihr Vater kommt','Wenn sie einen Anwalt bekommt'], p:'S. 151', x:'Kassidy nimmt Izzys Hand. Sie will nicht allein zum Verhör.'},
+   {q:'Seit wann waren Kassidy und Blaine zusammen?', o:['Seit dem ersten Jahr in der Highschool','Seit dem Schulabschlussball','Seit dem letzten Sommer'], p:'S. 154', x:'Sie waren seit dem ersten Highschooljahr ein Paar.'},
+   {q:'Wer war es, glaubt Kassidy?', o:['Jemand, der eingebrochen ist','Chloe','Mr Jimenez'], p:'S. 155', x:'Kassidy glaubt an einen verrückten Einbrecher.'},
+   {q:'Was sagt Izzy über Blaine und Drogen?', o:['Er hat manchmal auf Partys welche genommen.','Er hat nie welche genommen.','Er hat sie in der Schule verkauft.'], p:'S. 157', x:'Izzy sagt, dass Blaine Drogen genommen, aber nicht verkauft hat.'},
+   {q:'Warum ging Izzy mit dem Messer in Blaines Zimmer?', o:['Sie wollte ihr Geheimnis bewahren.','Sie wollte Kassidy rächen.','Es war ein Spiel.'], p:'S. 158', x:'Blaine hatte gedroht, die Wahrheit zu erzählen. Izzy wollte das Geheimnis schützen.'},
+   {q:'Was hat ein Zimmermädchen gehört?', o:['Einen Streit zwischen Blaine und Chloe','Einen Streit zwischen Blaine und Kassidy','Einen Schuss'], p:'S. 159', x:'Das Zimmermädchen hat den Streit in der Bibliothek gehört.'},
+   {q:'Wie findet Izzy es, dass ihre Mutter an der Schule unterrichtet?', o:['Demütigend','Praktisch','Lustig'], p:'S. 160', x:'Izzy fühlt sich den ganzen Tag beobachtet.'},
+   {q:'Wo hat Izzy Blaine angeblich zuletzt gesehen?', o:['Am Strand','Beim Frühstück','Auf der Treppe'], p:'S. 155 und 161', x:'Izzy sagt dasselbe wie Kassidy: am Strand.'},
+   {q:'Wo war der Zimmerschlüssel?', o:['Bei Izzy im Badezimmer','Im Schloss der Zimmertür','Bei Kassidy'], p:'S. 162', x:'Izzy sagt, dass sie den Schlüssel aus Versehen mitgenommen hatte.'}
+  ],
+  tasks:[
+   {type:'time', id:'z16', title:'Zeitleiste', izzy:'Wann finden die ersten Verhöre statt?',
+    q:'Wann spielt Kapitel 16?', o:['Am Tag nach dem Mord','Am Tag vor dem Mord','Zwei Monate vor Kapitel 1'], p:'S. 150',
+    kap:'Kapitel 16', label:'Kassidy und Izzy werden verhört.', when:'Tag 3', t:3.2},
+   {type:'steps', id:'s16', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Fergus sagt, dass jemand eingebrochen sein könnte.','Kassidy kommt im Nachthemd zu den anderen.','Kassidy und Izzy gehen zusammen zum Verhör.','Kassidy erzählt, wie sie Blaine gefunden hat.','Izzy wird allein befragt.','Izzy lügt, wann sie Blaine zuletzt gesehen hat.','Izzy sagt, dass der Schlüssel bei ihr im Bad war.']},
+   {type:'summary', id:'w16', title:'Inhaltsangabe schreiben', needs:'s16'},
+   {type:'verhoer', id:'v16k', title:'Verhörraum: Kassidy', person:'kassidy', izzy:'Tippe eine Frage an. Vergleiche Kassidys Antwort mit dem, was wir schon wissen.',
+    items:[
+     {q:'Wessen Idee war die Woche auf Ashwood Manor?', ans:'Meine. Ich wollte unseren Schulabschluss feiern.', ok:true, p:'S. 23', x:'Die Woche war Kassidys Geschenk zum Schulabschluss.'},
+     {q:'Habt ihr euch gestritten, du und Blaine?', ans:'Nein. Nie wegen etwas Wichtigem.', o:['Kapitel 4: Kassidy vermutet, dass Blaine „wieder eine andere“ hat.','Kapitel 12: Kassidy trägt einen grünen Badeanzug.','Kapitel 2: Kassidy plant die Woche auf der Insel.'], p:'S. 47', x:'Kassidy glaubt schon länger, dass Blaine sie betrügt. Das sagt sie der Polizei nicht.', c:'Sagt im Verhör nicht, dass sie Blaine für untreu hält', cp:'S. 154'},
+     {q:'Wollte jemand Blaine tot sehen?', ans:'Nein. Alle lieben Blaine.', o:['Kapitel 10: Beim Abendessen gibt es einen schlimmen Streit mit Blaine.','Kapitel 11: Blaine füttert Caye mit Apfelmus.','Kapitel 4: Blaine will sein Handy nicht abgeben.'], p:'S. 95–98', x:'Beim Abendessen waren mehrere wütend auf Blaine. Kassidy war dabei.', c:'Behauptet im Verhör, dass alle Blaine lieben', cp:'S. 155'}
+    ]},
+   {type:'verhoer', id:'v16i', title:'Verhörraum: Izzy', person:'izzy', izzy:'Jetzt ist Izzy dran. Du kennst sie gut. Sagt sie die Wahrheit?',
+    items:[
+     {q:'Hat Blaine Kassidy jemals betrogen?', ans:'Keine Ahnung.', o:['Kapitel 12: Izzy belauscht, wie Blaine die Affäre mit Chloe beendet.','Kapitel 6: Izzy tanzt mit Kassidy Charleston.','Kapitel 10: Izzy setzt sich zu Fergus ans Klavier.'], p:'S. 113–114', x:'Izzy weiß von Blaine und Chloe. Sie lügt.', c:'Lügt im Verhör: Sie weiß, dass Blaine Kassidy betrogen hat', cp:'S. 158–159'},
+     {q:'Wann hast du Blaine zuletzt lebend gesehen?', ans:'Am Strand. Genau wie Kassidy.', o:['Kapitel 12: Nach dem Strand fällt Blaine vor Izzy ein Handy aus der Tasche.','Kapitel 12: Izzy sitzt auf der Terrasse und liest.','Kapitel 13: Izzy wartet mit den anderen im Salon.'], p:'S. 114–115', x:'Izzy hat nach dem Strand noch mit Blaine gesprochen. Sie lügt.', c:'Lügt im Verhör: Sie hat Blaine nach dem Strand noch gesehen', cp:'S. 161'},
+     {q:'Was hast du vor der Cocktailstunde gemacht?', ans:'Ich habe gelesen und lange gebadet.', o:['Kapitel 12: Izzy schleicht mit dem Messer in Blaines Zimmer.','Kapitel 10: Izzy redet mit Marlowe in der Bibliothek.','Kapitel 6: Izzy versteckt das Messer unter der Matratze.'], p:'S. 116–117', x:'Das Bad stimmt. Aber Izzy lässt etwas Wichtiges weg.', c:'Verschweigt im Verhör, dass sie in Blaines Zimmer war', cp:'S. 161'},
+     {q:'Wo war der Zimmerschlüssel?', ans:'Bei mir im Badezimmer. Ich hatte ihn aus Versehen mitgenommen.', ok:true, p:'S. 120', x:'Der Schlüssel steckte in Izzys Jacke. Die Jacke lag im Badezimmer.'}
+    ]},
+   {type:'traits', id:'f16', title:'Figurenmappe: Kassidy', person:'kassidy', izzy:'Sammle Belege für die Figurenmappe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat zerzaustes blondes Haar und trägt ein weißes Nachthemd', a:'aussen', p:'S. 150'},
+     {t:'Vertraut Izzy und will nur mit ihr zusammen zum Verhör', a:'bez', p:'S. 151'}
+    ]}
+  ]},
+ {id:'a17', title:'Akte 17', sub:'Kapitel 17', pages:'S. 163–166', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Fünf Wochen vor der Tat. Ein Gespräch zwischen Mutter und Tochter.','Achte auf den Rat am Ende.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 17?', o:['Fünf Wochen vor der Fahrt nach Ashwood Manor','Drei Monate vorher','Am Tag nach dem Mord'], p:'S. 163', x:'Über dem Kapitel steht: „Chloes Haus – Vor fünf Wochen“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Chloe','Aus der Sicht von Chloes Mutter','Aus der Sicht von Blaine'], p:'S. 163', x:'Ein Er/Sie-Erzähler zeigt uns, was Chloe denkt.'},
+   {q:'Woran denkt Chloe den ganzen Abend?', o:['An ihren Ausflug mit Blaine','An ihre Abschlussrede','An ein Lacrosse-Spiel'], p:'S. 163', x:'Chloe war mit Blaine an der Aussichtsplattform und denkt immer wieder daran.'},
+   {q:'Warum arbeitet Chloes Mutter so lange?', o:['Sie prüft Dokumente für die Firma von Kassidys Vater.','Sie eröffnet ein Restaurant.','Sie schreibt ein Buch.'], p:'S. 164', x:'Seit zwei Monaten überprüft sie problematische Dokumente für Warren Logans Firma.'},
+   {q:'Was hat Blaine Chloe für die Woche auf der Insel versprochen?', o:['Dass sie sich zu zweit davonschleichen','Dass Kassidy nicht mitkommt','Dass er ihr dort einen Antrag macht'], p:'S. 164–165', x:'Das Haus ist groß. Blaine will sich dort heimlich mit Chloe treffen.'},
+   {q:'Was sagt Chloe über Nestor?', o:['Sie haben sich getrennt.','Sie sind verlobt.','Er kommt mit auf die Insel.'], p:'S. 165', x:'Chloe und Nestor haben sich nach dem Schulball getrennt.'},
+   {q:'Was behauptet Chloe über Blaine?', o:['Sie seien nur befreundet.','Sie kenne ihn kaum.','Er sei ihr Cousin.'], p:'S. 165', x:'Chloe verschweigt ihrer Mutter die Affäre.'},
+   {q:'Wovor warnt die Mutter Chloe?', o:['Männer verlassen ihre Frau nicht für die Geliebte.','Kassidy ist gefährlich.','Die Insel ist zu weit weg.'], p:'S. 166', x:'Die Mutter ahnt die Wahrheit. Sie sagt, dass es Chloe wehtun wird.'}
+  ],
+  tasks:[
+   {type:'time', id:'z17', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 17?', o:['Fünf Wochen vor Kapitel 1','Zwei Monate vor Kapitel 1','Drei Tage vor Kapitel 1'], p:'S. 163',
+    kap:'Kapitel 17', label:'Chloes Mutter warnt ihre Tochter.', when:'vor 5 Wochen', t:-34},
+   {type:'steps', id:'s17', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Chloe träumt von ihrem Ausflug mit Blaine.','Ihre Mutter kommt spät nach Hause und klagt über die Arbeit.','Chloe hat Angst, dass sie nicht nach Ashwood Manor darf.','Chloe behauptet, dass sie und Blaine nur befreundet sind.','Die Mutter warnt Chloe.']},
+   {type:'summary', id:'w17', title:'Inhaltsangabe schreiben', needs:'s17'},
+   {type:'clues', id:'c17', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Belügt die eigene Mutter über Blaine', a:'chloe', p:'S. 165'},
+     {t:'Verspricht heimliche Treffen auf der Insel', a:'blaine', p:'S. 165'},
+     {t:'Hat einen Vater, dessen Firma problematische Dokumente hat', a:'kassidy', p:'S. 164'}
+    ]},
+   {type:'link', id:'l17', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 17, S. 166', q:'Die Mutter warnt Chloe: Männer verlassen ihre Frau nicht für die Geliebte.', o:['Kapitel 12: Blaine beendet die Affäre mit Chloe.','Kapitel 14: Blaine sitzt am See.','Kapitel 6: Chloe benutzt ein bekanntes Parfüm.'], x:'Die Mutter hatte recht: Blaine bleibt bei Kassidy.'},
+     {src:'Kapitel 17, S. 164', q:'Die Firma von Kassidys Vater hat problematische Dokumente.', o:['Kapitel 2: Kassidys Eltern streiten. Sie sagt: „Nur Drama bei Dads Arbeit.“','Kapitel 6: Kassidy spricht einen Toast.','Kapitel 1: Kassidy lästert über Chloe.'], x:'Beide Spuren zeigen: Bei der Arbeit von Kassidys Vater gibt es Probleme.'}
+    ]},
+   {type:'traits', id:'f17', title:'Figurenmappe: Chloe', person:'chloe', izzy:'Wir legen eine neue Mappe an: Chloe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat schwarzes Haar bis zum Kinn', a:'aussen', p:'S. 15'},
+     {t:'Ihre Eltern leben getrennt', a:'leben', p:'S. 164'},
+     {t:'Schämt sich, wenn ihre Mutter über Jungs spricht', a:'innen', p:'S. 165'},
+     {t:'Verschweigt ihrer Mutter die Affäre', a:'verhalten', p:'S. 165'}
+    ]}
+  ]},
+ {id:'a18', title:'Akte 18', sub:'Kapitel 18', pages:'S. 167–176', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Jemand hört uns heimlich zu.','Und Marlowe West wählt seine Worte sehr genau.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Von wo belauscht Izzy die Ermittler?', o:['Aus dem Geheimgang','Aus einem Kleiderschrank','Vom Garten aus'], p:'S. 167', x:'Izzy öffnet die Geheimtür im Speisesaal und setzt sich an die Wand zur Bibliothek.'},
+   {q:'Warum wollte Pilar diesen Fall?', o:['Sie hat etwas gefunden, das sie für verloren hielt.','Sie kannte Blaine.','Sie braucht Geld.'], p:'S. 168', x:'Pilar sagt, dass das Schicksal sie hierhergeführt hat. Was sie gefunden hat, sagt sie nicht.'},
+   {q:'Warum ist das Personal unverdächtig?', o:['Alle waren zusammen in der Küche.','Alle haben geschlafen.','Niemand war auf der Insel.'], p:'S. 168', x:'Die Hausangestellten haben den ganzen Nachmittag zusammen gekocht.'},
+   {q:'Gibt es Spuren eines Einbruchs?', o:['Nein, keine','Ja, ein kaputtes Fenster','Ja, ein fremdes Boot'], p:'S. 169', x:'Keine Tür und kein Fenster wurde aufgebrochen. Niemand hat ein fremdes Schiff gesehen.'},
+   {q:'Was denkt Pilar über die Person, die Blaine getötet hat?', o:['Sie sah keinen anderen Ausweg.','Sie ist von Natur aus skrupellos.','Sie ist eine Fremde.'], p:'S. 170–171', x:'Pilar glaubt: Jemand fühlte sich zu dieser Tat gezwungen. Sie passt nicht zu seinem Charakter.'},
+   {q:'Was waren Pilar und Detective Cates früher?', o:['Ein Paar','Geschwister','Nachbarn'], p:'S. 171', x:'Izzy hört, dass die beiden früher zusammen waren.'},
+   {q:'Wer war laut Marlowe zehn Minuten allein bei Blaine?', o:['Ellison','Chloe','Fergus'], p:'S. 173', x:'Marlowe sagt: Ellison war mit Blaine allein, während die anderen im Flur waren.'},
+   {q:'Was sagt Marlowe über Blaine?', o:['Er war der bekannteste Dealer der Schule.','Er war sein bester Freund.','Er war schwer krank.'], p:'S. 174', x:'Izzy ist überrascht. Sie wusste nicht, dass Blaine Drogen verkauft hat.'},
+   {q:'Was verrät Marlowe <b>nicht</b>?', o:['Dass er Izzy vor Blaines Zimmer gesehen hat','Dass Kassidy teure Kleidung mag','Dass er in seinem Zimmer gelesen hat'], p:'S. 172–173', x:'Marlowe behält Izzys Geheimnis für sich. Izzy weiß nicht, warum.'},
+   {q:'Wie beschreibt Marlowe Izzy?', o:['Klug, aber stolz','Faul, aber nett','Laut und frech'], p:'S. 175–176', x:'Marlowe findet Izzy sehr schlau und rücksichtsvoll. Aber sie nimmt keine Hilfe an.'}
+  ],
+  tasks:[
+   {type:'time', id:'z18', title:'Zeitleiste', izzy:'Vergleiche mit Kapitel 16: Was ist vorher passiert?',
+    q:'Wann spielt Kapitel 18?', o:['Am Tag nach dem Mord, nach Izzys Verhör','Am Tag nach dem Mord, vor Kassidys Verhör','Am Abend der Ankunft'], p:'S. 167',
+    kap:'Kapitel 18', label:'Izzy belauscht die Ermittler. Marlowe wird verhört.', when:'Tag 3', t:3.4},
+   {type:'steps', id:'s18', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy schleicht in den Geheimgang.','Pilar erklärt Detective Cates, warum sie den Fall wollte.','Detective Cates sagt, dass niemand eingebrochen ist.','Marlowe kommt zum Verhör.','Marlowe sagt, dass Ellison allein bei Blaine war.','Marlowe nennt Blaine einen Drogendealer.','Marlowe beschreibt Izzy.']},
+   {type:'summary', id:'w18', title:'Inhaltsangabe schreiben', needs:'s18'},
+   {type:'verhoer', id:'v18m', title:'Verhörraum: Marlowe', person:'marlowe', izzy:'Marlowe bleibt ganz ruhig. Aber sagt er alles, was er weiß?',
+    items:[
+     {q:'Wie war Blaine?', ans:'Er war immer nett zu mir.', o:['Kapitel 7: Marlowe träumt davon, Blaine ins Gesicht zu schlagen.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], p:'S. 70', x:'Marlowe hat große Wut auf Blaine. Das sagt er der Polizei nicht.', c:'Verschweigt im Verhör seine Wut auf Blaine', cp:'S. 172'},
+     {q:'Hatte Blaine noch andere Freundinnen?', ans:'Ich kenne nur Gerüchte.', o:['Kapitel 6: Marlowe weiß, dass Izzy ein Geheimnis um Blaine hat.','Kapitel 7: Marlowe liest sonntags in der Buchhandlung.','Kapitel 13: Marlowe ruft die Polizei.'], p:'S. 68', x:'Marlowe weiß mehr. Er verrät Izzy nicht.', c:'Schützt Izzy im Verhör und verrät ihr Geheimnis nicht', cp:'S. 172–173'},
+     {q:'War jemand allein in Blaines Zimmer?', ans:'Ellison. Zehn Minuten lang.', o:['Kapitel 15: Marlowe sucht nachts etwas in Blaines Zimmer.','Kapitel 10: Marlowe liest in der Bibliothek.','Kapitel 14: Marlowe geht mit seinem Vater zur Regatta.'], p:'S. 144', x:'Marlowe war in der Nacht selbst allein in Blaines Zimmer. Das lässt er weg.', c:'Verschweigt im Verhör, dass er nachts in Blaines Zimmer war', cp:'S. 173'},
+     {q:'Warum wurde Blaine ermordet?', ans:'Wahrscheinlich wegen Drogen. Er war der bekannteste Dealer der Schule.', ok:true, p:'S. 132', x:'In Kapitel 14 verkauft Blaine Tabletten an jüngere Schüler. Ob das der Grund für den Mord ist, wissen wir nicht.'}
+    ]},
+   {type:'link', id:'l18', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 18, S. 168', q:'Pilar hat in diesem Fall etwas gefunden, das sie für verloren hielt.', o:['Kapitel 15: Pilar sieht Izzy länger an als die anderen.','Kapitel 15: Pilar trägt ein schwarzes Kleid.','Kapitel 16: Pilar trinkt Tee mit viel Zucker.'], x:'Pilar interessiert sich besonders für Izzy. Warum? Das wissen wir noch nicht.'}
+    ]},
+   {type:'traits', id:'f18', title:'Figurenmappe: Marlowe', person:'marlowe', izzy:'Wir legen eine neue Mappe an: Marlowe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat dunkle Locken', a:'aussen', p:'S. 30'},
+     {t:'Seine Familie ist sehr reich', a:'leben', p:'S. 170'},
+     {t:'Fragt sich, ob er die Schule zu ernst nimmt', a:'innen', p:'S. 174'},
+     {t:'Verrät der Polizei nicht, was er über Izzy weiß', a:'verhalten', p:'S. 172–173'}
+    ]}
+  ]},
+ {id:'a19', title:'Akte 19', sub:'Kapitel 19', pages:'S. 177–183', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Ein Mittagessen mit Folgen. Ellison sagt endlich, was er will.','Aber zu welchem Preis?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 19?', o:['Am Tag nach der Regatta','Am Tag vor dem Schulabschlussball','Am Tag nach dem Mord'], p:'S. 177–178', x:'Das Kapitel spielt vor drei Monaten. Die Mutter fragt, was gestern bei der Regatta passiert ist.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Ellison','Aus der Sicht von Ellisons Mutter','Aus der Sicht von Blaine'], p:'S. 177', x:'Ein Er/Sie-Erzähler zeigt uns, was Ellison denkt und fühlt.'},
+   {q:'Woher kennt der Mann im Restaurant Ellisons Mutter?', o:['Aus dem Fernsehen','Aus der Schule','Vom Rudern'], p:'S. 177', x:'Der Mann sagt, dass er ihre Sendung liebt.'},
+   {q:'Was ist Ellisons Mutter noch für ihn?', o:['Seine Agentin','Seine Trainerin','Seine Lehrerin'], p:'S. 178', x:'Sie kümmert sich um seine Karriere. Deshalb enttäuscht er sie immer zweimal: als Sohn und als Klient.'},
+   {q:'Worüber streiten die beiden zuerst?', o:['Über den Trainer für den Sommer','Über seine Schulnoten','Über Fergus'], p:'S. 178–179', x:'Die Mutter hat Brandon Moore ausgesucht. Ellison will einen anderen Trainer.'},
+   {q:'Was fordert Ellison plötzlich?', o:['Eine neue Agentin','Mehr Geld','Eine Pause vom Rudern'], p:'S. 180', x:'Ellison will nicht mehr, dass seine Mutter seine Karriere leitet.'},
+   {q:'Wer könnte Ellison in Zukunft vertreten?', o:['Blaines Vater','Kassidys Vater','Marlowes Vater'], p:'S. 181', x:'Mr Gilbert vertritt schon andere Sportler. Ellison hat im Country Club mit ihm gesprochen.'},
+   {q:'Was hat die Mutter früher für Ellison verhindert?', o:['Einen Eintrag in seiner Schulakte','Einen Umzug in eine andere Stadt','Eine Verletzung beim Rudern'], p:'S. 181', x:'Sie hat dafür gesorgt, dass die Sache mit Mr Benson nicht in der Schulakte steht.'},
+   {q:'Was verspricht sich Ellison am Ende?', o:['Nicht mehr die Beherrschung zu verlieren','Nie wieder zu rudern','Nie wieder mit Blaine zu reden'], p:'S. 183', x:'Ellison ist aber nicht sicher, ob er dieses Versprechen halten kann.'}
+  ],
+  tasks:[
+   {type:'time', id:'z19', title:'Zeitleiste', izzy:'Denk an Kapitel 14. Was ist am Tag vorher passiert?',
+    q:'Wann spielt Kapitel 19?', o:['Vor drei Monaten, am Tag nach der Regatta','Vor drei Monaten, am Tag vor der Regatta','Vor zwei Monaten, am Tag nach dem Ball'], p:'S. 177–178',
+    kap:'Kapitel 19', label:'Ellison will, dass seine Mutter nicht mehr seine Agentin ist.', when:'vor 3 Monaten', t:-87},
+   {type:'steps', id:'s19', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Ellison und seine Mutter treffen sich im Restaurant.','Ein Mann erkennt die Mutter aus dem Fernsehen.','Die Mutter fragt nach dem Fehler bei der Regatta.','Die Mutter sagt, dass sie einen Trainer ausgesucht hat.','Ellison sagt, dass er eine neue Agentin will.','Ellison erzählt von Blaines Vater.','Ellison schämt sich und will sich in Zukunft beherrschen.']},
+   {type:'summary', id:'w19', title:'Inhaltsangabe schreiben', needs:'s19'},
+   {type:'clues', id:'c19', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Ist nicht sicher, die eigene Wut beherrschen zu können', a:'ellison', p:'S. 183'},
+     {t:'Möchte, dass Blaines Vater sein Agent wird', a:'ellison', p:'S. 181–182'}
+    ]},
+   {type:'link', id:'l19', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 19, S. 181', q:'Ellisons Mutter hat einen Eintrag in der Schulakte verhindert.', o:['Kapitel 10: Blaines Gerücht über Mr Benson brachte Ellison zur Polizei.','Kapitel 3: Ellison schaut durch ein Fernglas.','Kapitel 1: Ellison trainiert für Olympia.'], x:'In beiden Spuren geht es um den Tod von Mr Benson.'},
+     {src:'Kapitel 19, S. 183', q:'Ellison verspricht sich: Ab jetzt will er sich beherrschen.', o:['Kapitel 10: Ellison schlägt beim Streit mit der Faust auf den Tisch.','Kapitel 11: Ellison macht das Haus für die Afterparty fertig.','Kapitel 13: Ellison trägt Kassidy in ihr Zimmer.'], x:'Drei Monate später wird Ellison wieder sehr wütend. Sein Versprechen hält er nicht.'}
+    ]},
+   {type:'traits', id:'f19', title:'Figurenmappe: Ellison', person:'ellison', izzy:'Wir legen eine neue Mappe an: Ellison. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Ist fast zwei Meter groß', a:'aussen', p:'S. 136'},
+     {t:'Seine Mutter ist Anwältin und hat eine eigene Sendung', a:'leben', p:'S. 177–181'},
+     {t:'Hat schlimme Schuldgefühle', a:'innen', p:'S. 183'},
+     {t:'Fühlt sich von seiner Mutter wie ein Bankkonto behandelt', a:'bez', p:'S. 182'}
+    ]}
   ]}
 ];
-
 
 const MERK_INHALT = {title:'Merkkasten: Inhaltsangabe', items:[
     'Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.',
@@ -1255,6 +1463,99 @@ const LEVELS = {
     {q:'Welche Farbe haben die Jogginganzüge? Schau auf Seite 132 nach.', o:['blau','rot','gelb'], x:'Die Jogginganzüge sind blau.'}
    ]}
  },
+ a15:{
+  f:{quiz:[2,3,4,6,8,9,11,13], steps:[0,1,3,4,6], clues:[0,1,2,3], links:[0],
+     cloze:{text:'In Kapitel 15 des Romans „Suddenly a Murder“ von Lauren Muñoz warten alle nach dem Mord im {0}. Ellison will seine {1} nicht abgeben. In der Nacht schleicht Izzy in Blaines Zimmer, aber ihr {2} ist weg. Dann kommt {3} und sucht dort etwas. Am nächsten Morgen kommt die Detektivin {4} auf die Insel.',
+            gaps:['Salon','Kleidung','Messer','Marlowe','Pilar']}},
+  av:{
+   clues:[{t:'Ihr Messer ist weg.', a:'izzy', p:'S. 143'},{t:'Er sucht nachts etwas in Blaines Zimmer.', a:'marlowe', p:'S. 144'}],
+   kurz:['Es ist Nacht. Blaine ist tot. Alle sind im Salon.','Männer tragen Blaine aus dem Haus. Alle weinen oder schweigen.','Die Polizei möchte die Kleidung von allen haben. Ellison sagt: Nein.','In der Nacht schlafen alle. Nur Izzy schläft nicht.','Izzy geht leise in Blaines Zimmer. Sie sucht ihr goldenes Messer.','Das Messer ist weg! Izzy hat große Angst.','Dann kommt Marlowe in das Zimmer. Izzy versteckt sich im Schrank.','Marlowe sucht etwas auf dem Boden. Dann geht er schnell weg.','Am Morgen kommen zwei neue Personen: Detective Cates und Pilar de León.','Pilar ist Detektivin. Sie sagt: Fünf von euch sind unschuldig.'],
+   words:[['die Detektivin','eine Frau, die Verbrechen aufklärt'],['sich verstecken','an einen Ort gehen, wo andere mich nicht sehen'],['der Schrank','ein großes Möbelstück für Kleidung'],['unschuldig','man hat nichts Böses getan']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy findet ihr Messer.', o:['Falsch','Richtig'], x:'Falsch. Das Messer ist weg.'},
+    {q:'Richtig oder falsch? Marlowe ist nachts in Blaines Zimmer.', o:['Richtig','Falsch'], x:'Richtig. Er sucht etwas.'},
+    {q:'Richtig oder falsch? Pilar de León ist Detektivin.', o:['Richtig','Falsch'], x:'Richtig. Sie hilft der Polizei.'},
+    {q:'Welches Musikinstrument spielt Fergus? Schau auf Seite 139 nach.', o:['Klavier','Gitarre','Flöte'], x:'Fergus spielt Klavier.'},
+    {q:'Welche Farbe hat Pilars Kleid? Schau auf Seite 146 nach.', o:['schwarz','rot','weiß'], x:'Pilars Kleid ist schwarz.'}
+   ]}
+ },
+ a16:{
+  f:{quiz:[1,2,3,5,7,8,10,11], steps:[0,1,3,4,5], traits:[0,1],
+     verh:{v16k:['Kassidy sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt sie das, weil …'], v16i:['Izzy sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt sie das, weil …']},
+     cloze:{text:'In Kapitel 16 des Romans „Suddenly a Murder“ von Lauren Muñoz beginnen die {0}. {1} kommt zuerst an die Reihe. Sie glaubt, dass ein {2} Blaine getötet hat. Danach wird Izzy allein befragt. Sie {3}, wann sie Blaine zuletzt gesehen hat. Sie sagt auch, dass der Schlüssel bei ihr im {4} war.',
+            gaps:['Verhöre','Kassidy','Einbrecher','lügt','Badezimmer']}},
+  av:{
+   verh:{
+    v16k:{izzy:'Tippe eine Frage an. Lies die Antwort. Stimmt das?', starts:['Kassidy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Wer hatte die Idee für die Woche?', ans:'Das war meine Idee.', ok:true, p:'S. 23', x:'Ja. Die Woche war ein Geschenk von Kassidy.'},
+     {q:'War jemand böse auf Blaine?', ans:'Nein. Alle lieben Blaine.', p:'S. 95–98', x:'Beim Abendessen gab es einen großen Streit mit Blaine.', c:'Sie sagt: Alle lieben Blaine. Das stimmt nicht.', cp:'S. 155'}]},
+    v16i:{izzy:'Jetzt antwortet Izzy. Stimmt das?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Hatte Blaine noch eine andere Freundin?', ans:'Das weiß ich nicht.', p:'S. 113–114', x:'Izzy hat Blaine und Chloe gehört. Sie weiß es.', c:'Sie weiß von Blaine und Chloe. Sie sagt es nicht.', cp:'S. 159'},
+     {q:'Was hast du vor dem Essen gemacht?', ans:'Ich habe gelesen und gebadet.', p:'S. 116–117', x:'Izzy war auch in Blaines Zimmer. Das sagt sie nicht.', c:'Sie war in Blaines Zimmer. Sie sagt es nicht.', cp:'S. 161'},
+     {q:'Wo war der Schlüssel?', ans:'Bei mir im Badezimmer.', ok:true, p:'S. 120', x:'Ja. Der Schlüssel war in Izzys Jacke.'}]}},
+   kurz:['Heute stellt die Polizei viele Fragen. Das nennt man Verhör.','Zuerst kommt Kassidy. Sie ist sehr traurig und müde.','Kassidy sagt: Izzy soll mitkommen.','Kassidy erzählt: Ich habe Blaine gefunden. Er war tot.','Sie sagt: Ein fremder Mensch hat Blaine getötet.','Dann ist Izzy dran. Sie ist allein.','Izzy sagt nicht die ganze Wahrheit.','Sie sagt: Ich habe Blaine zuletzt am Strand gesehen. Das ist falsch.','Izzy war mit einem Messer in Blaines Zimmer. Das sagt sie nicht.','Pilar hört genau zu.'],
+   words:[['das Verhör','die Polizei stellt jemandem viele Fragen'],['die Wahrheit','das, was wirklich passiert ist'],['lügen','etwas sagen, das nicht wahr ist'],['fremd','man kennt die Person nicht']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy geht allein zum Verhör.', o:['Falsch','Richtig'], x:'Falsch. Izzy kommt mit.'},
+    {q:'Richtig oder falsch? Izzy sagt der Polizei alles.', o:['Falsch','Richtig'], x:'Falsch. Sie sagt nicht die ganze Wahrheit.'},
+    {q:'Richtig oder falsch? Kassidy hat Blaine gefunden.', o:['Richtig','Falsch'], x:'Richtig. Das erzählt sie der Polizei.'},
+    {q:'Welche Farbe hat Kassidys Nachthemd? Schau auf Seite 150 nach.', o:['weiß','schwarz','blau'], x:'Das Nachthemd ist weiß.'},
+    {q:'Was möchte Pilar trinken? Schau auf Seite 152 nach.', o:['Tee','Kaffee','Wasser'], x:'Pilar möchte einen starken Tee.'}
+   ]}
+ },
+ a17:{
+  f:{quiz:[0,1,2,3,4,5,6,7], clues:[0,1], links:[0], traits:[0,1,3],
+     cloze:{text:'In Kapitel 17 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung fünf {0} zurück. Chloe denkt an ihren Ausflug mit {1}. Ihre {2} kommt spät von der Arbeit nach Hause. Chloe behauptet, dass sie mit ihm nur {3} ist. Am Ende wird Chloe {4}: Männer verlassen ihre Frau nicht für die Geliebte.',
+            gaps:['Wochen','Blaine','Mutter','befreundet','gewarnt']}},
+  av:{
+   clues:[{t:'Sie sagt ihrer Mutter nicht die Wahrheit.', a:'chloe', p:'S. 165'},{t:'Er will Chloe auf der Insel heimlich treffen.', a:'blaine', p:'S. 165'}],
+   kurz:['Dieses Kapitel spielt fünf Wochen vorher.','Chloe ist zu Hause. Sie denkt an Blaine.','Ihre Mutter kommt spät nach Hause. Sie arbeitet sehr viel.','Sie arbeitet für den Vater von Kassidy.','Chloe freut sich auf die Insel. Dort will sie Blaine heimlich treffen.','Die Mutter fragt: Bist du mit Blaine zusammen?','Chloe sagt: Nein, wir sind nur Freunde. Das ist nicht wahr.','Die Mutter glaubt ihr nicht.','Sie sagt: Blaine wird Kassidy nicht verlassen. Das wird dir wehtun.'],
+   words:[['heimlich','niemand soll es wissen'],['jemanden verlassen','die Beziehung mit jemandem beenden'],['wehtun','Schmerzen machen, auch im Herzen'],['zusammen sein','ein Paar sein']],
+   quiz:[
+    {q:'Richtig oder falsch? Chloe denkt an Blaine.', o:['Richtig','Falsch'], x:'Richtig. Sie denkt den ganzen Abend an ihn.'},
+    {q:'Richtig oder falsch? Chloe sagt ihrer Mutter die Wahrheit.', o:['Falsch','Richtig'], x:'Falsch. Sie sagt: Wir sind nur Freunde.'},
+    {q:'Richtig oder falsch? Die Mutter arbeitet viel.', o:['Richtig','Falsch'], x:'Richtig. Sie kommt spät nach Hause.'},
+    {q:'Welchen Sport machen Chloes Brüder? Schau auf Seite 164 nach.', o:['Fußball','Tennis','Schwimmen'], x:'Die Zwillinge spielen Fußball.'},
+    {q:'Was trinkt die Mutter? Schau auf Seite 165 nach.', o:['Weißwein','Milch','Tee'], x:'Die Mutter trinkt Weißwein.'}
+   ]}
+ },
+ a18:{
+  f:{quiz:[0,2,3,4,6,7,8,9], steps:[0,2,3,5,6], links:[0], traits:[0,1,3],
+     verh:{v18m:['Marlowe sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt er das, weil …']},
+     cloze:{text:'In Kapitel 18 des Romans „Suddenly a Murder“ von Lauren Muñoz belauscht Izzy die Ermittler aus dem {0}. Detective Cates sagt, dass niemand in das Haus {1} ist. Dann wird {2} verhört. Er erzählt, dass Blaine mit {3} gehandelt hat. Er verrät aber nicht, dass er {4} vor Blaines Zimmer gesehen hat.',
+            gaps:['Geheimgang','eingebrochen','Marlowe','Drogen','Izzy']}},
+  av:{
+   verh:{
+    v18m:{izzy:'Marlowe antwortet ganz ruhig. Stimmt das?', starts:['Marlowe sagt: …','Das stimmt nicht. …'], items:[
+     {q:'War Blaine nett?', ans:'Ja. Er war immer nett zu mir.', p:'S. 70', x:'Marlowe ist sehr wütend auf Blaine. Das sagt er nicht.', c:'Er ist wütend auf Blaine. Er sagt es nicht.', cp:'S. 172'},
+     {q:'Wer war allein in Blaines Zimmer?', ans:'Ellison.', p:'S. 144', x:'Marlowe war nachts auch dort. Das sagt er nicht.', c:'Er war nachts in Blaines Zimmer. Er sagt es nicht.', cp:'S. 173'},
+     {q:'Hat Blaine Drogen verkauft?', ans:'Ja. Das wussten viele in der Schule.', ok:true, p:'S. 132', x:'Ja. Blaine hat Tabletten verkauft.'}]}},
+   kurz:['Izzy ist im geheimen Gang. Sie hört die Polizei.','Detective Cates sagt: Niemand ist in das Haus eingebrochen.','Also war es eine Person aus dem Haus.','Pilar sagt: Diese Person ist kein böser Mensch. Sie hatte große Not.','Dann kommt Marlowe zum Verhör.','Marlowe sagt: Blaine hat in der Schule Drogen verkauft.','Er sagt auch: Ellison war allein mit Blaine.','Marlowe hat Izzy vor Blaines Zimmer gesehen. Das sagt er nicht.','Er sagt: Izzy ist sehr klug und nett.','Izzy hört alles. Sie ist froh.'],
+   words:[['einbrechen','in ein Haus gehen, das mir nicht gehört, und etwas kaputt machen'],['große Not','ein sehr großes Problem'],['klug','man kann gut denken'],['froh','ein bisschen glücklich']],
+   quiz:[
+    {q:'Richtig oder falsch? Ein fremder Mensch ist in das Haus eingebrochen.', o:['Falsch','Richtig'], x:'Falsch. Es war eine Person aus dem Haus.'},
+    {q:'Richtig oder falsch? Izzy hört die Polizei.', o:['Richtig','Falsch'], x:'Richtig. Sie sitzt im geheimen Gang.'},
+    {q:'Richtig oder falsch? Marlowe findet Izzy klug.', o:['Richtig','Falsch'], x:'Richtig. Er sagt viel Gutes über sie.'},
+    {q:'Wie alt ist der Gärtner? Schau auf Seite 168 nach.', o:['achtzig','dreißig','fünfzig'], x:'Der Gärtner ist achtzig Jahre alt.'},
+    {q:'An welche Universität geht Marlowe? Schau auf Seite 174 nach.', o:['Yale','Princeton','Brown'], x:'Marlowe geht nach Yale.'}
+   ]}
+ },
+ a19:{
+  f:{quiz:[0,1,2,3,4,5,6,8], steps:[0,2,3,4,6], links:[1], traits:[0,1,2,3],
+     cloze:{text:'In Kapitel 19 des Romans „Suddenly a Murder“ von Lauren Muñoz isst Ellison mit seiner Mutter in einem {0}. Sie streiten, weil die Mutter ohne ihn einen {1} ausgesucht hat. Ellison möchte, dass sie nicht mehr seine {2} ist. Er hat schon mit Blaines {3} gesprochen. Am Ende schämt sich Ellison für seine {4}.',
+            gaps:['Restaurant','Trainer','Agentin','Vater','Wut']}},
+  av:{
+   clues:[{t:'Er wird schnell wütend.', a:'ellison', p:'S. 183'},{t:'Sein Vater arbeitet mit Sportlern.', a:'blaine', p:'S. 181'}],
+   kurz:['Dieses Kapitel spielt drei Monate vorher.','Ellison isst mit seiner Mutter in einem Restaurant.','Die Mutter ist bekannt. Sie ist oft im Fernsehen.','Sie hilft Ellison auch beim Sport. Sie ist seine Agentin.','Die Mutter hat einen Trainer für Ellison gesucht. Ellison will diesen Trainer nicht.','Ellison sagt: Ich will eine neue Agentin.','Er möchte mit dem Vater von Blaine arbeiten.','Die Mutter ist sehr verletzt. Sie weint.','Ellison sagt: Es tut mir leid.','Er denkt: Ich will nicht mehr so wütend sein.'],
+   words:[['die Agentin','eine Frau, die einem Sportler bei der Arbeit und beim Geld hilft'],['der Trainer','er übt mit einem Sportler'],['bekannt','viele Menschen kennen die Person'],['verletzt','hier: sehr traurig, weil jemand etwas Böses gesagt hat']],
+   quiz:[
+    {q:'Richtig oder falsch? Ellisons Mutter ist oft im Fernsehen.', o:['Richtig','Falsch'], x:'Richtig. Viele Menschen kennen sie.'},
+    {q:'Richtig oder falsch? Ellison mag den neuen Trainer.', o:['Falsch','Richtig'], x:'Falsch. Er will einen anderen Trainer.'},
+    {q:'Richtig oder falsch? Die Mutter weint.', o:['Richtig','Falsch'], x:'Richtig. Sie ist sehr verletzt.'},
+    {q:'Wie heißt das Restaurant? Schau auf Seite 177 nach.', o:['Toro’s','Mario’s','Pegasus'], x:'Das Restaurant heißt Toro’s.'},
+    {q:'Wie alt ist Ellison? Schau auf Seite 180 nach.', o:['achtzehn','fünfzehn','zwanzig'], x:'Ellison ist achtzehn Jahre alt.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[
@@ -1289,8 +1590,8 @@ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; 
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, motive:{}, verdacht:null, help:[], updated:null}; }
-function fixState(st){ ['akten','avatars','clues','traits','motive'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links','help'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
+function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, motive:{}, verhoer:{}, verdacht:null, help:[], updated:null}; }
+function fixState(st){ ['akten','avatars','clues','traits','motive','verhoer'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links','help'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
 function save(){ S.updated = new Date().toISOString(); lsSet(KEY+S.code, JSON.stringify(S)); lsSet(KEY+'last', S.code); sync(); }
 function sync(){
   if(!SYNC_URL) return;
@@ -1309,12 +1610,13 @@ function quizItems(a){
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
     if(t.type==='mc') return Object.assign({},pick(t,f.items&&f.items[t.id]),{reveal:false, items:((f.items&&f.items[t.id])||t.items.map((_,i)=>i)).map(i=>Object.assign({},t.items[i],{q:t.items[i].q+(t.items[i].p?' ('+t.items[i].p+')':''), o:t.items[i].o.slice(0,2)}))});
     if(t.type==='fehler') return Object.assign({},t,{marked:true});
+    if(t.type==='verhoer') return Object.assign({},t,{showP:true, starts:(f.verh||{})[t.id], items:t.items.map(x=>x.o?Object.assign({},x,{o:x.o.slice(0,2)}):x)});
     if(f.items && f.items[t.id]) return pick(t,f.items[t.id]);
     if(t.type==='steps') return pick(t,f.steps);
     if(t.type==='summary' && f.cloze) return Object.assign({},t,{type:'cloze',cloze:f.cloze});
@@ -1370,10 +1672,14 @@ function topBar(){
 }
 const MERIN_SVG='<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true"><path d="M40 10 L64 19 V40 C64 56 53 66 40 72 C27 66 16 56 16 40 V19 Z" fill="#1f3a6b" stroke="#3dd6f5" stroke-width="3"/><path d="M40 24 L44.7 34.5 L56 35.8 L47.6 43.5 L49.9 54.7 L40 49 L30.1 54.7 L32.4 43.5 L24 35.8 L35.3 34.5 Z" fill="#ffd23d"/></svg>';
 // Wer spricht? Ab Akte 13 (nach dem Lesecheck) übernimmt die Polizei.
-function speaker(){ const p=V.split(':'), a=A(p[0]==='build'?p[2]:p[1]); return a && a.by && (!a.izzy || AS(a.id).quiz.done) ? a.by : 'izzy'; }
+const PILAR_SVG='<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true"><circle cx="35" cy="34" r="19" fill="#2a2440" stroke="#c9a2ff" stroke-width="5"/><path d="M49 48 L66 65" stroke="#c9a2ff" stroke-width="8" stroke-linecap="round"/><path d="M24 31 Q28 22 37 22" stroke="#efe4ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const SPEAKERS={merin:{name:'OFFICER MERIN',svg:MERIN_SVG,color:'var(--info)'}, pilar:{name:'PILAR DE LEÓN · DETEKTIVIN',svg:PILAR_SVG,color:'#c9a2ff'}};
+// a.by = wer nach dem Lesecheck spricht, a.first = wer die Akte eröffnet
+function speaker(){ const p=V.split(':'), a=A(p[0]==='build'?p[2]:p[1]); if(!a||!a.by) return 'izzy'; const op=a.first||(a.izzy?'izzy':a.by); return AS(a.id).quiz.done ? a.by : op; }
 function izzy(lines){
   const arr = Array.isArray(lines)?lines:[lines];
-  if(speaker()==='merin') return `<div class="izzy" style="border-left-color:var(--info)"><div class="face" style="border-color:var(--info)">${MERIN_SVG}</div><div><div class="who" style="color:var(--info)">OFFICER MERIN</div>${arr.map(l=>`<p>${l}</p>`).join('')}</div></div>`;
+  const sp=SPEAKERS[speaker()];
+  if(sp) return `<div class="izzy" style="border-left-color:${sp.color}"><div class="face" style="border-color:${sp.color}">${sp.svg}</div><div><div class="who" style="color:${sp.color}">${sp.name}</div>${arr.map(l=>`<p>${l}</p>`).join('')}</div></div>`;
   return `<div class="izzy"><div class="face">${avatarSVG('izzy',true)}</div><div><div class="who">IZZY</div>${arr.map(l=>`<p>${l}</p>`).join('')}</div></div>`;
 }
 function merkBox(m){ if(Array.isArray(m)) return m.map(merkBox).join(''); return `<div class="merk"><h3>${m.title}</h3><ul>${m.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`; }
@@ -1398,6 +1704,8 @@ function render(){
   else if(v==='timeline') h=viewTimeline();
   else if(v==='mappe') h=viewMappe();
   else if(v==='kurz') h=viewKurz(a1);
+  else if(v==='verdacht') h=viewVerdachtRoom();
+  else if(v==='verhoer') h=viewVerhoerRoom();
   app().innerHTML = h + (T.modal||'');
   window.scrollTo(0,0);
 }
@@ -1428,7 +1736,10 @@ function viewHub(){
   <button class="tile" data-act="go" data-arg="timeline"><span class="t">Zeitleiste</span><span class="s">${S.timeline.length} Kapitel eingeordnet</span></button>
   <button class="tile" data-act="go" data-arg="mappe"><span class="t">Figurenmappen</span><span class="s">${Object.keys(S.traits).length} Figuren angelegt</span></button>
   <button class="tile" data-act="go" data-arg="avatars"><span class="t">Avatar-Baukasten</span><span class="s">${Object.keys(S.avatars).length} Personen gebaut</span></button>`;
-  return topBar()+`<h2>Akten</h2><div class="grid" style="margin-bottom:26px">${tiles}</div><h2>Ermittlung</h2><div class="grid">${ex}</div>`;
+  const vo=verdachtOpen(), nv=Object.keys(S.verhoer).length;
+  const ex2=`<button class="tile ${vo?'':'locked'}" ${vo?'data-act="go" data-arg="verdacht"':'disabled'}><span class="t">Mein Verdacht</span><span class="s">${!vo?'Öffnet sich in Akte 13':(S.verdacht?PERSONS[S.verdacht.p].name+' · jederzeit änderbar':'Noch niemand ausgewählt')}</span></button>
+  <button class="tile ${nv?'':'locked'}" ${nv?'data-act="go" data-arg="verhoer"':'disabled'}><span class="t">Verhörraum</span><span class="s">${nv?(nv===1?'1 Protokoll':nv+' Protokolle'):'Öffnet sich in Akte 16'}</span></button>`;
+  return topBar()+`<h2>Akten</h2><div class="grid" style="margin-bottom:26px">${tiles}</div><h2>Ermittlung</h2><div class="grid">${ex}${ex2}</div>`;
 }
 function viewAkte(aid){
   const a=A(aid), st=AS(aid);
@@ -1443,7 +1754,7 @@ function viewAkte(aid){
     const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
-  return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(speaker()==='merin'?a.merin:a.izzy)+`<div class="grid">${tiles}</div>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+`<div class="grid">${tiles}</div>`;
 }
 
 // ---------- Lesecheck ----------
@@ -1477,6 +1788,7 @@ function viewTask(aid,tid){
   if(t.type==='summary') return head+viewSummary(aid,t);
   if(t.type==='mc') return head+viewMc(aid,t);
   if(t.type==='fehler') return head+viewFehler(aid,t);
+  if(t.type==='verhoer') return head+viewVerhoer(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
@@ -1503,8 +1815,8 @@ function viewSummary(aid,t){
   const ts=TS(aid,t.id), steps=TK(aid,t.needs);
   const checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Die wichtigsten Ereignisse in der richtigen Reihenfolge','Im Präsens geschrieben','Keine wörtliche Rede','Keine eigene Meinung'];
   if(!ts.checks) ts.checks=[];
-  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die 7 Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+
-  merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>In ${A(aid).sub} des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
+  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die '+steps.items.length+' Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+
+  merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>In '+A(aid).sub+' des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
@@ -1539,22 +1851,58 @@ function viewFehler(aid,t){
   const ask=T.feSel!=null?`<div class="panel"><div class="prog">Was ist hier falsch?</div><p class="q">${t.text[T.feSel].s}</p><div class="opts" style="margin-bottom:0">${t.types.map(k=>`<button class="opt ${T.feWrong.includes(k)?'wrong':''}" ${T.feWrong.includes(k)?'disabled':`data-act="feType" data-arg="${aid}:${t.id}:${k}"`}>${FEHLER[k]}</button>`).join('')}</div></div>`:'';
   return tipRow(t.marked?'':`fehler:${aid}:${t.id}`,t.merk)+izzy([t.izzy,t.marked?'Die falschen Sätze sind rot umrandet. Tippe sie an und wähle aus, was falsch ist.':'Tippe die falschen Sätze an. Wähle dann aus, was falsch ist.'])+`<div class="prog">Gefunden: ${ts.found.length} von ${total}</div>${T.feFb||''}${ask}${list}`;
 }
-function viewVerdacht(aid,t){
-  const ts=TS(aid,t.id), L=level(), av=L==='av', starts=((LEVELS[aid]||{})[av?'av':'f']||{}).vstarts;
-  if(!ts.checks) ts.checks=[];
+function verdachtOpen(){ return !!(S.verdacht || TS('a13','m13').done); }
+function lastAkte(){ let n='Akte 13'; AKTEN.forEach(a=>{ if(AS(a.id).quiz.done) n=a.title; }); return n; }
+function viewVerdachtRoom(){
+  const log=(S.verdacht&&S.verdacht.log)||[];
+  const hist=log.length?`<div class="panel"><h3>So hat sich dein Verdacht entwickelt</h3><div class="row">${log.map((x,i)=>`${i?'<span class="muted">→</span>':''}<span class="chip">${chip(x.p)} <span class="muted">(${x.nach})</span></span>`).join('')}</div>${log.length>1?'<p class="muted" style="margin:10px 0 0">Warum hast du deine Meinung geändert? Notiere den Grund in deiner Mappe.</p>':''}</div>`:'';
+  return topBar()+back('hub','Alle Akten')+`<h1>Mein Verdacht</h1><p class="muted">Wen verdächtigst du? Du kannst deine Meinung jederzeit ändern.</p>${hist}<div class="grid">${suspectCards(TK('a13','v13').persons)}</div>`;
+}
+function viewVerhoerRoom(){
+  const ps=Object.keys(S.verhoer);
+  return topBar()+back('hub','Alle Akten')+`<h1>Verhörraum</h1><p class="muted">Hier findest du alle Protokolle.</p>${ps.map(p=>`<div class="panel"><h2 style="display:flex;align-items:center;gap:10px"><span style="width:48px;height:48px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h2>${protokoll(S.verhoer[p])}</div>`).join('')}`;
+}
+function protokoll(list){ return list.map(x=>`<div class="card" style="margin-bottom:10px;border-color:${x.ok?'#2d6b4a':'#6b4a2a'}"><b>${x.q}</b><br>„${x.ans}“<br><span style="color:${x.ok?'var(--ok)':'var(--acc)'}">${x.ok?'✓ Passt:':'! Stimmt nicht:'}</span> ${x.x} <span class="muted">(${x.p})</span></div>`).join(''); }
+function viewVerhoer(aid,t){
+  const ts=TS(aid,t.id), name=PERSONS[t.person].name; if(!ts.got) ts.got=[];
+  if(T.vFor!==aid+t.id){ T.vFor=aid+t.id; T.vq=null; }
+  const done=ts.got.length===t.items.length;
+  const face=say=>`<div class="panel"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span style="width:92px;height:92px;flex:0 0 92px">${avatarSVG(t.person,true)}</span><div><div class="who" style="font-weight:800;letter-spacing:.08em;color:${PERSONS[t.person].color}">${name.toUpperCase()}</div>${say}</div></div></div>`;
+  if(T.vq==null){
+    const prot=ts.got.length?`<h3>Protokoll</h3>${protokoll(ts.got.map(i=>t.items[i]))}`:'';
+    if(done){
+      const faz=t.easy?`<p>Schreibe zwei Sätze auf dein Verhör-Blatt.</p>`:`<p>Schreibe zwei bis drei Sätze auf dein Verhör-Blatt: Was verschweigt ${name}? Warum könnte ${t.person==='marlowe'?'er':'sie'} das tun?</p>`;
+      return `<div class="fb ok">Das Verhör ist beendet. Du findest das Protokoll jederzeit im Verhörraum.</div>${prot}<div class="panel"><h3>Dein Fazit</h3>${faz}${t.starts?t.starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join(''):''}<p class="muted">Lege das Blatt danach in deine Mappe.</p></div>${ts.done?`<div class="fb ok">Erledigt.</div>`:`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">Fazit fertig</button>`}`;
+    }
+    const open=t.items.map((x,i)=>i).filter(i=>!ts.got.includes(i));
+    return izzy(t.izzy)+face('<p class="q" style="margin:6px 0 0">Was willst du wissen?</p>')+`<div class="prog">Fragen · ${ts.got.length} von ${t.items.length} gestellt</div><div class="opts">${open.map(i=>`<button class="opt" data-act="vAsk" data-arg="${i}">${t.items[i].q}</button>`).join('')}</div>${prot}`;
+  }
+  const x=t.items[T.vq], arg=aid+':'+t.id;
+  const say=face(`<p class="muted" style="margin:4px 0">${x.q}</p><p class="q" style="margin:0">„${x.ans}“</p>`);
+  const tip=T.vStep==='end'?'':helpBtn(`opt:${aid}:vh:${t.id}`);
+  const note=T.helpNote&&T.vStep!=='end'?helpNoteBox():'';
+  if(T.vStep==='judge') return tip+say+`<p class="q">${t.easy?'Stimmt das?':'Was denkst du?'}${t.showP||t.easy?` <span class="muted">(${x.p})</span>`:''}</p><div class="opts"><button class="opt" data-act="vJudge" data-arg="${arg}:1">${t.easy?'Das stimmt.':'Das passt zu dem, was wir wissen.'}</button><button class="opt" data-act="vJudge" data-arg="${arg}:0">${t.easy?'Das stimmt nicht.':'Hier stimmt etwas nicht.'}</button></div>${T.vFb||''}${note}`;
+  if(T.vStep==='beleg') return tip+say+`<div class="fb ok"><b>Gut aufgepasst.</b> Hier stimmt etwas nicht.</div><p class="q">Welche Spur zeigt das?</p><div class="opts">${T.vorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.vwrong.includes(k)?'wrong':''}" ${T.vwrong.includes(k)?'disabled':`data-act="vBeleg" data-arg="${arg}:${k}"`}>${x.o[k]}</button>`).join('')}</div>${T.vwrong.length?'<div class="fb no"><b>Passt nicht.</b> Diese Spur hat nichts mit der Antwort zu tun.</div>':''}${note}`;
+  return say+`<div class="fb ok"><b>${x.ok?'Das passt.':(t.easy?'Das stimmt nicht.':'Widerspruch gefunden.')}</b> ${x.x} <span class="muted">(${x.p})</span></div><button class="btn" data-act="vNext">${done?'Zum Protokoll':'Nächste Frage'}</button>`;
+}
+function suspectCards(persons){
   const sel=S.verdacht&&S.verdacht.p;
   const li=arr=>arr.map(c=>`<li style="margin-bottom:6px">${c.t} <span class="muted">(${c.p})</span></li>`).join('');
-  const cards=t.persons.map(p=>{ const m=S.motive[p]||[], mo=m.filter(x=>x.k==='m'), sp=m.filter(x=>x.k!=='m'), cl=S.clues[p]||[];
+  return persons.map(p=>{ const m=S.motive[p]||[], mo=m.filter(x=>x.k==='m'), sp=m.filter(x=>x.k!=='m'), cl=S.clues[p]||[];
     return `<div class="tile" style="${sel===p?'border-color:var(--acc);background:#2e241c':''}"><span class="row" style="flex-wrap:nowrap"><span style="width:52px;height:52px;flex:0 0 52px">${avatarSVG(p,true)}</span><span class="t">${PERSONS[p].name}</span></span>
     ${mo.length?`<b>Motiv</b><ul style="margin:0;padding-left:20px">${li(mo)}</ul>`:''}${sp.length?`<b>Spur</b><ul style="margin:0;padding-left:20px">${li(sp)}</ul>`:''}
     ${cl.length?`<details style="width:100%"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--info)">Alle Indizien ansehen (${cl.length})</summary><ul style="margin:0;padding-left:20px">${li(cl)}</ul></details>`:''}
     <button class="btn small ${sel===p?'':'ghost'}" style="margin-top:auto" data-act="suspect" data-arg="${p}">${sel===p?'Dein Verdacht ✓':'Verdächtigen'}</button></div>`; }).join('');
+}
+function viewVerdacht(aid,t){
+  const ts=TS(aid,t.id), L=level(), av=L==='av', starts=((LEVELS[aid]||{})[av?'av':'f']||{}).vstarts, sel=S.verdacht&&S.verdacht.p, cards=suspectCards(t.persons);
+  if(!ts.checks) ts.checks=[];
   const tasks=av?['Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.']:['<b>Wen verdächtigst du?</b> Nenne die Person und ihr Motiv.',`<b>Welche Belege hast du?</b> Nenne ${L==='foerder'?'zwei':'drei'} Textstellen mit Seitenzahl.`,'<b>Wer ist das „Ich“ im Prolog?</b> Lies S. 7–8 noch einmal. Schreibe deine Vermutung und begründe sie.'];
   const checks=av?['Ich habe eine Person ausgewählt','Ich habe zwei Sätze geschrieben']:['Eine Person und ihr Motiv genannt',`${L==='foerder'?'Zwei':'Drei'} Belege mit Seitenzahl`,'Vermutung zum „Ich“ im Prolog begründet'];
   return izzy(t.izzy)+`<div class="grid" style="margin-bottom:16px">${cards}</div>
   <div class="panel"><h3>Schreibe deine Vermutung auf</h3>${av?'':'<p>Nimm dir ein Blatt. Danach kommt es in deine Mappe.</p>'}<ul style="padding-left:22px">${tasks.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul>${starts&&L!=='regel'?`<h3>Satzanfänge</h3>${starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join('')}`:''}</div>
   <div class="panel"><h3>Checkliste</h3>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
-  ${ts.done?'<div class="fb ok">Gespeichert. Lege das Blatt in deine Mappe. Deinen Verdacht findest du auf dem Indizienbrett.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${sel&&ts.checks.length===checks.length?'':'disabled'}>Vermutung fertig</button>`}`;
+  ${ts.done?'<div class="fb ok">Gespeichert. Lege das Blatt in deine Mappe. Unter „Mein Verdacht“ kannst du deine Meinung jederzeit ändern.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${sel&&ts.checks.length===checks.length?'':'disabled'}>Vermutung fertig</button>`}`;
 }
 function viewChar(aid,t){
   const ts=TS(aid,t.id), m=S.traits[t.person]||{}, name=PERSONS[t.person].name, starts=level()==='foerder'?((LEVELS[aid]||{}).f||{}).starts:null;
@@ -1731,7 +2079,19 @@ const ACT = {
     else if(x.also===k){ T.feWrong.push(k); T.feFb='<div class="fb" style="background:#2e241c;border:1px solid #6b4a2a"><b>Das stimmt auch.</b> Es gibt aber einen wichtigeren Fehler. Welchen?</div>'; }
     else { T.feWrong.push(k); ts.fails++; T.feFb='<div class="fb no"><b>Noch nicht.</b> Lies den Satz noch einmal genau. Der Tipp hilft dir.</div>'; }
     save(); render(); },
-  suspect(p){ const y=window.scrollY; S.verdacht={p,at:new Date().toISOString()}; save(); render(); window.scrollTo(0,y); },
+  suspect(p){ const y=window.scrollY; const v=S.verdacht||{}, log=v.log||(v.p?[{p:v.p,nach:'Akte 13'}]:[]), nach=lastAkte(), last=log[log.length-1];
+    if(last && last.nach===nach) last.p=p; else if(!last || last.p!==p) log.push({p,nach});
+    const clean=log.filter((x,i)=>!i||x.p!==log[i-1].p);
+    S.verdacht={p,at:new Date().toISOString(),log:clean}; save(); render(); window.scrollTo(0,y); },
+  vAsk(i){ T.vq=+i; T.vStep='judge'; T.vFb=''; T.helpNote=''; T.hide=[]; T.vorder=[0]; T.vwrong=[]; render(); },
+  vJudge(arg){ const [aid,tid,j]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], yes=j==='1';
+    if(yes===!!x.ok){ T.helpNote=''; if(x.ok||t.easy) ACT.vSave(aid,tid); else { T.vStep='beleg'; T.vorder=shuffle(x.o.map((_,k)=>k)); T.vwrong=[]; T.hide=[]; } }
+    else { ts.fails++; T.vFb=`<div class="fb no"><b>Noch nicht.</b> Lies ${x.p} noch einmal und vergleiche.</div>`; }
+    save(); render(); },
+  vBeleg(arg){ const [aid,tid,k]=arg.split(':'); if(+k===0) ACT.vSave(aid,tid); else { T.vwrong.push(+k); TS(aid,tid).fails++; } save(); render(); },
+  vSave(aid,tid){ const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], p=t.person; T.vStep='end'; if(ts.got.includes(T.vq)) return; ts.got.push(T.vq);
+    (S.verhoer[p]=S.verhoer[p]||[]).push({q:x.q,ans:x.ans,ok:!!x.ok,x:x.x,p:x.p,a:A(aid).title}); if(x.c) (S.clues[p]=S.clues[p]||[]).push({t:x.c,a:A(aid).title,p:x.cp}); },
+  vNext(){ T.vq=null; render(); },
   pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){
     const [aid,tid,p]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
@@ -1781,6 +2141,7 @@ const ACT = {
       else { const t=TK(aid,tid), ts=TS(aid,tid);
         if(ctx==='rel'){ order=T.rorder; wrong=T.rwrong; p=t.items[ts.i].p; }
         if(ctx==='time'){ order=T.torder; wrong=T.twrong; p=t.p; }
+        if(ctx==='vh'){ order=T.vorder; wrong=T.vwrong; p=t.items[T.vq].p; }
         if(ctx==='mc'){ order=T.lorder; wrong=T.lwrong; p=t.items[ts.i].p; }
         if(ctx==='link'){ order=T.lorder; wrong=T.lwrong; p=null; } }
       T.hide=T.hide||[];

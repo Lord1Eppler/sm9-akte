@@ -256,6 +256,99 @@ const LEVELS = {
     {q:'Welche Farbe haben die Jogginganzüge? Schau auf Seite 132 nach.', o:['blau','rot','gelb'], x:'Die Jogginganzüge sind blau.'}
    ]}
  },
+ a15:{
+  f:{quiz:[2,3,4,6,8,9,11,13], steps:[0,1,3,4,6], clues:[0,1,2,3], links:[0],
+     cloze:{text:'In Kapitel 15 des Romans „Suddenly a Murder“ von Lauren Muñoz warten alle nach dem Mord im {0}. Ellison will seine {1} nicht abgeben. In der Nacht schleicht Izzy in Blaines Zimmer, aber ihr {2} ist weg. Dann kommt {3} und sucht dort etwas. Am nächsten Morgen kommt die Detektivin {4} auf die Insel.',
+            gaps:['Salon','Kleidung','Messer','Marlowe','Pilar']}},
+  av:{
+   clues:[{t:'Ihr Messer ist weg.', a:'izzy', p:'S. 143'},{t:'Er sucht nachts etwas in Blaines Zimmer.', a:'marlowe', p:'S. 144'}],
+   kurz:['Es ist Nacht. Blaine ist tot. Alle sind im Salon.','Männer tragen Blaine aus dem Haus. Alle weinen oder schweigen.','Die Polizei möchte die Kleidung von allen haben. Ellison sagt: Nein.','In der Nacht schlafen alle. Nur Izzy schläft nicht.','Izzy geht leise in Blaines Zimmer. Sie sucht ihr goldenes Messer.','Das Messer ist weg! Izzy hat große Angst.','Dann kommt Marlowe in das Zimmer. Izzy versteckt sich im Schrank.','Marlowe sucht etwas auf dem Boden. Dann geht er schnell weg.','Am Morgen kommen zwei neue Personen: Detective Cates und Pilar de León.','Pilar ist Detektivin. Sie sagt: Fünf von euch sind unschuldig.'],
+   words:[['die Detektivin','eine Frau, die Verbrechen aufklärt'],['sich verstecken','an einen Ort gehen, wo andere mich nicht sehen'],['der Schrank','ein großes Möbelstück für Kleidung'],['unschuldig','man hat nichts Böses getan']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy findet ihr Messer.', o:['Falsch','Richtig'], x:'Falsch. Das Messer ist weg.'},
+    {q:'Richtig oder falsch? Marlowe ist nachts in Blaines Zimmer.', o:['Richtig','Falsch'], x:'Richtig. Er sucht etwas.'},
+    {q:'Richtig oder falsch? Pilar de León ist Detektivin.', o:['Richtig','Falsch'], x:'Richtig. Sie hilft der Polizei.'},
+    {q:'Welches Musikinstrument spielt Fergus? Schau auf Seite 139 nach.', o:['Klavier','Gitarre','Flöte'], x:'Fergus spielt Klavier.'},
+    {q:'Welche Farbe hat Pilars Kleid? Schau auf Seite 146 nach.', o:['schwarz','rot','weiß'], x:'Pilars Kleid ist schwarz.'}
+   ]}
+ },
+ a16:{
+  f:{quiz:[1,2,3,5,7,8,10,11], steps:[0,1,3,4,5], traits:[0,1],
+     verh:{v16k:['Kassidy sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt sie das, weil …'], v16i:['Izzy sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt sie das, weil …']},
+     cloze:{text:'In Kapitel 16 des Romans „Suddenly a Murder“ von Lauren Muñoz beginnen die {0}. {1} kommt zuerst an die Reihe. Sie glaubt, dass ein {2} Blaine getötet hat. Danach wird Izzy allein befragt. Sie {3}, wann sie Blaine zuletzt gesehen hat. Sie sagt auch, dass der Schlüssel bei ihr im {4} war.',
+            gaps:['Verhöre','Kassidy','Einbrecher','lügt','Badezimmer']}},
+  av:{
+   verh:{
+    v16k:{izzy:'Tippe eine Frage an. Lies die Antwort. Stimmt das?', starts:['Kassidy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Wer hatte die Idee für die Woche?', ans:'Das war meine Idee.', ok:true, p:'S. 23', x:'Ja. Die Woche war ein Geschenk von Kassidy.'},
+     {q:'War jemand böse auf Blaine?', ans:'Nein. Alle lieben Blaine.', p:'S. 95–98', x:'Beim Abendessen gab es einen großen Streit mit Blaine.', c:'Sie sagt: Alle lieben Blaine. Das stimmt nicht.', cp:'S. 155'}]},
+    v16i:{izzy:'Jetzt antwortet Izzy. Stimmt das?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Hatte Blaine noch eine andere Freundin?', ans:'Das weiß ich nicht.', p:'S. 113–114', x:'Izzy hat Blaine und Chloe gehört. Sie weiß es.', c:'Sie weiß von Blaine und Chloe. Sie sagt es nicht.', cp:'S. 159'},
+     {q:'Was hast du vor dem Essen gemacht?', ans:'Ich habe gelesen und gebadet.', p:'S. 116–117', x:'Izzy war auch in Blaines Zimmer. Das sagt sie nicht.', c:'Sie war in Blaines Zimmer. Sie sagt es nicht.', cp:'S. 161'},
+     {q:'Wo war der Schlüssel?', ans:'Bei mir im Badezimmer.', ok:true, p:'S. 120', x:'Ja. Der Schlüssel war in Izzys Jacke.'}]}},
+   kurz:['Heute stellt die Polizei viele Fragen. Das nennt man Verhör.','Zuerst kommt Kassidy. Sie ist sehr traurig und müde.','Kassidy sagt: Izzy soll mitkommen.','Kassidy erzählt: Ich habe Blaine gefunden. Er war tot.','Sie sagt: Ein fremder Mensch hat Blaine getötet.','Dann ist Izzy dran. Sie ist allein.','Izzy sagt nicht die ganze Wahrheit.','Sie sagt: Ich habe Blaine zuletzt am Strand gesehen. Das ist falsch.','Izzy war mit einem Messer in Blaines Zimmer. Das sagt sie nicht.','Pilar hört genau zu.'],
+   words:[['das Verhör','die Polizei stellt jemandem viele Fragen'],['die Wahrheit','das, was wirklich passiert ist'],['lügen','etwas sagen, das nicht wahr ist'],['fremd','man kennt die Person nicht']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy geht allein zum Verhör.', o:['Falsch','Richtig'], x:'Falsch. Izzy kommt mit.'},
+    {q:'Richtig oder falsch? Izzy sagt der Polizei alles.', o:['Falsch','Richtig'], x:'Falsch. Sie sagt nicht die ganze Wahrheit.'},
+    {q:'Richtig oder falsch? Kassidy hat Blaine gefunden.', o:['Richtig','Falsch'], x:'Richtig. Das erzählt sie der Polizei.'},
+    {q:'Welche Farbe hat Kassidys Nachthemd? Schau auf Seite 150 nach.', o:['weiß','schwarz','blau'], x:'Das Nachthemd ist weiß.'},
+    {q:'Was möchte Pilar trinken? Schau auf Seite 152 nach.', o:['Tee','Kaffee','Wasser'], x:'Pilar möchte einen starken Tee.'}
+   ]}
+ },
+ a17:{
+  f:{quiz:[0,1,2,3,4,5,6,7], clues:[0,1], links:[0], traits:[0,1,3],
+     cloze:{text:'In Kapitel 17 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung fünf {0} zurück. Chloe denkt an ihren Ausflug mit {1}. Ihre {2} kommt spät von der Arbeit nach Hause. Chloe behauptet, dass sie mit ihm nur {3} ist. Am Ende wird Chloe {4}: Männer verlassen ihre Frau nicht für die Geliebte.',
+            gaps:['Wochen','Blaine','Mutter','befreundet','gewarnt']}},
+  av:{
+   clues:[{t:'Sie sagt ihrer Mutter nicht die Wahrheit.', a:'chloe', p:'S. 165'},{t:'Er will Chloe auf der Insel heimlich treffen.', a:'blaine', p:'S. 165'}],
+   kurz:['Dieses Kapitel spielt fünf Wochen vorher.','Chloe ist zu Hause. Sie denkt an Blaine.','Ihre Mutter kommt spät nach Hause. Sie arbeitet sehr viel.','Sie arbeitet für den Vater von Kassidy.','Chloe freut sich auf die Insel. Dort will sie Blaine heimlich treffen.','Die Mutter fragt: Bist du mit Blaine zusammen?','Chloe sagt: Nein, wir sind nur Freunde. Das ist nicht wahr.','Die Mutter glaubt ihr nicht.','Sie sagt: Blaine wird Kassidy nicht verlassen. Das wird dir wehtun.'],
+   words:[['heimlich','niemand soll es wissen'],['jemanden verlassen','die Beziehung mit jemandem beenden'],['wehtun','Schmerzen machen, auch im Herzen'],['zusammen sein','ein Paar sein']],
+   quiz:[
+    {q:'Richtig oder falsch? Chloe denkt an Blaine.', o:['Richtig','Falsch'], x:'Richtig. Sie denkt den ganzen Abend an ihn.'},
+    {q:'Richtig oder falsch? Chloe sagt ihrer Mutter die Wahrheit.', o:['Falsch','Richtig'], x:'Falsch. Sie sagt: Wir sind nur Freunde.'},
+    {q:'Richtig oder falsch? Die Mutter arbeitet viel.', o:['Richtig','Falsch'], x:'Richtig. Sie kommt spät nach Hause.'},
+    {q:'Welchen Sport machen Chloes Brüder? Schau auf Seite 164 nach.', o:['Fußball','Tennis','Schwimmen'], x:'Die Zwillinge spielen Fußball.'},
+    {q:'Was trinkt die Mutter? Schau auf Seite 165 nach.', o:['Weißwein','Milch','Tee'], x:'Die Mutter trinkt Weißwein.'}
+   ]}
+ },
+ a18:{
+  f:{quiz:[0,2,3,4,6,7,8,9], steps:[0,2,3,5,6], links:[0], traits:[0,1,3],
+     verh:{v18m:['Marlowe sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt er das, weil …']},
+     cloze:{text:'In Kapitel 18 des Romans „Suddenly a Murder“ von Lauren Muñoz belauscht Izzy die Ermittler aus dem {0}. Detective Cates sagt, dass niemand in das Haus {1} ist. Dann wird {2} verhört. Er erzählt, dass Blaine mit {3} gehandelt hat. Er verrät aber nicht, dass er {4} vor Blaines Zimmer gesehen hat.',
+            gaps:['Geheimgang','eingebrochen','Marlowe','Drogen','Izzy']}},
+  av:{
+   verh:{
+    v18m:{izzy:'Marlowe antwortet ganz ruhig. Stimmt das?', starts:['Marlowe sagt: …','Das stimmt nicht. …'], items:[
+     {q:'War Blaine nett?', ans:'Ja. Er war immer nett zu mir.', p:'S. 70', x:'Marlowe ist sehr wütend auf Blaine. Das sagt er nicht.', c:'Er ist wütend auf Blaine. Er sagt es nicht.', cp:'S. 172'},
+     {q:'Wer war allein in Blaines Zimmer?', ans:'Ellison.', p:'S. 144', x:'Marlowe war nachts auch dort. Das sagt er nicht.', c:'Er war nachts in Blaines Zimmer. Er sagt es nicht.', cp:'S. 173'},
+     {q:'Hat Blaine Drogen verkauft?', ans:'Ja. Das wussten viele in der Schule.', ok:true, p:'S. 132', x:'Ja. Blaine hat Tabletten verkauft.'}]}},
+   kurz:['Izzy ist im geheimen Gang. Sie hört die Polizei.','Detective Cates sagt: Niemand ist in das Haus eingebrochen.','Also war es eine Person aus dem Haus.','Pilar sagt: Diese Person ist kein böser Mensch. Sie hatte große Not.','Dann kommt Marlowe zum Verhör.','Marlowe sagt: Blaine hat in der Schule Drogen verkauft.','Er sagt auch: Ellison war allein mit Blaine.','Marlowe hat Izzy vor Blaines Zimmer gesehen. Das sagt er nicht.','Er sagt: Izzy ist sehr klug und nett.','Izzy hört alles. Sie ist froh.'],
+   words:[['einbrechen','in ein Haus gehen, das mir nicht gehört, und etwas kaputt machen'],['große Not','ein sehr großes Problem'],['klug','man kann gut denken'],['froh','ein bisschen glücklich']],
+   quiz:[
+    {q:'Richtig oder falsch? Ein fremder Mensch ist in das Haus eingebrochen.', o:['Falsch','Richtig'], x:'Falsch. Es war eine Person aus dem Haus.'},
+    {q:'Richtig oder falsch? Izzy hört die Polizei.', o:['Richtig','Falsch'], x:'Richtig. Sie sitzt im geheimen Gang.'},
+    {q:'Richtig oder falsch? Marlowe findet Izzy klug.', o:['Richtig','Falsch'], x:'Richtig. Er sagt viel Gutes über sie.'},
+    {q:'Wie alt ist der Gärtner? Schau auf Seite 168 nach.', o:['achtzig','dreißig','fünfzig'], x:'Der Gärtner ist achtzig Jahre alt.'},
+    {q:'An welche Universität geht Marlowe? Schau auf Seite 174 nach.', o:['Yale','Princeton','Brown'], x:'Marlowe geht nach Yale.'}
+   ]}
+ },
+ a19:{
+  f:{quiz:[0,1,2,3,4,5,6,8], steps:[0,2,3,4,6], links:[1], traits:[0,1,2,3],
+     cloze:{text:'In Kapitel 19 des Romans „Suddenly a Murder“ von Lauren Muñoz isst Ellison mit seiner Mutter in einem {0}. Sie streiten, weil die Mutter ohne ihn einen {1} ausgesucht hat. Ellison möchte, dass sie nicht mehr seine {2} ist. Er hat schon mit Blaines {3} gesprochen. Am Ende schämt sich Ellison für seine {4}.',
+            gaps:['Restaurant','Trainer','Agentin','Vater','Wut']}},
+  av:{
+   clues:[{t:'Er wird schnell wütend.', a:'ellison', p:'S. 183'},{t:'Sein Vater arbeitet mit Sportlern.', a:'blaine', p:'S. 181'}],
+   kurz:['Dieses Kapitel spielt drei Monate vorher.','Ellison isst mit seiner Mutter in einem Restaurant.','Die Mutter ist bekannt. Sie ist oft im Fernsehen.','Sie hilft Ellison auch beim Sport. Sie ist seine Agentin.','Die Mutter hat einen Trainer für Ellison gesucht. Ellison will diesen Trainer nicht.','Ellison sagt: Ich will eine neue Agentin.','Er möchte mit dem Vater von Blaine arbeiten.','Die Mutter ist sehr verletzt. Sie weint.','Ellison sagt: Es tut mir leid.','Er denkt: Ich will nicht mehr so wütend sein.'],
+   words:[['die Agentin','eine Frau, die einem Sportler bei der Arbeit und beim Geld hilft'],['der Trainer','er übt mit einem Sportler'],['bekannt','viele Menschen kennen die Person'],['verletzt','hier: sehr traurig, weil jemand etwas Böses gesagt hat']],
+   quiz:[
+    {q:'Richtig oder falsch? Ellisons Mutter ist oft im Fernsehen.', o:['Richtig','Falsch'], x:'Richtig. Viele Menschen kennen sie.'},
+    {q:'Richtig oder falsch? Ellison mag den neuen Trainer.', o:['Falsch','Richtig'], x:'Falsch. Er will einen anderen Trainer.'},
+    {q:'Richtig oder falsch? Die Mutter weint.', o:['Richtig','Falsch'], x:'Richtig. Sie ist sehr verletzt.'},
+    {q:'Wie heißt das Restaurant? Schau auf Seite 177 nach.', o:['Toro’s','Mario’s','Pegasus'], x:'Das Restaurant heißt Toro’s.'},
+    {q:'Wie alt ist Ellison? Schau auf Seite 180 nach.', o:['achtzehn','fünfzehn','zwanzig'], x:'Ellison ist achtzehn Jahre alt.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[

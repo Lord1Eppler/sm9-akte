@@ -95,6 +95,23 @@ def run(w, h, tag, q=''):
                         w = [k for k in types if k != e][0]; click(f'[data-act=feType][data-arg="{aid}:{tid}:{w}"]'); shot(f'{aid}_{tid}_typ')
                         click(f'[data-act=feType][data-arg="{aid}:{tid}:{e}"]')
                     shot(f'{aid}_{tid}_done')
+                elif typ == 'verhoer':
+                    items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[!!x.ok,!!x.o])'); shot(f'{aid}_{tid}_start')
+                    for i, (ok, hasb) in enumerate(items):
+                        click(f'[data-act=vAsk][data-arg="{i}"]')
+                        if i == 0: shot(f'{aid}_{tid}_judge'); click(f'[data-act=vJudge][data-arg="{aid}:{tid}:{0 if ok else 1}"]'); shot(f'{aid}_{tid}_wrong')
+                        if i == 1:
+                            click('[data-act=askHelp]')
+                            if pg.locator('[data-act=doHelp]').count(): click('[data-act=doHelp]')
+                            shot(f'{aid}_{tid}_help')
+                        click(f'[data-act=vJudge][data-arg="{aid}:{tid}:{1 if ok else 0}"]')
+                        if hasb:
+                            if i == 1:
+                                pg.locator('[data-act=vBeleg]:not([data-arg$=":0"])').first.click(); shot(f'{aid}_{tid}_beleg')
+                            click(f'[data-act=vBeleg][data-arg="{aid}:{tid}:0"]')
+                        if i == 1: shot(f'{aid}_{tid}_end')
+                        click('[data-act=vNext]')
+                    shot(f'{aid}_{tid}_fazit'); click('[data-act=summaryDone]')
                 elif typ == 'verdacht':
                     shot(f'{aid}_{tid}_start'); click('[data-act=suspect][data-arg=fergus]'); click('[data-act=suspect][data-arg=izzy]')
                     nt = pg.locator('[data-act=tick]').count()
@@ -162,6 +179,7 @@ def run(w, h, tag, q=''):
                 click(f'[data-arg="akte:{aid}"]')
             shot(f'{aid}_akte_end'); click('[data-arg=hub]')
         shot('hub_end')
+        click('[data-arg=verdacht]'); click('[data-act=suspect][data-arg=chloe]'); shot('verdacht'); click('[data-arg=hub]'); click('[data-arg=verhoer]'); shot('verhoerraum'); click('[data-arg=hub]')
         click('[data-arg=board]'); shot('board'); click('[data-arg=hub]')
         click('[data-arg=figs]'); shot('figs')
         pg.locator('[data-act=figInfo][data-arg=kassidy]').click(); shot('figinfo'); click('[data-act=closeModal]')

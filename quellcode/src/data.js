@@ -808,9 +808,217 @@ const AKTEN = [
      {t:'Wird von Ellison vor allen zurückgewiesen', a:'bez', p:'S. 137'}
     ]},
    {type:'build', id:'b14', title:'Avatar-Baukasten', persons:['ellison']}
+  ]},
+ {id:'a15', title:'Akte 15', sub:'Kapitel 15', pages:'S. 138–149', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], first:'merin', by:'pilar',
+  merin:['Eine lange Nacht. Morgen früh kommt die Kriminalpolizei.','Bis dahin verlässt niemand die Insel.'],
+  pilar:['Ich bin Pilar de León, Detektivin. Ich berate die Polizei.','Ich übernehme nur Fälle, die mich interessieren. Dieser interessiert mich sehr.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 15?', o:['Izzy in der Ich-Form','Chloe in der Ich-Form','Ein Er/Sie-Erzähler'], p:'S. 138', x:'Izzy erzählt selbst, im Präsens.'},
+   {q:'Welchen Grund für den Mord nennt Marlowe?', o:['Drogen','Eifersucht','Geld'], p:'S. 138', x:'Marlowe sagt sofort: Drogen.'},
+   {q:'Wie fühlt sich Izzy nach Blaines Tod?', o:['Schuldig, aber auch frei','Nur traurig','Gelangweilt'], p:'S. 139', x:'Izzy hat Schuldgefühle. Trotzdem freut sie sich heimlich, dass sie frei ist.'},
+   {q:'Was will die Polizei mitnehmen?', o:['Die Kleidung, die alle am Abend getragen haben','Die Koffer der Jugendlichen','Den Schmuck der Mädchen'], p:'S. 141', x:'Officer Merin will die Kleidung für Tests einpacken.'},
+   {q:'Wer fragt nach einem Durchsuchungsbefehl?', o:['Ellison','Marlowe','Fergus'], p:'S. 141', x:'Ellison will seine Kleidung nicht abgeben und fragt nach dem Durchsuchungsbefehl.'},
+   {q:'Welchen Beruf hat Ellisons Mutter?', o:['Anwältin','Ärztin','Lehrerin'], p:'S. 141', x:'Ellisons Mutter ist Anwältin. Sie ist oft im Fernsehen.'},
+   {q:'Wohin schleicht Izzy in der Nacht?', o:['In Blaines Zimmer','In die Küche','An den Strand'], p:'S. 143', x:'Izzy duckt sich unter dem gelben Absperrband hindurch.'},
+   {q:'Wo hatte Izzy das Messer versteckt?', o:['In einer Hose von Blaine','Unter Blaines Bett','In Blaines Badezimmer'], p:'S. 143', x:'Das Messer war in der Hosentasche von Blaines Abendanzug.'},
+   {q:'Was stellt Izzy fest?', o:['Das Messer ist weg.','Das Messer ist blutig.','Das Messer ist zerbrochen.'], p:'S. 143', x:'Izzy sucht überall, aber das Messer ist verschwunden.'},
+   {q:'Wer kommt mit einer Taschenlampe ins Zimmer?', o:['Marlowe','Ellison','Officer Young'], p:'S. 144', x:'Izzy erkennt Marlowe an seinen dunklen Locken. Er sucht etwas auf dem Boden.'},
+   {q:'Wo versteckt sich Izzy?', o:['Im Kleiderschrank','Unter dem Bett','Hinter dem Vorhang'], p:'S. 144', x:'Izzy schaut durch den Türspalt des Kleiderschranks.'},
+   {q:'Wer ist Pilar de León?', o:['Eine Detektivin, die die Polizei berät','Eine Ärztin aus Boston','Die Tante von Blaine'], p:'S. 147', x:'Pilar ist Detektivin. Sie hilft der Polizei bei Fällen, die sie interessant findet.'},
+   {q:'Wie sieht Pilar aus?', o:['Klein, schwarze Locken, runde Brille','Groß und dünn, blaue Augen','Blond und in Uniform'], p:'S. 146–147', x:'Pilar ist klein, trägt ein schwarzes Kleid und hat eine silberne Strähne im Haar.'},
+   {q:'Was sagt Pilar über die sechs Jugendlichen?', o:['Fünf von ihnen sind unschuldig.','Alle sind unschuldig.','Alle haben es zusammen getan.'], p:'S. 149', x:'Fünf sind unschuldig. Das heißt: Eine Person war es.'}
+  ],
+  tasks:[
+   {type:'time', id:'z15', title:'Zeitleiste', izzy:'Wann passiert das? Denk an die Uhrzeiten im Kapitel.',
+    q:'Wann spielt Kapitel 15?', o:['In der Nacht nach dem Mord und am nächsten Morgen','Am Abend vor dem Mord','Fünf Wochen vor Kapitel 1'], p:'S. 138–146',
+    kap:'Kapitel 15', label:'Izzys Messer ist weg. Detective Cates und Pilar de León kommen.', when:'Tag 3', t:3},
+   {type:'steps', id:'s15', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Alle warten im Salon und überlegen, wer es war.','Blaines Leiche wird aus dem Haus getragen.','Ellison will seine Kleidung nicht abgeben.','Izzy schleicht nachts in Blaines Zimmer.','Izzy merkt, dass ihr Messer weg ist.','Marlowe kommt und sucht etwas auf dem Boden.','Am Morgen kommen Detective Cates und Pilar de León.']},
+   {type:'summary', id:'w15', title:'Inhaltsangabe schreiben', needs:'s15'},
+   {type:'clues', id:'c15', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hatte das goldene Messer in Blaines Hose versteckt', a:'izzy', p:'S. 143'},
+     {t:'Sucht nachts etwas auf dem Boden in Blaines Zimmer', a:'marlowe', p:'S. 144'},
+     {t:'Will die eigene Kleidung nicht abgeben', a:'ellison', p:'S. 141'},
+     {t:'Hatte zuletzt Streit mit dem besten Freund', a:'fergus', p:'S. 139'},
+     {t:'Weint und will unbedingt nach Hause', a:'chloe', p:'S. 139'},
+     {t:'Bekommt von der Ärztin ein starkes Beruhigungsmittel', a:'kassidy', p:'S. 140–141'}
+    ]},
+   {type:'link', id:'l15', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 15, S. 143', q:'Izzys Messer ist nicht mehr in Blaines Hose.', o:['Kapitel 13: Ellison findet die Tatwaffe nicht.','Kapitel 10: Fergus sitzt am Klavier.','Kapitel 12: Kassidy gerät in eine Strömung.'], x:'In beiden Spuren fehlt ein Messer. Ist es dasselbe?'},
+     {src:'Kapitel 15, S. 144', q:'Marlowe sucht nachts etwas in Blaines Zimmer.', o:['Kapitel 12: Marlowe steht vor Blaines Zimmer, als Izzy herauskommt.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], x:'Marlowe ist zweimal bei Blaines Zimmer. Was sucht er dort?'}
+    ]},
+   {type:'traits', id:'f15', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Sammle Belege für die Figurenmappe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Freut sich heimlich, dass sie jetzt frei ist', a:'innen', p:'S. 139'},
+     {t:'Prüft mit einer Lupe, ob Kassidy noch atmet', a:'verhalten', p:'S. 145'}
+    ]}
+  ]},
+ {id:'a16', title:'Akte 16', sub:'Kapitel 16', pages:'S. 150–162', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Die ersten Verhöre. Hör genau zu.','Menschen lügen selten ganz. Sie lassen etwas weg.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wer erzählt in Kapitel 16?', o:['Izzy in der Ich-Form','Kassidy in der Ich-Form','Ein Er/Sie-Erzähler'], p:'S. 150', x:'Izzy erzählt selbst. Sie ist auch bei Kassidys Verhör dabei.'},
+   {q:'Wer wird zuerst verhört?', o:['Kassidy','Marlowe','Fergus'], p:'S. 150', x:'Detective Cates möchte zuerst mit Kassidy sprechen.'},
+   {q:'Wie kommt Kassidy zu den anderen?', o:['Barfuß im weißen Nachthemd','Im Ballkleid','Im Badeanzug'], p:'S. 150', x:'Kassidy sieht aus wie ein Geist: weißes Nachthemd, zerzaustes Haar, barfuß.'},
+   {q:'Wann ist Kassidy bereit zu reden?', o:['Wenn Izzy mitkommt','Wenn ihr Vater kommt','Wenn sie einen Anwalt bekommt'], p:'S. 151', x:'Kassidy nimmt Izzys Hand. Sie will nicht allein zum Verhör.'},
+   {q:'Seit wann waren Kassidy und Blaine zusammen?', o:['Seit dem ersten Jahr in der Highschool','Seit dem Schulabschlussball','Seit dem letzten Sommer'], p:'S. 154', x:'Sie waren seit dem ersten Highschooljahr ein Paar.'},
+   {q:'Wer war es, glaubt Kassidy?', o:['Jemand, der eingebrochen ist','Chloe','Mr Jimenez'], p:'S. 155', x:'Kassidy glaubt an einen verrückten Einbrecher.'},
+   {q:'Was sagt Izzy über Blaine und Drogen?', o:['Er hat manchmal auf Partys welche genommen.','Er hat nie welche genommen.','Er hat sie in der Schule verkauft.'], p:'S. 157', x:'Izzy sagt, dass Blaine Drogen genommen, aber nicht verkauft hat.'},
+   {q:'Warum ging Izzy mit dem Messer in Blaines Zimmer?', o:['Sie wollte ihr Geheimnis bewahren.','Sie wollte Kassidy rächen.','Es war ein Spiel.'], p:'S. 158', x:'Blaine hatte gedroht, die Wahrheit zu erzählen. Izzy wollte das Geheimnis schützen.'},
+   {q:'Was hat ein Zimmermädchen gehört?', o:['Einen Streit zwischen Blaine und Chloe','Einen Streit zwischen Blaine und Kassidy','Einen Schuss'], p:'S. 159', x:'Das Zimmermädchen hat den Streit in der Bibliothek gehört.'},
+   {q:'Wie findet Izzy es, dass ihre Mutter an der Schule unterrichtet?', o:['Demütigend','Praktisch','Lustig'], p:'S. 160', x:'Izzy fühlt sich den ganzen Tag beobachtet.'},
+   {q:'Wo hat Izzy Blaine angeblich zuletzt gesehen?', o:['Am Strand','Beim Frühstück','Auf der Treppe'], p:'S. 155 und 161', x:'Izzy sagt dasselbe wie Kassidy: am Strand.'},
+   {q:'Wo war der Zimmerschlüssel?', o:['Bei Izzy im Badezimmer','Im Schloss der Zimmertür','Bei Kassidy'], p:'S. 162', x:'Izzy sagt, dass sie den Schlüssel aus Versehen mitgenommen hatte.'}
+  ],
+  tasks:[
+   {type:'time', id:'z16', title:'Zeitleiste', izzy:'Wann finden die ersten Verhöre statt?',
+    q:'Wann spielt Kapitel 16?', o:['Am Tag nach dem Mord','Am Tag vor dem Mord','Zwei Monate vor Kapitel 1'], p:'S. 150',
+    kap:'Kapitel 16', label:'Kassidy und Izzy werden verhört.', when:'Tag 3', t:3.2},
+   {type:'steps', id:'s16', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Fergus sagt, dass jemand eingebrochen sein könnte.','Kassidy kommt im Nachthemd zu den anderen.','Kassidy und Izzy gehen zusammen zum Verhör.','Kassidy erzählt, wie sie Blaine gefunden hat.','Izzy wird allein befragt.','Izzy lügt, wann sie Blaine zuletzt gesehen hat.','Izzy sagt, dass der Schlüssel bei ihr im Bad war.']},
+   {type:'summary', id:'w16', title:'Inhaltsangabe schreiben', needs:'s16'},
+   {type:'verhoer', id:'v16k', title:'Verhörraum: Kassidy', person:'kassidy', izzy:'Tippe eine Frage an. Vergleiche Kassidys Antwort mit dem, was wir schon wissen.',
+    items:[
+     {q:'Wessen Idee war die Woche auf Ashwood Manor?', ans:'Meine. Ich wollte unseren Schulabschluss feiern.', ok:true, p:'S. 23', x:'Die Woche war Kassidys Geschenk zum Schulabschluss.'},
+     {q:'Habt ihr euch gestritten, du und Blaine?', ans:'Nein. Nie wegen etwas Wichtigem.', o:['Kapitel 4: Kassidy vermutet, dass Blaine „wieder eine andere“ hat.','Kapitel 12: Kassidy trägt einen grünen Badeanzug.','Kapitel 2: Kassidy plant die Woche auf der Insel.'], p:'S. 47', x:'Kassidy glaubt schon länger, dass Blaine sie betrügt. Das sagt sie der Polizei nicht.', c:'Sagt im Verhör nicht, dass sie Blaine für untreu hält', cp:'S. 154'},
+     {q:'Wollte jemand Blaine tot sehen?', ans:'Nein. Alle lieben Blaine.', o:['Kapitel 10: Beim Abendessen gibt es einen schlimmen Streit mit Blaine.','Kapitel 11: Blaine füttert Caye mit Apfelmus.','Kapitel 4: Blaine will sein Handy nicht abgeben.'], p:'S. 95–98', x:'Beim Abendessen waren mehrere wütend auf Blaine. Kassidy war dabei.', c:'Behauptet im Verhör, dass alle Blaine lieben', cp:'S. 155'}
+    ]},
+   {type:'verhoer', id:'v16i', title:'Verhörraum: Izzy', person:'izzy', izzy:'Jetzt ist Izzy dran. Du kennst sie gut. Sagt sie die Wahrheit?',
+    items:[
+     {q:'Hat Blaine Kassidy jemals betrogen?', ans:'Keine Ahnung.', o:['Kapitel 12: Izzy belauscht, wie Blaine die Affäre mit Chloe beendet.','Kapitel 6: Izzy tanzt mit Kassidy Charleston.','Kapitel 10: Izzy setzt sich zu Fergus ans Klavier.'], p:'S. 113–114', x:'Izzy weiß von Blaine und Chloe. Sie lügt.', c:'Lügt im Verhör: Sie weiß, dass Blaine Kassidy betrogen hat', cp:'S. 158–159'},
+     {q:'Wann hast du Blaine zuletzt lebend gesehen?', ans:'Am Strand. Genau wie Kassidy.', o:['Kapitel 12: Nach dem Strand fällt Blaine vor Izzy ein Handy aus der Tasche.','Kapitel 12: Izzy sitzt auf der Terrasse und liest.','Kapitel 13: Izzy wartet mit den anderen im Salon.'], p:'S. 114–115', x:'Izzy hat nach dem Strand noch mit Blaine gesprochen. Sie lügt.', c:'Lügt im Verhör: Sie hat Blaine nach dem Strand noch gesehen', cp:'S. 161'},
+     {q:'Was hast du vor der Cocktailstunde gemacht?', ans:'Ich habe gelesen und lange gebadet.', o:['Kapitel 12: Izzy schleicht mit dem Messer in Blaines Zimmer.','Kapitel 10: Izzy redet mit Marlowe in der Bibliothek.','Kapitel 6: Izzy versteckt das Messer unter der Matratze.'], p:'S. 116–117', x:'Das Bad stimmt. Aber Izzy lässt etwas Wichtiges weg.', c:'Verschweigt im Verhör, dass sie in Blaines Zimmer war', cp:'S. 161'},
+     {q:'Wo war der Zimmerschlüssel?', ans:'Bei mir im Badezimmer. Ich hatte ihn aus Versehen mitgenommen.', ok:true, p:'S. 120', x:'Der Schlüssel steckte in Izzys Jacke. Die Jacke lag im Badezimmer.'}
+    ]},
+   {type:'traits', id:'f16', title:'Figurenmappe: Kassidy', person:'kassidy', izzy:'Sammle Belege für die Figurenmappe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat zerzaustes blondes Haar und trägt ein weißes Nachthemd', a:'aussen', p:'S. 150'},
+     {t:'Vertraut Izzy und will nur mit ihr zusammen zum Verhör', a:'bez', p:'S. 151'}
+    ]}
+  ]},
+ {id:'a17', title:'Akte 17', sub:'Kapitel 17', pages:'S. 163–166', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Fünf Wochen vor der Tat. Ein Gespräch zwischen Mutter und Tochter.','Achte auf den Rat am Ende.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 17?', o:['Fünf Wochen vor der Fahrt nach Ashwood Manor','Drei Monate vorher','Am Tag nach dem Mord'], p:'S. 163', x:'Über dem Kapitel steht: „Chloes Haus – Vor fünf Wochen“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Chloe','Aus der Sicht von Chloes Mutter','Aus der Sicht von Blaine'], p:'S. 163', x:'Ein Er/Sie-Erzähler zeigt uns, was Chloe denkt.'},
+   {q:'Woran denkt Chloe den ganzen Abend?', o:['An ihren Ausflug mit Blaine','An ihre Abschlussrede','An ein Lacrosse-Spiel'], p:'S. 163', x:'Chloe war mit Blaine an der Aussichtsplattform und denkt immer wieder daran.'},
+   {q:'Warum arbeitet Chloes Mutter so lange?', o:['Sie prüft Dokumente für die Firma von Kassidys Vater.','Sie eröffnet ein Restaurant.','Sie schreibt ein Buch.'], p:'S. 164', x:'Seit zwei Monaten überprüft sie problematische Dokumente für Warren Logans Firma.'},
+   {q:'Was hat Blaine Chloe für die Woche auf der Insel versprochen?', o:['Dass sie sich zu zweit davonschleichen','Dass Kassidy nicht mitkommt','Dass er ihr dort einen Antrag macht'], p:'S. 164–165', x:'Das Haus ist groß. Blaine will sich dort heimlich mit Chloe treffen.'},
+   {q:'Was sagt Chloe über Nestor?', o:['Sie haben sich getrennt.','Sie sind verlobt.','Er kommt mit auf die Insel.'], p:'S. 165', x:'Chloe und Nestor haben sich nach dem Schulball getrennt.'},
+   {q:'Was behauptet Chloe über Blaine?', o:['Sie seien nur befreundet.','Sie kenne ihn kaum.','Er sei ihr Cousin.'], p:'S. 165', x:'Chloe verschweigt ihrer Mutter die Affäre.'},
+   {q:'Wovor warnt die Mutter Chloe?', o:['Männer verlassen ihre Frau nicht für die Geliebte.','Kassidy ist gefährlich.','Die Insel ist zu weit weg.'], p:'S. 166', x:'Die Mutter ahnt die Wahrheit. Sie sagt, dass es Chloe wehtun wird.'}
+  ],
+  tasks:[
+   {type:'time', id:'z17', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 17?', o:['Fünf Wochen vor Kapitel 1','Zwei Monate vor Kapitel 1','Drei Tage vor Kapitel 1'], p:'S. 163',
+    kap:'Kapitel 17', label:'Chloes Mutter warnt ihre Tochter.', when:'vor 5 Wochen', t:-34},
+   {type:'steps', id:'s17', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Chloe träumt von ihrem Ausflug mit Blaine.','Ihre Mutter kommt spät nach Hause und klagt über die Arbeit.','Chloe hat Angst, dass sie nicht nach Ashwood Manor darf.','Chloe behauptet, dass sie und Blaine nur befreundet sind.','Die Mutter warnt Chloe.']},
+   {type:'summary', id:'w17', title:'Inhaltsangabe schreiben', needs:'s17'},
+   {type:'clues', id:'c17', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Belügt die eigene Mutter über Blaine', a:'chloe', p:'S. 165'},
+     {t:'Verspricht heimliche Treffen auf der Insel', a:'blaine', p:'S. 165'},
+     {t:'Hat einen Vater, dessen Firma problematische Dokumente hat', a:'kassidy', p:'S. 164'}
+    ]},
+   {type:'link', id:'l17', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 17, S. 166', q:'Die Mutter warnt Chloe: Männer verlassen ihre Frau nicht für die Geliebte.', o:['Kapitel 12: Blaine beendet die Affäre mit Chloe.','Kapitel 14: Blaine sitzt am See.','Kapitel 6: Chloe benutzt ein bekanntes Parfüm.'], x:'Die Mutter hatte recht: Blaine bleibt bei Kassidy.'},
+     {src:'Kapitel 17, S. 164', q:'Die Firma von Kassidys Vater hat problematische Dokumente.', o:['Kapitel 2: Kassidys Eltern streiten. Sie sagt: „Nur Drama bei Dads Arbeit.“','Kapitel 6: Kassidy spricht einen Toast.','Kapitel 1: Kassidy lästert über Chloe.'], x:'Beide Spuren zeigen: Bei der Arbeit von Kassidys Vater gibt es Probleme.'}
+    ]},
+   {type:'traits', id:'f17', title:'Figurenmappe: Chloe', person:'chloe', izzy:'Wir legen eine neue Mappe an: Chloe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat schwarzes Haar bis zum Kinn', a:'aussen', p:'S. 15'},
+     {t:'Ihre Eltern leben getrennt', a:'leben', p:'S. 164'},
+     {t:'Schämt sich, wenn ihre Mutter über Jungs spricht', a:'innen', p:'S. 165'},
+     {t:'Verschweigt ihrer Mutter die Affäre', a:'verhalten', p:'S. 165'}
+    ]}
+  ]},
+ {id:'a18', title:'Akte 18', sub:'Kapitel 18', pages:'S. 167–176', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Jemand hört uns heimlich zu.','Und Marlowe West wählt seine Worte sehr genau.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Von wo belauscht Izzy die Ermittler?', o:['Aus dem Geheimgang','Aus einem Kleiderschrank','Vom Garten aus'], p:'S. 167', x:'Izzy öffnet die Geheimtür im Speisesaal und setzt sich an die Wand zur Bibliothek.'},
+   {q:'Warum wollte Pilar diesen Fall?', o:['Sie hat etwas gefunden, das sie für verloren hielt.','Sie kannte Blaine.','Sie braucht Geld.'], p:'S. 168', x:'Pilar sagt, dass das Schicksal sie hierhergeführt hat. Was sie gefunden hat, sagt sie nicht.'},
+   {q:'Warum ist das Personal unverdächtig?', o:['Alle waren zusammen in der Küche.','Alle haben geschlafen.','Niemand war auf der Insel.'], p:'S. 168', x:'Die Hausangestellten haben den ganzen Nachmittag zusammen gekocht.'},
+   {q:'Gibt es Spuren eines Einbruchs?', o:['Nein, keine','Ja, ein kaputtes Fenster','Ja, ein fremdes Boot'], p:'S. 169', x:'Keine Tür und kein Fenster wurde aufgebrochen. Niemand hat ein fremdes Schiff gesehen.'},
+   {q:'Was denkt Pilar über die Person, die Blaine getötet hat?', o:['Sie sah keinen anderen Ausweg.','Sie ist von Natur aus skrupellos.','Sie ist eine Fremde.'], p:'S. 170–171', x:'Pilar glaubt: Jemand fühlte sich zu dieser Tat gezwungen. Sie passt nicht zu seinem Charakter.'},
+   {q:'Was waren Pilar und Detective Cates früher?', o:['Ein Paar','Geschwister','Nachbarn'], p:'S. 171', x:'Izzy hört, dass die beiden früher zusammen waren.'},
+   {q:'Wer war laut Marlowe zehn Minuten allein bei Blaine?', o:['Ellison','Chloe','Fergus'], p:'S. 173', x:'Marlowe sagt: Ellison war mit Blaine allein, während die anderen im Flur waren.'},
+   {q:'Was sagt Marlowe über Blaine?', o:['Er war der bekannteste Dealer der Schule.','Er war sein bester Freund.','Er war schwer krank.'], p:'S. 174', x:'Izzy ist überrascht. Sie wusste nicht, dass Blaine Drogen verkauft hat.'},
+   {q:'Was verrät Marlowe <b>nicht</b>?', o:['Dass er Izzy vor Blaines Zimmer gesehen hat','Dass Kassidy teure Kleidung mag','Dass er in seinem Zimmer gelesen hat'], p:'S. 172–173', x:'Marlowe behält Izzys Geheimnis für sich. Izzy weiß nicht, warum.'},
+   {q:'Wie beschreibt Marlowe Izzy?', o:['Klug, aber stolz','Faul, aber nett','Laut und frech'], p:'S. 175–176', x:'Marlowe findet Izzy sehr schlau und rücksichtsvoll. Aber sie nimmt keine Hilfe an.'}
+  ],
+  tasks:[
+   {type:'time', id:'z18', title:'Zeitleiste', izzy:'Vergleiche mit Kapitel 16: Was ist vorher passiert?',
+    q:'Wann spielt Kapitel 18?', o:['Am Tag nach dem Mord, nach Izzys Verhör','Am Tag nach dem Mord, vor Kassidys Verhör','Am Abend der Ankunft'], p:'S. 167',
+    kap:'Kapitel 18', label:'Izzy belauscht die Ermittler. Marlowe wird verhört.', when:'Tag 3', t:3.4},
+   {type:'steps', id:'s18', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy schleicht in den Geheimgang.','Pilar erklärt Detective Cates, warum sie den Fall wollte.','Detective Cates sagt, dass niemand eingebrochen ist.','Marlowe kommt zum Verhör.','Marlowe sagt, dass Ellison allein bei Blaine war.','Marlowe nennt Blaine einen Drogendealer.','Marlowe beschreibt Izzy.']},
+   {type:'summary', id:'w18', title:'Inhaltsangabe schreiben', needs:'s18'},
+   {type:'verhoer', id:'v18m', title:'Verhörraum: Marlowe', person:'marlowe', izzy:'Marlowe bleibt ganz ruhig. Aber sagt er alles, was er weiß?',
+    items:[
+     {q:'Wie war Blaine?', ans:'Er war immer nett zu mir.', o:['Kapitel 7: Marlowe träumt davon, Blaine ins Gesicht zu schlagen.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 3: Marlowe liest „Anna Karenina“.'], p:'S. 70', x:'Marlowe hat große Wut auf Blaine. Das sagt er der Polizei nicht.', c:'Verschweigt im Verhör seine Wut auf Blaine', cp:'S. 172'},
+     {q:'Hatte Blaine noch andere Freundinnen?', ans:'Ich kenne nur Gerüchte.', o:['Kapitel 6: Marlowe weiß, dass Izzy ein Geheimnis um Blaine hat.','Kapitel 7: Marlowe liest sonntags in der Buchhandlung.','Kapitel 13: Marlowe ruft die Polizei.'], p:'S. 68', x:'Marlowe weiß mehr. Er verrät Izzy nicht.', c:'Schützt Izzy im Verhör und verrät ihr Geheimnis nicht', cp:'S. 172–173'},
+     {q:'War jemand allein in Blaines Zimmer?', ans:'Ellison. Zehn Minuten lang.', o:['Kapitel 15: Marlowe sucht nachts etwas in Blaines Zimmer.','Kapitel 10: Marlowe liest in der Bibliothek.','Kapitel 14: Marlowe geht mit seinem Vater zur Regatta.'], p:'S. 144', x:'Marlowe war in der Nacht selbst allein in Blaines Zimmer. Das lässt er weg.', c:'Verschweigt im Verhör, dass er nachts in Blaines Zimmer war', cp:'S. 173'},
+     {q:'Warum wurde Blaine ermordet?', ans:'Wahrscheinlich wegen Drogen. Er war der bekannteste Dealer der Schule.', ok:true, p:'S. 132', x:'In Kapitel 14 verkauft Blaine Tabletten an jüngere Schüler. Ob das der Grund für den Mord ist, wissen wir nicht.'}
+    ]},
+   {type:'link', id:'l18', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 18, S. 168', q:'Pilar hat in diesem Fall etwas gefunden, das sie für verloren hielt.', o:['Kapitel 15: Pilar sieht Izzy länger an als die anderen.','Kapitel 15: Pilar trägt ein schwarzes Kleid.','Kapitel 16: Pilar trinkt Tee mit viel Zucker.'], x:'Pilar interessiert sich besonders für Izzy. Warum? Das wissen wir noch nicht.'}
+    ]},
+   {type:'traits', id:'f18', title:'Figurenmappe: Marlowe', person:'marlowe', izzy:'Wir legen eine neue Mappe an: Marlowe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat dunkle Locken', a:'aussen', p:'S. 30'},
+     {t:'Seine Familie ist sehr reich', a:'leben', p:'S. 170'},
+     {t:'Fragt sich, ob er die Schule zu ernst nimmt', a:'innen', p:'S. 174'},
+     {t:'Verrät der Polizei nicht, was er über Izzy weiß', a:'verhalten', p:'S. 172–173'}
+    ]}
+  ]},
+ {id:'a19', title:'Akte 19', sub:'Kapitel 19', pages:'S. 177–183', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Ein Mittagessen mit Folgen. Ellison sagt endlich, was er will.','Aber zu welchem Preis?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 19?', o:['Am Tag nach der Regatta','Am Tag vor dem Schulabschlussball','Am Tag nach dem Mord'], p:'S. 177–178', x:'Das Kapitel spielt vor drei Monaten. Die Mutter fragt, was gestern bei der Regatta passiert ist.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Ellison','Aus der Sicht von Ellisons Mutter','Aus der Sicht von Blaine'], p:'S. 177', x:'Ein Er/Sie-Erzähler zeigt uns, was Ellison denkt und fühlt.'},
+   {q:'Woher kennt der Mann im Restaurant Ellisons Mutter?', o:['Aus dem Fernsehen','Aus der Schule','Vom Rudern'], p:'S. 177', x:'Der Mann sagt, dass er ihre Sendung liebt.'},
+   {q:'Was ist Ellisons Mutter noch für ihn?', o:['Seine Agentin','Seine Trainerin','Seine Lehrerin'], p:'S. 178', x:'Sie kümmert sich um seine Karriere. Deshalb enttäuscht er sie immer zweimal: als Sohn und als Klient.'},
+   {q:'Worüber streiten die beiden zuerst?', o:['Über den Trainer für den Sommer','Über seine Schulnoten','Über Fergus'], p:'S. 178–179', x:'Die Mutter hat Brandon Moore ausgesucht. Ellison will einen anderen Trainer.'},
+   {q:'Was fordert Ellison plötzlich?', o:['Eine neue Agentin','Mehr Geld','Eine Pause vom Rudern'], p:'S. 180', x:'Ellison will nicht mehr, dass seine Mutter seine Karriere leitet.'},
+   {q:'Wer könnte Ellison in Zukunft vertreten?', o:['Blaines Vater','Kassidys Vater','Marlowes Vater'], p:'S. 181', x:'Mr Gilbert vertritt schon andere Sportler. Ellison hat im Country Club mit ihm gesprochen.'},
+   {q:'Was hat die Mutter früher für Ellison verhindert?', o:['Einen Eintrag in seiner Schulakte','Einen Umzug in eine andere Stadt','Eine Verletzung beim Rudern'], p:'S. 181', x:'Sie hat dafür gesorgt, dass die Sache mit Mr Benson nicht in der Schulakte steht.'},
+   {q:'Was verspricht sich Ellison am Ende?', o:['Nicht mehr die Beherrschung zu verlieren','Nie wieder zu rudern','Nie wieder mit Blaine zu reden'], p:'S. 183', x:'Ellison ist aber nicht sicher, ob er dieses Versprechen halten kann.'}
+  ],
+  tasks:[
+   {type:'time', id:'z19', title:'Zeitleiste', izzy:'Denk an Kapitel 14. Was ist am Tag vorher passiert?',
+    q:'Wann spielt Kapitel 19?', o:['Vor drei Monaten, am Tag nach der Regatta','Vor drei Monaten, am Tag vor der Regatta','Vor zwei Monaten, am Tag nach dem Ball'], p:'S. 177–178',
+    kap:'Kapitel 19', label:'Ellison will, dass seine Mutter nicht mehr seine Agentin ist.', when:'vor 3 Monaten', t:-87},
+   {type:'steps', id:'s19', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Ellison und seine Mutter treffen sich im Restaurant.','Ein Mann erkennt die Mutter aus dem Fernsehen.','Die Mutter fragt nach dem Fehler bei der Regatta.','Die Mutter sagt, dass sie einen Trainer ausgesucht hat.','Ellison sagt, dass er eine neue Agentin will.','Ellison erzählt von Blaines Vater.','Ellison schämt sich und will sich in Zukunft beherrschen.']},
+   {type:'summary', id:'w19', title:'Inhaltsangabe schreiben', needs:'s19'},
+   {type:'clues', id:'c19', title:'Indizien sichern', izzy:'Ordne jede Beobachtung der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Ist nicht sicher, die eigene Wut beherrschen zu können', a:'ellison', p:'S. 183'},
+     {t:'Möchte, dass Blaines Vater sein Agent wird', a:'ellison', p:'S. 181–182'}
+    ]},
+   {type:'link', id:'l19', title:'Spuren verbinden', izzy:'Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 19, S. 181', q:'Ellisons Mutter hat einen Eintrag in der Schulakte verhindert.', o:['Kapitel 10: Blaines Gerücht über Mr Benson brachte Ellison zur Polizei.','Kapitel 3: Ellison schaut durch ein Fernglas.','Kapitel 1: Ellison trainiert für Olympia.'], x:'In beiden Spuren geht es um den Tod von Mr Benson.'},
+     {src:'Kapitel 19, S. 183', q:'Ellison verspricht sich: Ab jetzt will er sich beherrschen.', o:['Kapitel 10: Ellison schlägt beim Streit mit der Faust auf den Tisch.','Kapitel 11: Ellison macht das Haus für die Afterparty fertig.','Kapitel 13: Ellison trägt Kassidy in ihr Zimmer.'], x:'Drei Monate später wird Ellison wieder sehr wütend. Sein Versprechen hält er nicht.'}
+    ]},
+   {type:'traits', id:'f19', title:'Figurenmappe: Ellison', person:'ellison', izzy:'Wir legen eine neue Mappe an: Ellison. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Ist fast zwei Meter groß', a:'aussen', p:'S. 136'},
+     {t:'Seine Mutter ist Anwältin und hat eine eigene Sendung', a:'leben', p:'S. 177–181'},
+     {t:'Hat schlimme Schuldgefühle', a:'innen', p:'S. 183'},
+     {t:'Fühlt sich von seiner Mutter wie ein Bankkonto behandelt', a:'bez', p:'S. 182'}
+    ]}
   ]}
 ];
-
 
 const MERK_INHALT = {title:'Merkkasten: Inhaltsangabe', items:[
     'Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.',
