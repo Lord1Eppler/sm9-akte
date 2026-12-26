@@ -367,8 +367,7 @@ const LEVELS = {
     {q:'Richtig oder falsch? Fergus war Blaines bester Freund.', o:['Richtig','Falsch'], x:'Richtig. Sie kannten sich sehr lange.'},
     {q:'Richtig oder falsch? Blaine wollte Kassidy heiraten.', o:['Falsch','Richtig'], x:'Falsch. Er wollte mit ihr Schluss machen.'},
     {q:'Richtig oder falsch? Izzy hört heimlich zu.', o:['Richtig','Falsch'], x:'Richtig. Sie sitzt im geheimen Gang.'},
-    {q:'Seit wann kennt Fergus Blaine? Schau auf Seite 187 nach.', o:['seit der ersten Klasse','seit der fünften Klasse','seit einem Jahr'], x:'Sie kennen sich seit der ersten Klasse.'},
-    {q:'Was wollten Fergus und Blaine als Kinder kaufen? Schau auf Seite 187 nach.', o:['Zigaretten','Eis','ein Fahrrad'], x:'Sie wollten Zigaretten kaufen. Danach war ihnen schlecht.'}
+    {q:'Seit wann kennt Fergus Blaine? Schau auf Seite 187 nach.', o:['seit der ersten Klasse','seit der fünften Klasse','seit einem Jahr'], x:'Sie kennen sich seit der ersten Klasse.'}
    ]}
  },
  a21:{
