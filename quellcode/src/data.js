@@ -1020,6 +1020,42 @@ const AKTEN = [
   ]}
 ];
 
+// Worterklärungen: Das Wort wird im Text unterstrichen, Antippen öffnet die Erklärung.
+const GLOSSAR = {
+ affaere:{w:'Affäre', re:/Affären?/, text:['Eine <b>Affäre</b> ist eine heimliche Liebesbeziehung.','Oft hat eine der beiden Personen schon eine feste Partnerin oder einen festen Partner.']},
+ motiv:{w:'Motiv', re:/Motiv(?:en|e|s)?(?![a-zäöüß])/, text:['Ein <b>Motiv</b> ist der Grund, warum jemand eine Tat begeht.','<b>Beispiel:</b> Tim hat den Kuchen genommen, weil er Hunger hatte. Hunger ist sein Motiv.']},
+ prolog:{w:"Prolog", re:/[A-Za-zÄÖÜäöüß]*Prolog[A-Za-zÄÖÜäöüß]*/, text:["Der <b>Prolog</b> ist ein kurzes Stück vor dem ersten Kapitel."]},
+ yacht:{w:"Yacht", re:/[A-Za-zÄÖÜäöüß]*Yacht[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Yacht</b> ist ein großes, teures Schiff für Ausflüge."]},
+ apartment:{w:"Apartmenthaus", re:/[A-Za-zÄÖÜäöüß]*Apartmenthaus[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Apartmenthaus</b> ist ein großes Haus mit vielen Wohnungen."]},
+ stipendium:{w:"Stipendium", re:/[A-Za-zÄÖÜäöüß]*Stipendi[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Stipendium</b> ist Geld für die Ausbildung. Man bekommt es zum Beispiel für sehr gute Noten."]},
+ verbittert:{w:"verbittert", re:/[A-Za-zÄÖÜäöüß]*[Vv]erbittert[A-Za-zÄÖÜäöüß]*/, text:["<b>Verbittert</b> heißt: enttäuscht und wütend, oft schon lange."]},
+ lacrosse:{w:"Lacrosse", re:/[A-Za-zÄÖÜäöüß]*Lacrosse[A-Za-zÄÖÜäöüß]*/, text:["<b>Lacrosse</b> ist ein Ballsport aus Nordamerika. Man fängt und wirft den Ball mit einem Schläger, der ein Netz hat."]},
+ ampulle:{w:"Ampulle", re:/[A-Za-zÄÖÜäöüß]*Ampulle[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Ampulle</b> ist ein kleines Glasröhrchen. Darin ist oft Medizin."]},
+ piesacken:{w:"piesacken", re:/[A-Za-zÄÖÜäöüß]*piesack[A-Za-zÄÖÜäöüß]*/, text:["<b>Piesacken</b> heißt: jemanden immer wieder ärgern."]},
+ prohibition:{w:"Prohibition", re:/[A-Za-zÄÖÜäöüß]*Prohibition[A-Za-zÄÖÜäöüß]*/, text:["Die <b>Prohibition</b> war eine Zeit in den USA (1920 bis 1933). Damals war Alkohol verboten."]},
+ untreue:{w:"Untreue", re:/[A-Za-zÄÖÜäöüß]*[Uu]ntreu[A-Za-zÄÖÜäöüß]*/, text:["<b>Untreu</b> ist jemand, der seine Partnerin oder seinen Partner betrügt."]},
+ salon:{w:"Salon", re:/[A-Za-zÄÖÜäöüß]*Salon[A-Za-zÄÖÜäöüß]*/, text:["Der <b>Salon</b> ist ein großes, schönes Wohnzimmer. Hier trifft man sich mit Gästen."]},
+ cocktail:{w:"Cocktailstunde", re:/[A-Za-zÄÖÜäöüß]*Cocktailstunde[A-Za-zÄÖÜäöüß]*/, text:["Die <b>Cocktailstunde</b> ist die Zeit vor dem Abendessen. Man trifft sich schick angezogen und trinkt etwas."]},
+ charleston:{w:"Charleston", re:/[A-Za-zÄÖÜäöüß]*Charleston[A-Za-zÄÖÜäöüß]*/, text:["Der <b>Charleston</b> ist ein schneller Tanz aus den 1920er-Jahren."]},
+ muttermal:{w:"Muttermal", re:/[A-Za-zÄÖÜäöüß]*Muttermal[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Muttermal</b> ist ein dunkler Fleck auf der Haut. Viele Menschen haben ihn von Geburt an."]},
+ geruecht:{w:"Gerücht", re:/[A-Za-zÄÖÜäöüß]*Gerücht[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Gerücht</b> ist etwas, das viele weitererzählen. Niemand weiß genau, ob es stimmt."]},
+ ueberdosis:{w:"Überdosis", re:/[A-Za-zÄÖÜäöüß]*Überdosis[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Überdosis</b> ist eine zu große Menge Drogen oder Medikamente. Daran kann man sterben."]},
+ joint:{w:"Joint", re:/[A-Za-zÄÖÜäöüß]*Joint[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Joint</b> ist eine selbst gedrehte Zigarette mit Cannabis."]},
+ abgeschoben:{w:"abgeschoben", re:/[A-Za-zÄÖÜäöüß]*abgeschoben[A-Za-zÄÖÜäöüß]*/, text:["<b>Abgeschoben</b> heißt: Eine Person muss das Land verlassen, weil der Staat es bestimmt."]},
+ ansteck:{w:"Anstecksträußchen", re:/[A-Za-zÄÖÜäöüß]*Anstecksträußchen[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Anstecksträußchen</b> sind kleine Blumen für einen Ball. Man trägt sie an der Kleidung oder am Handgelenk."]},
+ stroemung:{w:"Strömung", re:/[A-Za-zÄÖÜäöüß]*Strömung[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Strömung</b> ist Wasser, das sich stark in eine Richtung bewegt. Sie kann Menschen wegziehen."]},
+ gkrankheit:{w:"Geschlechtskrankheit", re:/[A-Za-zÄÖÜäöüß]*Geschlechtskrankheit[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Geschlechtskrankheit</b> ist eine Krankheit, die man beim Sex bekommen kann."]},
+ blossstellen:{w:"bloßstellen", re:/bloß(?=[ .,!?]|$)/, text:["Jemanden <b>bloßstellen</b> heißt: vor anderen etwas Peinliches über die Person sagen."]},
+ regatta:{w:"Regatta", re:/[A-Za-zÄÖÜäöüß]*[Rr]egatta[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Regatta</b> ist ein Wettrennen mit Booten."]},
+ tatwaffe:{w:"Tatwaffe", re:/[A-Za-zÄÖÜäöüß]*Tatwaffe[A-Za-zÄÖÜäöüß]*/, text:["Die <b>Tatwaffe</b> ist der Gegenstand, mit dem jemand verletzt oder getötet wurde."]},
+ durchsuchung:{w:"Durchsuchungsbefehl", re:/[A-Za-zÄÖÜäöüß]*Durchsuchungsbefehl[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Durchsuchungsbefehl</b> ist eine Erlaubnis von einem Gericht. Damit darf die Polizei Räume und Sachen durchsuchen."]},
+ beruhigung:{w:"Beruhigungsmittel", re:/[A-Za-zÄÖÜäöüß]*Beruhigungsmittel[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Beruhigungsmittel</b> ist ein Medikament. Es macht ruhig und müde."]},
+ verhoer:{w:"Verhör", re:/[A-Za-zÄÖÜäöüß]*[Vv]erhör[A-Za-zÄÖÜäöüß]*/, text:["Bei einem <b>Verhör</b> stellt die Polizei einer Person viele Fragen zu einem Fall."]},
+ demuetigend:{w:"demütigend", re:/[A-Za-zÄÖÜäöüß]*[Dd]emütigend[A-Za-zÄÖÜäöüß]*/, text:["<b>Demütigend</b> heißt: Man fühlt sich vor anderen klein und schämt sich."]},
+ skrupellos:{w:"skrupellos", re:/[A-Za-zÄÖÜäöüß]*skrupellos[A-Za-zÄÖÜäöüß]*/, text:["<b>Skrupellos</b> ist jemand, der anderen schadet und kein schlechtes Gewissen hat."]},
+ dealer:{w:"Dealer", re:/[A-Za-zÄÖÜäöüß]*[Dd]ealer[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Dealer</b> verkauft Drogen. Das ist verboten."]},
+ agent:{w:"Agentin, Agent", re:/[A-Za-zÄÖÜäöüß]*Agent[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Agentin</b> oder ein <b>Agent</b> hilft Sportlern oder Künstlern bei der Karriere, zum Beispiel bei Verträgen und Geld."]}
+};
 const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
     'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',
     '<b>Beispiel:</b> Der Kuchen ist weg. Tim hat Krümel am Pullover. <em>Die Krümel sind ein Indiz.</em>',

@@ -129,7 +129,28 @@ function render(){
   else if(v==='verdacht') h=viewVerdachtRoom();
   else if(v==='verhoer') h=viewVerhoerRoom();
   app().innerHTML = h + (T.modal||'');
+  addGloss(v);
   window.scrollTo(0,0);
+}
+// Unterstreicht Glossarwörter (einmal pro Kasten). In antippbaren Karten und Antworten geht das nicht,
+// weil ein Tipp dort die Karte auswählt. Dann steht das Wort unten in der Zeile „Worterklärung“.
+function addGloss(v){
+  if(['login','intro','howto','hub','akte'].includes(v)) return;
+  const root=app(), rest=[];
+  Object.keys(GLOSSAR).forEach(k=>{
+    const g=GLOSSAR[k], seen=new Set(); let linked=false, found=false, n;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), hits=[];
+    while((n=w.nextNode())) if(g.re.test(n.nodeValue)) hits.push(n);
+    hits.forEach(n=>{
+      found=true; const p=n.parentElement;
+      if(p.closest('button,a,summary,svg,h1,h2,h3,.modal')) return;
+      const box=p.closest('.tile,.card,.clue,.fb,.merk,.izzy,.panel')||root; if(seen.has(box)) return; seen.add(box);
+      const m=n.nodeValue.match(g.re), t=n.splitText(m.index); t.splitText(m[0].length);
+      const b=document.createElement('button'); b.type='button'; b.className='gloss'; b.dataset.act='gloss'; b.dataset.arg=k; b.textContent=m[0]; t.replaceWith(b); linked=true;
+    });
+    if(found&&!linked) rest.push(k);
+  });
+  if(rest.length){ const d=document.createElement('p'); d.className='glossrow'; d.innerHTML='Worterklärung: '+rest.map(k=>`<button type="button" class="gloss" data-act="gloss" data-arg="${k}">${GLOSSAR[k].w}</button>`).join(' · '); root.appendChild(d); }
 }
 
 function viewLogin(){
@@ -545,6 +566,10 @@ const ACT = {
     save(); render();
   },
   linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  gloss(k){ ACT.glossClose(); const g=GLOSSAR[k], d=document.createElement('div'); d.className='modal'; d.id='gloss'; d.dataset.act='glossBg';
+    d.innerHTML=`<div class="panel" role="dialog" aria-label="Worterklärung"><h3 style="color:var(--info)">${g.w}</h3>${g.text.map(x=>`<p>${x}</p>`).join('')}<div class="row"><button class="btn small" data-act="glossClose">Schließen</button>${level()==='av'?uebersetzen(g.text):''}</div></div>`; document.body.appendChild(d); },
+  glossClose(){ const d=document.getElementById('gloss'); if(d) d.remove(); },
+  glossBg(){ ACT.glossClose(); },
   indizOk(){ S.seenIndiz=true; save(); render(); },
   traitMerkOk(k){ T.traitMerk=k; render(); },
   tipMerk(k){ T.modal=`<div class="modal"><div class="panel">${k==='indiz'?merkIndiz():merkBox(k==='inhalt'?MERK_INHALT:k==='char2'?MERK_CHARAKTER2:MERK_CHARAKTER1)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
@@ -610,6 +635,7 @@ const ACT = {
 
 document.addEventListener('click', e=>{
   const el=e.target.closest('[data-act]'); if(!el || el.disabled) return;
+  if(el.id==='gloss' && (e.target!==el || e.target.closest('a'))) return;
   const fn=ACT[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset.arg||''); }
 });
 document.addEventListener('submit', e=>{
