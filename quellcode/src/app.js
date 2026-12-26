@@ -32,7 +32,7 @@ function quizItems(a){
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -194,7 +194,7 @@ function viewAkte(aid){
   tasksFor(aid).forEach((t,i)=>{
     const ts=TS(aid,t.id);
     const locked = (!a.noQuiz && !st.quiz.done) || (t.needs && !PV() && !TS(aid,t.needs).done);
-    const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
+    const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : (TK(aid,t.needs)||{}).store==='none' ? 'Gesperrt – erst die Aussagen zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+`<div class="grid">${tiles}</div>`;
@@ -305,7 +305,7 @@ function viewVerhoerRoom(){
   const ps=Object.keys(S.verhoer);
   return topBar()+back('hub','Alle Akten')+`<h1>Verhörraum</h1><p class="muted">Hier findest du alle Protokolle.</p>${ps.map(p=>`<div class="panel"><h2 style="display:flex;align-items:center;gap:10px"><span style="width:48px;height:48px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h2>${protokoll(S.verhoer[p])}</div>`).join('')}`;
 }
-function protokoll(list){ return list.map(x=>`<div class="card" style="margin-bottom:10px;border-color:${x.ok?'#2d6b4a':'#6b4a2a'}"><b>${x.q}</b><br>„${x.ans}“<br><span style="color:${x.ok?'var(--ok)':'var(--acc)'}">${x.ok?'✓ Passt:':'! Stimmt nicht:'}</span> ${x.x} <span class="muted">(${x.p})</span></div>`).join(''); }
+function protokoll(list){ return list.map(x=>`<div class="card" style="margin-bottom:10px;border-color:${x.ok?'#2d6b4a':x.offen?'var(--info)':'#6b4a2a'}"><b>${x.q}</b><br>„${x.ans}“<br><span style="color:${x.ok?'var(--ok)':x.offen?'var(--info)':'var(--acc)'}">${x.ok?'✓ Passt:':x.offen?'? Noch offen:':x.weg?'! Verschweigt etwas:':'! Stimmt nicht:'}</span> ${x.x} <span class="muted">(${x.p})</span></div>`).join(''); }
 function viewVerhoer(aid,t){
   const ts=TS(aid,t.id), name=PERSONS[t.person].name; if(!ts.got) ts.got=[];
   if(T.vFor!==aid+t.id){ T.vFor=aid+t.id; T.vq=null; }
@@ -314,7 +314,7 @@ function viewVerhoer(aid,t){
   if(T.vq==null){
     const prot=ts.got.length?`<h3>Protokoll</h3>${protokoll(ts.got.map(i=>t.items[i]))}`:'';
     if(done){
-      const faz=t.easy?`<p>Schreibe zwei Sätze auf dein Verhör-Blatt.</p>`:`<p>Schreibe zwei bis drei Sätze auf dein Verhör-Blatt: Was verschweigt ${name}? Warum könnte ${t.person==='marlowe'?'er':'sie'} das tun?</p>`;
+      const faz=t.easy?`<p>Schreibe zwei Sätze auf dein Verhör-Blatt.</p>`:`<p>Schreibe zwei bis drei Sätze auf dein Verhör-Blatt: Was verschweigt ${name}? Warum könnte ${['marlowe','fergus','ellison'].includes(t.person)?'er':'sie'} das tun?</p>`;
       return `<div class="fb ok">Das Verhör ist beendet. Du findest das Protokoll jederzeit im Verhörraum.</div>${prot}<div class="panel"><h3>Dein Fazit</h3>${faz}${t.starts?t.starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join(''):''}<p class="muted">Lege das Blatt danach in deine Mappe.</p></div>${ts.done?`<div class="fb ok">Erledigt.</div>`:`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">Fazit fertig</button>`}`;
     }
     const open=t.items.map((x,i)=>i).filter(i=>!ts.got.includes(i));
@@ -324,9 +324,9 @@ function viewVerhoer(aid,t){
   const say=face(`<p class="muted" style="margin:4px 0">${x.q}</p><p class="q" style="margin:0">„${x.ans}“</p>`);
   const tip=T.vStep==='end'?'':helpBtn(`opt:${aid}:vh:${t.id}`);
   const note=T.helpNote&&T.vStep!=='end'?helpNoteBox():'';
-  if(T.vStep==='judge') return tip+say+`<p class="q">${t.easy?'Stimmt das?':'Was denkst du?'}${t.showP||t.easy?` <span class="muted">(${x.p})</span>`:''}</p><div class="opts"><button class="opt" data-act="vJudge" data-arg="${arg}:1">${t.easy?'Das stimmt.':'Das passt zu dem, was wir wissen.'}</button><button class="opt" data-act="vJudge" data-arg="${arg}:0">${t.easy?'Das stimmt nicht.':'Hier stimmt etwas nicht.'}</button></div>${T.vFb||''}${note}`;
-  if(T.vStep==='beleg') return tip+say+`<div class="fb ok"><b>Gut aufgepasst.</b> Hier stimmt etwas nicht.</div><p class="q">Welche Spur zeigt das?</p><div class="opts">${T.vorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.vwrong.includes(k)?'wrong':''}" ${T.vwrong.includes(k)?'disabled':`data-act="vBeleg" data-arg="${arg}:${k}"`}>${x.o[k]}</button>`).join('')}</div>${T.vwrong.length?'<div class="fb no"><b>Passt nicht.</b> Diese Spur hat nichts mit der Antwort zu tun.</div>':''}${note}`;
-  return say+`<div class="fb ok"><b>${x.ok?'Das passt.':(t.easy?'Das stimmt nicht.':'Widerspruch gefunden.')}</b> ${x.x} <span class="muted">(${x.p})</span></div><button class="btn" data-act="vNext">${done?'Zum Protokoll':'Nächste Frage'}</button>`;
+  if(T.vStep==='judge') return tip+say+`<p class="q">${t.easy?'Stimmt das?':'Was denkst du?'}${t.showP||t.easy?` <span class="muted">(${x.p})</span>`:''}</p><div class="opts"><button class="opt" data-act="vJudge" data-arg="${arg}:1">${t.easy?'Das stimmt.':'Das passt zu dem, was wir wissen.'}</button><button class="opt" data-act="vJudge" data-arg="${arg}:0">${t.easy?'Das stimmt nicht.':t.drei?'Hier stimmt etwas nicht oder es fehlt etwas.':'Hier stimmt etwas nicht.'}</button>${t.drei&&!t.easy?`<button class="opt" data-act="vJudge" data-arg="${arg}:2">Das können wir noch nicht prüfen.</button>`:''}</div>${T.vFb||''}${note}`;
+  if(T.vStep==='beleg') return tip+say+`<div class="fb ok"><b>Gut aufgepasst.</b> ${x.weg?'Hier wird etwas verschwiegen.':'Hier stimmt etwas nicht.'}</div><p class="q">Welche Spur zeigt das?</p><div class="opts">${T.vorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.vwrong.includes(k)?'wrong':''}" ${T.vwrong.includes(k)?'disabled':`data-act="vBeleg" data-arg="${arg}:${k}"`}>${x.o[k]}</button>`).join('')}</div>${T.vwrong.length?'<div class="fb no"><b>Passt nicht.</b> Diese Spur hat nichts mit der Antwort zu tun.</div>':''}${note}`;
+  return say+`<div class="fb ok"><b>${x.ok?'Das passt.':x.offen?'Noch offen.':x.weg?'Hier wird etwas verschwiegen.':(t.easy?'Das stimmt nicht.':'Widerspruch gefunden.')}</b> ${x.x} <span class="muted">(${x.p})</span></div><button class="btn" data-act="vNext">${done?'Zum Protokoll':'Nächste Frage'}</button>`;
 }
 function suspectCards(persons){
   const sel=S.verdacht&&S.verdacht.p;
@@ -340,10 +340,12 @@ function suspectCards(persons){
 function viewVerdacht(aid,t){
   const ts=TS(aid,t.id), L=level(), av=L==='av', starts=((LEVELS[aid]||{})[av?'av':'f']||{}).vstarts, sel=S.verdacht&&S.verdacht.p, cards=suspectCards(t.persons);
   if(!ts.checks) ts.checks=[];
-  const tasks=av?['Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.']:['<b>Wen verdächtigst du?</b> Nenne die Person und ihr Motiv.',`<b>Welche Belege hast du?</b> Nenne ${L==='foerder'?'zwei':'drei'} Textstellen mit Seitenzahl.`,'<b>Wer ist das „Ich“ im Prolog?</b> Lies S. 7–8 noch einmal. Schreibe deine Vermutung und begründe sie.'];
-  const checks=av?['Ich habe eine Person ausgewählt','Ich habe zwei Sätze geschrieben']:['Eine Person und ihr Motiv genannt',`${L==='foerder'?'Zwei':'Drei'} Belege mit Seitenzahl`,'Vermutung zum „Ich“ im Prolog begründet'];
+  let tasks=av?['Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.']:['<b>Wen verdächtigst du?</b> Nenne die Person und ihr Motiv.',`<b>Welche Belege hast du?</b> Nenne ${L==='foerder'?'zwei':'drei'} Textstellen mit Seitenzahl.`,'<b>Wer ist das „Ich“ im Prolog?</b> Lies S. 7–8 noch einmal. Schreibe deine Vermutung und begründe sie.'];
+  if(t.aufg&&!av) tasks=t.aufg;
+  let checks=av?['Ich habe eine Person ausgewählt','Ich habe zwei Sätze geschrieben']:['Eine Person und ihr Motiv genannt',`${L==='foerder'?'Zwei':'Drei'} Belege mit Seitenzahl`,'Vermutung zum „Ich“ im Prolog begründet'];
+  if(t.hak&&!av) checks=t.hak;
   return izzy(t.izzy)+`<div class="grid" style="margin-bottom:16px">${cards}</div>
-  <div class="panel"><h3>Schreibe deine Vermutung auf</h3>${av?'':'<p>Nimm dir ein Blatt. Danach kommt es in deine Mappe.</p>'}<ul style="padding-left:22px">${tasks.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul>${starts&&L!=='regel'?`<h3>Satzanfänge</h3>${starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join('')}`:''}</div>
+  <div class="panel"><h3>${t.head||'Schreibe deine Vermutung auf'}</h3>${av?'':'<p>Nimm dir ein Blatt. Danach kommt es in deine Mappe.</p>'}<ul style="padding-left:22px">${tasks.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul>${starts&&L!=='regel'?`<h3>Satzanfänge</h3>${starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join('')}`:''}</div>
   <div class="panel"><h3>Checkliste</h3>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Gespeichert. Lege das Blatt in deine Mappe. Unter „Mein Verdacht“ kannst du deine Meinung jederzeit ändern.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${sel&&ts.checks.length===checks.length?'':'disabled'}>Vermutung fertig</button>`}`;
 }
@@ -531,13 +533,13 @@ const ACT = {
     const clean=log.filter((x,i)=>!i||x.p!==log[i-1].p);
     S.verdacht={p,at:new Date().toISOString(),log:clean}; save(); render(); window.scrollTo(0,y); },
   vAsk(i){ T.vq=+i; T.vStep='judge'; T.vFb=''; T.helpNote=''; T.hide=[]; T.vorder=[0]; T.vwrong=[]; render(); },
-  vJudge(arg){ const [aid,tid,j]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], yes=j==='1';
-    if(yes===!!x.ok){ T.helpNote=''; if(x.ok||t.easy) ACT.vSave(aid,tid); else { T.vStep='beleg'; T.vorder=shuffle(x.o.map((_,k)=>k)); T.vwrong=[]; T.hide=[]; } }
+  vJudge(arg){ const [aid,tid,j]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], soll=x.offen?'2':x.ok?'1':'0';
+    if(j===soll){ T.helpNote=''; if(x.ok||x.offen||t.easy) ACT.vSave(aid,tid); else { T.vStep='beleg'; T.vorder=shuffle(x.o.map((_,k)=>k)); T.vwrong=[]; T.hide=[]; } }
     else { ts.fails++; T.vFb=`<div class="fb no"><b>Noch nicht.</b> Lies ${x.p} noch einmal und vergleiche.</div>`; }
     save(); render(); },
   vBeleg(arg){ const [aid,tid,k]=arg.split(':'); if(+k===0) ACT.vSave(aid,tid); else { T.vwrong.push(+k); TS(aid,tid).fails++; } save(); render(); },
   vSave(aid,tid){ const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], p=t.person; T.vStep='end'; if(ts.got.includes(T.vq)) return; ts.got.push(T.vq);
-    (S.verhoer[p]=S.verhoer[p]||[]).push({q:x.q,ans:x.ans,ok:!!x.ok,x:x.x,p:x.p,a:A(aid).title}); if(x.c) (S.clues[p]=S.clues[p]||[]).push({t:x.c,a:A(aid).title,p:x.cp}); },
+    (S.verhoer[p]=S.verhoer[p]||[]).push({q:x.q,ans:x.ans,ok:!!x.ok,offen:!!x.offen,weg:!!x.weg,x:x.x,p:x.p,a:A(aid).title}); if(x.c) (S.clues[p]=S.clues[p]||[]).push({t:x.c,a:A(aid).title,p:x.cp}); },
   vNext(){ T.vq=null; render(); },
   pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){

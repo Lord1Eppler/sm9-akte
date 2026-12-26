@@ -1017,6 +1017,209 @@ const AKTEN = [
      {t:'Hat schlimme Schuldgefühle', a:'innen', p:'S. 183'},
      {t:'Fühlt sich von seiner Mutter wie ein Bankkonto behandelt', a:'bez', p:'S. 182'}
     ]}
+  ]},
+ {id:'a20', title:'Akte 20', sub:'Kapitel 20', pages:'S. 184–189', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Fergus Barnes ist nervös. Er war Blaines bester Freund.','Glaub nicht alles sofort. Manche Aussagen können wir noch gar nicht prüfen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Warum ist Fergus laut seiner Aussage mitgekommen?', o:['Blaine hat ihn darum angefleht.','Er ist Kassidys bester Freund.','Er wollte Urlaub machen.'], p:'S. 184', x:'Fergus sagt, dass Blaine Unterstützung brauchte.'},
+   {q:'Was hatte Blaine laut Fergus vor?', o:['Mit Kassidy Schluss machen','Sich mit Kassidy verloben','Früher abreisen'], p:'S. 184–185', x:'Blaine wollte damit bis zum Ende der Woche warten.'},
+   {q:'Was vermutet Fergus?', o:['Blaine hatte noch eine zweite Affäre.','Blaine war krank.','Blaine hatte Schulden.'], p:'S. 185', x:'Von Chloe wusste Fergus. Er glaubt aber, dass es noch ein anderes Mädchen gab.'},
+   {q:'Was sagt Fergus über Izzy?', o:['Sie war nach dem Schrei auffällig schnell oben.','Sie hat nicht geweint.','Sie hat das Messer gefunden.'], p:'S. 186', x:'Fergus sagt: Izzy war so schnell, als hätte sie mit dem Schrei gerechnet.'},
+   {q:'Seit wann kennt Fergus Blaine?', o:['Seit der ersten Klasse','Seit der Highschool','Seit einem Jahr'], p:'S. 187', x:'Die beiden kannten sich seit der ersten Klasse.'},
+   {q:'Was sagt Fergus zuerst über Blaine und Drogen?', o:['Blaine war kein Dealer.','Blaine nahm nie Drogen.','Blaine verkaufte Drogen.'], p:'S. 187', x:'Zuerst streitet Fergus ab, dass Blaine Drogen verkauft hat. Izzy merkt, dass er lügt.'},
+   {q:'Warum redet er dann doch?', o:['Er hofft, dass der Täter von außen kam.','Er hat Angst vor dem Gefängnis.','Izzy hat ihn verraten.'], p:'S. 188', x:'Pilar spricht von einem Täter von außen. Das hört Fergus gern, und er erzählt mehr.'}
+  ],
+  tasks:[
+   {type:'time', id:'z20', title:'Zeitleiste', izzy:'Vergleiche mit Kapitel 18: Wer war vor Fergus dran?',
+    q:'Wann spielt Kapitel 20?', o:['Direkt nach dem Verhör von Marlowe','Vor dem Verhör von Izzy','Am Abend, an dem Blaine starb'], p:'S. 184',
+    kap:'Kapitel 20', label:'Fergus wird verhört. Izzy hört heimlich zu.', when:'Tag 3', t:3.5},
+   {type:'steps', id:'s20', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Fergus kommt zum Verhör in die Bibliothek.','Fergus sagt, dass Blaine mit Kassidy Schluss machen wollte.','Fergus vermutet, dass Blaine noch eine Affäre hatte.','Fergus sagt, dass er im Pinienwäldchen war.','Fergus erzählt, wie schnell Izzy nach dem Schrei oben war.','Fergus behauptet, dass Blaine kein Dealer war.','Fergus gibt zu, dass Blaine manchmal Drogen verkauft hat.']},
+   {type:'summary', id:'w20', title:'Inhaltsangabe schreiben', needs:'s20'},
+   {type:'verhoer', id:'v20f', title:'Verhörraum: Fergus', person:'fergus', drei:true, izzy:'Fergus ist nervös. Neu ist: Manche Antworten können wir noch nicht prüfen. Dafür gibt es jetzt einen dritten Knopf.',
+    items:[
+     {q:'Warum sind Sie mitgekommen?', ans:'Blaine wollte mit Kassidy Schluss machen. Er brauchte mich.', ok:true, p:'S. 81', x:'In Kapitel 8 streiten Fergus und Blaine am Brunnen genau darüber.'},
+     {q:'Waren Sie wütend auf Blaine?', ans:'Nein.', o:['Kapitel 5: Fergus stellt sich vor, Blaines Kopf gegen die Wand zu schlagen.','Kapitel 6: Fergus spielt Klavier.','Kapitel 11: Fergus geht mit Izzy zum Ball.'], p:'S. 55', x:'Fergus hatte große Wut auf Blaine. Das sagt er der Polizei nicht.', c:'Verschweigt im Verhör seine Wut auf Blaine', cp:'S. 185'},
+     {q:'Hat Blaine Drogen verkauft?', ans:'Was? Nein! Er war kein Dealer.', o:['Kapitel 14: Fergus ist dabei, als Blaine am See Tabletten verkauft.','Kapitel 8: Fergus verliert beim Tennis gegen Marlowe.','Kapitel 10: Fergus sitzt am Klavier.'], p:'S. 132', x:'Fergus war in Kapitel 14 dabei. Er lügt. Später gibt er es zu.', c:'Lügt im Verhör zuerst über Blaines Drogengeschäfte', cp:'S. 187–188'},
+     {q:'Was haben Sie vor der Cocktailstunde gemacht?', ans:'Ich war im Pinienwäldchen spazieren.', offen:true, p:'S. 185–186', x:'Niemand hat Fergus dort gesehen. Es gibt keinen Beweis dafür und keinen Beweis dagegen.', c:'Hat für die Zeit vor der Cocktailstunde keinen Zeugen', cp:'S. 185–186'}
+    ]},
+   {type:'clues', id:'c20', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Glaubt, dass das goldene Messer eine Gefahr für immer beendet hat', a:'izzy', p:'S. 185'},
+     {t:'Wollte am Ende der Woche mit Kassidy Schluss machen', a:'blaine', p:'S. 184–185'},
+     {t:'Hat Blaine ständig Nachrichten geschrieben', a:'chloe', p:'S. 185'}
+    ]},
+   {type:'link', id:'l20', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 20, S. 185', q:'Blaine wollte bis zum Ende der Woche warten.', o:['Kapitel 8: Blaine will etwas „erst am Ende der Woche“ tun.','Kapitel 4: Blaine will seine teure Uhr nicht abgeben.','Kapitel 12: Blaine springt ins Meer.'], x:'Jetzt wissen wir, was Blaine am Ende der Woche tun wollte: mit Kassidy Schluss machen.'},
+     {src:'Kapitel 20, S. 185', q:'Fergus glaubt, dass es noch ein anderes Mädchen gab.', o:['Kapitel 12: Izzy hat zu Hause Briefe von Blaine versteckt.','Kapitel 7: Izzy arbeitet in der Buchhandlung.','Kapitel 6: Izzy trägt das Kleid von Marla Nevercross.'], x:'Fergus kennt den Namen des Mädchens nicht. Was genau zwischen Izzy und Blaine war, wissen wir auch noch nicht.'}
+    ]},
+   {type:'traits', id:'f20', title:'Figurenmappe: Fergus', person:'fergus', izzy:'Sammle neue Belege über Fergus. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Kennt Blaine seit der ersten Klasse', a:'bez', p:'S. 187'},
+     {t:'Hätte sich mehr Zeit mit Blaine gewünscht', a:'innen', p:'S. 185'},
+     {t:'Hat als Kind seiner Mutter Geld aus der Handtasche geklaut', a:'verhalten', p:'S. 187'}
+    ]}
+  ]},
+ {id:'a21', title:'Akte 21', sub:'Kapitel 21', pages:'S. 190–193', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Drei Wochen vor der Tat. Chloe folgt einem Verdacht.','Auch wer heimlich zuschaut, sieht nicht alles.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 21?', o:['Drei Wochen vor der Fahrt nach Ashwood Manor','Drei Monate vorher','Fünf Wochen vorher'], p:'S. 190', x:'Über dem Kapitel steht: „Izzys Wohnung – Vor drei Wochen“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Chloe','Aus der Sicht von Izzy','Aus der Sicht von Blaine'], p:'S. 190', x:'Ein Er/Sie-Erzähler zeigt uns, was Chloe denkt.'},
+   {q:'Wohin soll Chloe Blaine bringen?', o:['Zu Izzys Wohnung','Zu Kassidy','Zum See'], p:'S. 190', x:'Blaines Auto ist kaputt. Deshalb soll Chloe ihn fahren.'},
+   {q:'Welchen Grund nennt Blaine?', o:['Mathenachhilfe','Er will Caye besuchen.','Er holt ein Buch ab.'], p:'S. 190', x:'Blaine sagt, dass Izzys Mutter ihm Nachhilfe gibt.'},
+   {q:'Warum glaubt Chloe ihm nicht?', o:['Keine Lehrkraft gibt Nachhilfe zu Hause.','Blaine ist sehr gut in Mathe.','Izzy hat es verraten.'], p:'S. 190', x:'Chloe weiß: Die Nachhilfe findet in der Schule statt.'},
+   {q:'Was macht Chloe danach?', o:['Sie wartet heimlich im Auto.','Sie klingelt bei Izzy.','Sie fährt zu Kassidy.'], p:'S. 191–192', x:'Chloe parkt vor dem Haus und beobachtet den Eingang.'},
+   {q:'Womit droht Izzy?', o:['Kassidy alles zu sagen','Die Polizei zu rufen','Blaines Vater anzurufen'], p:'S. 193', x:'Izzy schwört, dass sie es Kassidy sagt.'},
+   {q:'Wer holt Blaine ab?', o:['Fergus','Ellison','Seine Mutter'], p:'S. 193', x:'Fergus kommt mit seinem grünen Audi.'}
+  ],
+  tasks:[
+   {type:'time', id:'z21', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 21?', o:['Drei Wochen vor Kapitel 1','Drei Monate vor Kapitel 1','Drei Tage vor Kapitel 1'], p:'S. 190',
+    kap:'Kapitel 21', label:'Chloe beobachtet einen Streit zwischen Izzy und Blaine.', when:'vor 3 Wochen', t:-21},
+   {type:'steps', id:'s21', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Blaine möchte, dass Chloe ihn zu Izzys Wohnung bringt.','Blaine droht, die Affäre mit Chloe zu beenden.','Chloe fährt Blaine zu Izzys Apartmenthaus.','Chloe wartet heimlich im Auto und schläft kurz ein.','Izzy und Blaine kommen aus dem Haus und streiten.','Izzy schubst Blaine.','Fergus holt Blaine mit dem Auto ab.']},
+   {type:'summary', id:'w21', title:'Inhaltsangabe schreiben', needs:'s21'},
+   {type:'clues', id:'c21', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Spioniert Blaine heimlich aus dem Auto nach', a:'chloe', p:'S. 191–192'},
+     {t:'Schubst Blaine im Streit so stark, dass er stolpert', a:'izzy', p:'S. 193'},
+     {t:'Benutzt Mathenachhilfe als Ausrede', a:'blaine', p:'S. 190'}
+    ]},
+   {type:'link', id:'l21', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 21, S. 193', q:'Izzy droht Blaine: Sie will es Kassidy sagen.', o:['Kapitel 8: Izzy hat Angst, dass Blaine Kassidy ihr Geheimnis erzählt.','Kapitel 3: Izzy fährt mit Chloe und Marlowe im Auto.','Kapitel 6: Izzy tanzt mit Kassidy Charleston.'], x:'Zuerst droht Izzy. Drei Wochen später hat sie selbst Angst. Warum? Das wissen wir noch nicht.'},
+     {src:'Kapitel 21, S. 191', q:'Chloe macht sich Sorgen wegen einer „medizinischen Sache“.', o:['Kapitel 12: Chloe sagt, dass Blaine sie angesteckt hat.','Kapitel 9: Chloe löscht eine Zeile.','Kapitel 17: Chloe hat sich von Nestor getrennt.'], x:'Chloe weiß schon vor der Reise, dass sie krank war. Auf der Insel wirft sie es Blaine vor.'}
+    ]},
+   {type:'rels', id:'r21', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Deine Antwort kommt in die Figurenkonstellation.', items:[
+     {a:'izzy', b:'chloe', q:'Was denkt Chloe über Izzy?', o:['Sie glaubt, dass Izzy etwas mit Blaine hat.','Sie hält Izzy für ihre beste Freundin.','Sie kennt Izzy nicht.'], c:'n', l:'Chloe misstraut Izzy', p:'S. 191–192'}]},
+   {type:'traits', id:'f21', title:'Figurenmappe: Chloe', person:'chloe', izzy:'Sammle neue Belege über Chloe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Fährt einen schwarzen Mercedes', a:'leben', p:'S. 190'},
+     {t:'Hat Angst, dass Blaine sie verlässt', a:'innen', p:'S. 191'},
+     {t:'Versteckt sich im Auto und beobachtet Izzys Haus', a:'verhalten', p:'S. 192'}
+    ]}
+  ]},
+ {id:'a22', title:'Akte 22', sub:'Kapitel 22', pages:'S. 194–199', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Ellison Stephens kennt seine Rechte. Er gibt nur wenig preis.','Und er lenkt den Verdacht auf eine andere Person.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was fragt Ellison am Anfang?', o:['Ob er seinen Anwalt anrufen soll','Ob er nach Hause darf','Wer ihn verdächtigt'], p:'S. 194', x:'Pilar sagt ihm, dass ein Anwalt in den Medien schlecht aussieht.'},
+   {q:'Wie arbeiten die Ermittler?', o:['Pilar ist freundlich, Cates fragt hart nach.','Cates ist freundlich, Pilar fragt hart nach.','Beide schreien.'], p:'S. 194', x:'Izzy versteht jetzt den Trick der beiden.'},
+   {q:'Warum nimmt Ellison laut seiner Aussage keine Drogen?', o:['Beim Rudern wird getestet.','Seine Mutter kontrolliert ihn.','Er ist krank.'], p:'S. 195', x:'Ellison sagt, dass die Ruderer ständig getestet werden.'},
+   {q:'Was sagt Ellison als Erster geradeheraus?', o:['Dass er Blaine nicht ermordet hat','Dass er Blaine gehasst hat','Dass er weggelaufen ist'], p:'S. 195', x:'Izzy denkt: Das hätten alle sofort sagen müssen.'},
+   {q:'Wer hat Ellison laut seiner Aussage Nachhilfe gegeben?', o:['Fergus','Izzy','Marlowe'], p:'S. 196–197', x:'Ellison sagt, dass Fergus ihm in Physik geholfen hat.'},
+   {q:'Was hat Chloe Ellison erzählt?', o:['Blaine hatte etwas mit Izzy.','Izzy hat gestohlen.','Izzy hat ein Messer.'], p:'S. 197', x:'Izzy hört das im Geheimgang und erschrickt.'},
+   {q:'Was fiel Ellison an Izzy auf?', o:['Sie sah aus, als wollte sie lächeln.','Sie hatte Blut an den Händen.','Sie lief weg.'], p:'S. 198', x:'Ellison fand Izzys Gesicht seltsam, als sie die Leiche sah.'},
+   {q:'Wer ist Izzy wichtiger als Kassidy?', o:['Caye','Marlowe','Blaine'], p:'S. 199', x:'Ellison weiß das nicht. Izzy denkt es nur.'}
+  ],
+  tasks:[
+   {type:'time', id:'z22', title:'Zeitleiste', izzy:'Die Verhöre gehen weiter. Wer war gerade dran?',
+    q:'Wann spielt Kapitel 22?', o:['Nach dem Verhör von Fergus','Vor dem Verhör von Marlowe','Nach dem Verhör von Chloe'], p:'S. 189 und 194',
+    kap:'Kapitel 22', label:'Ellison wird verhört. Er macht Izzy verdächtig.', when:'Tag 3', t:3.6},
+   {type:'steps', id:'s22', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Ellison fragt, ob er seinen Anwalt anrufen soll.','Ellison sagt, dass er keine Drogen nimmt.','Detective Cates spricht den Streit beim Abendessen an.','Ellison erzählt von seiner Nachhilfe.','Ellison sagt, dass Blaine etwas mit Izzy hatte.','Ellison erzählt, wie er Blaines Puls gefühlt hat.','Ellison beschreibt Izzys seltsamen Gesichtsausdruck.']},
+   {type:'summary', id:'w22', title:'Inhaltsangabe schreiben', needs:'s22'},
+   {type:'verhoer', id:'v22e', title:'Verhörraum: Ellison', person:'ellison', drei:true, izzy:'Ellison antwortet kurz. Achte darauf, was er sagt und was er nicht sagen will.',
+    items:[
+     {q:'Was hat Blaine Ihnen getan?', ans:'Das geht Sie nichts an.', weg:true, o:['Kapitel 10: Blaine hat ein schlimmes Gerücht über Ellison erfunden.','Kapitel 1: Ellison trainiert für Olympia.','Kapitel 8: Ellison spielt mit Kassidy Tennis.'], p:'S. 96–97', x:'Wegen des Gerüchts wurde Ellison von der Polizei verhört. Das erzählt er nicht.', c:'Will im Verhör nicht sagen, was Blaine ihm angetan hat', cp:'S. 196'},
+     {q:'Haben Sie etwas in Blaines Zimmer berührt?', ans:'Ich glaube nicht. Es ging alles so schnell.', o:['Kapitel 13: Ellison steckt neben der Leiche schnell etwas ein.','Kapitel 13: Ellison wippt im Salon mit dem Bein.','Kapitel 15: Ellison fragt nach einem Durchsuchungsbefehl.'], p:'S. 124', x:'Izzy hat gesehen, dass Ellison etwas eingesteckt hat. Was es war, wissen wir noch nicht.', c:'Verschweigt im Verhör, dass er etwas eingesteckt hat', cp:'S. 198'},
+     {q:'Sind Sie in Physik durchgefallen?', ans:'Nein. Ich hatte Nachhilfe und am Ende eine Zwei.', offen:true, p:'S. 95 und 196', x:'Fergus erzählt es in Kapitel 10 anders: Der neue Lehrer lässt Sportler nie durchfallen. Wer recht hat, wissen wir nicht.'}
+    ]},
+   {type:'mc', id:'m22', title:'Zwei Zeugen, zwei Aussagen', izzy:'Fergus und Ellison erzählen nicht dasselbe. Lies in Kapitel 13 nach, was wirklich passiert ist.', items:[
+     {q:'Fergus sagt: Izzy war als Erste in Blaines Zimmer. Ellison sagt: Izzy kam nach allen anderen. Welche Aussage passt zu Kapitel 13?', o:['Ellisons Aussage','Fergus’ Aussage','Beide Aussagen'], p:'S. 123–124', x:'Izzy war als Erste oben. Sie blieb aber zuerst vor der Tür. Die anderen waren vor ihr im Zimmer.'},
+     {q:'Was macht Izzy, während die anderen in Blaines Zimmer laufen?', o:['Sie hält Kassidy im Arm.','Sie ruft die Polizei.','Sie sucht das Messer.'], p:'S. 123', x:'Kassidy ist vor der Tür zusammengebrochen. Izzy kümmert sich um sie.'},
+     {q:'Warum könnte Fergus sich irren?', o:['Izzy ist nach dem Schrei als Erste losgerannt.','Fergus ist unten geblieben.','Fergus hat den Schrei nicht gehört.'], p:'S. 123', x:'Fergus hat gesehen, wie schnell Izzy war. Zeugen können sich auch irren, ohne zu lügen.'}]}
+  ]},
+ {id:'a23', title:'Akte 23', sub:'Kapitel 23', pages:'S. 200–205', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Eine Weihnachtsfeier, sechs Monate vor der Tat. Alles glitzert.','Aber schau genau hin: Wer macht sich Sorgen? Und wer verheimlicht etwas?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wann spielt Kapitel 23?', o:['Sechs Monate vor der Fahrt nach Ashwood Manor','Drei Monate vorher','Ein Jahr vorher'], p:'S. 200', x:'Über dem Kapitel steht: „Weihnachtsfeier bei den Logans – Vor sechs Monaten“.'},
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Kassidy','Aus der Sicht ihres Vaters','Aus der Sicht von Blaine'], p:'S. 200', x:'Ein Er/Sie-Erzähler zeigt uns, was Kassidy denkt und fühlt.'},
+   {q:'Wie sieht Kassidys Vater aus?', o:['Blass, mit dunklen Augenringen','Braun gebrannt','Rot vor Wut'], p:'S. 201', x:'Er sieht aus, als hätte er seit Tagen nicht geschlafen.'},
+   {q:'Was schenkt er Kassidy?', o:['Eine Yacht','Ein Auto','Ein Pferd'], p:'S. 202', x:'Kassidy wundert sich, weil es der Wirtschaft schlecht geht.'},
+   {q:'Wen darf Kassidy auf die Reise einladen?', o:['Nur Izzy','Alle Freunde','Nur Blaine'], p:'S. 203', x:'Der Vater mag Kassidys andere Freunde nicht.'},
+   {q:'Warum macht Blaines Nachricht Kassidy Angst?', o:['So haben frühere Affären angefangen.','Sie erwartet eine schlechte Note.','Ihr Vater droht ihm.'], p:'S. 204', x:'Kassidy kennt das schon: Erst kommen Nachrichten, dann kommt ein Geständnis.'},
+   {q:'Was steht in der E-Mail?', o:['Blaine hat die Matheklausur nicht bestanden.','Blaine fliegt von der Schule.','Blaine bekommt ein Stipendium.'], p:'S. 204', x:'Im nächsten Halbjahr muss Blaine in die Nachhilfe bei Izzys Mutter.'},
+   {q:'Was verheimlicht Blaine seinem Vater?', o:['Er hat sich nur für Theater beworben.','Er will nicht mehr mit Kassidy zusammen sein.','Er hat sein Auto verkauft.'], p:'S. 205', x:'Der Vater möchte, dass Blaine Wirtschaft studiert.'}
+  ],
+  tasks:[
+   {type:'time', id:'z23', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 23?', o:['Sechs Monate vor Kapitel 1','Neun Monate vor Kapitel 1','Zwei Monate vor Kapitel 1'], p:'S. 200',
+    kap:'Kapitel 23', label:'Weihnachtsfeier: Kassidy bekommt eine Yacht. Blaine muss zur Nachhilfe.', when:'vor 6 Monaten', t:-180},
+   {type:'steps', id:'s23', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Kassidy bestellt einen Cocktail.','Kassidy macht sich Sorgen, weil ihr Vater so blass ist.','Der Vater schenkt Kassidy eine Yacht.','Der Vater erlaubt nur, dass Izzy mitfährt.','Kassidy schimpft mit Blaine, weil er sich albern benimmt.','Blaine liest, dass er die Matheklausur nicht bestanden hat.','Kassidy bietet an, mit zur Nachhilfe zu kommen.']},
+   {type:'summary', id:'w23', title:'Inhaltsangabe schreiben', needs:'s23'},
+   {type:'clues', id:'c23', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Wurde schon früher vom eigenen Freund betrogen', a:'kassidy', p:'S. 204'},
+     {t:'Hat einen Vater, der blass ist und kaum schläft', a:'kassidy', p:'S. 201'},
+     {t:'Traut sich nicht, dem eigenen Vater die Wahrheit über das Studium zu sagen', a:'blaine', p:'S. 205'}
+    ]},
+   {type:'link', id:'l23', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 23, S. 201', q:'Kassidys Vater ist blass und schläft schlecht.', o:['Kapitel 17: Die Firma von Kassidys Vater hat problematische Dokumente.','Kapitel 11: Izzys Mutter kommt nach Hause.','Kapitel 19: Ellisons Mutter ist oft im Fernsehen.'], x:'Bei der Arbeit von Kassidys Vater stimmt vielleicht schon länger etwas nicht.'},
+     {src:'Kapitel 23, S. 204–205', q:'Blaine muss zur Nachhilfe bei Izzys Mutter.', o:['Kapitel 11: Blaine sieht Izzys Mutter jeden Donnerstag.','Kapitel 5: Blaine erzählt von Schwester Mary.','Kapitel 14: Blaine schaut bei der Regatta zu.'], x:'So beginnt die Nachhilfe. Später benutzt Blaine sie auch als Ausrede.'}
+    ]},
+   {type:'traits', id:'f23', title:'Figurenmappe: Kassidy', person:'kassidy', izzy:'Sammle neue Belege über Kassidy. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat graue Augen wie ihr Vater', a:'aussen', p:'S. 202'},
+     {t:'Hat keine Geschwister', a:'leben', p:'S. 202'},
+     {t:'Macht sich Sorgen um ihren Vater', a:'innen', p:'S. 201'},
+     {t:'Freut sich über die Yacht und schämt sich gleichzeitig', a:'innen', p:'S. 202–203'}
+    ]}
+  ]},
+ {id:'a24', title:'Akte 24', sub:'Kapitel 24', pages:'S. 206–213', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Chloe Li ist die Letzte. Danach haben wir alle sechs gehört.','Fast alle haben etwas verschwiegen. Jetzt bist du dran: Was glaubst du?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Womit bringt Pilar Chloe zum Bleiben?', o:['Mit dem Hinweis auf die Medien','Mit Handschellen','Mit Geld'], p:'S. 206–207', x:'Pilar sagt: Es sieht schlecht aus, wenn man nicht mit der Polizei spricht.'},
+   {q:'Was hat der Gärtner gehört?', o:['Lautes Geschrei','Einen Schuss','Ein Boot'], p:'S. 207', x:'Der Gärtner hat in den Stunden vor Blaines Tod Geschrei gehört.'},
+   {q:'Was sagt Chloe zu ihrer Beziehung mit Blaine?', o:['Sie will nicht darüber reden.','Sie gibt alles zu.','Sie lacht darüber.'], p:'S. 208', x:'Für Detective Cates ist ihr Schweigen auch eine Antwort.'},
+   {q:'Wen verdächtigt Chloe?', o:['Fergus','Ellison','Marlowe'], p:'S. 209', x:'Chloe findet, dass Fergus sich am wenigsten unter Kontrolle hat.'},
+   {q:'Warum sollen alle auf der Insel bleiben?', o:['Pilar glaubt, dass sie dort eher die Wahrheit sagen.','Die Fähre ist kaputt.','Die Eltern wollen es.'], p:'S. 210', x:'Pilar meint: Auf der Insel werden die Verdächtigen jeden Tag unsicherer.'},
+   {q:'Wo versteckt sich Izzy vor Detective Cates?', o:['Hinter einem Sofa','Im Schrank','Unter dem Tisch'], p:'S. 211', x:'Cates hat sein Notizbuch vergessen und kommt zurück in die Bibliothek.'},
+   {q:'Wer spricht Izzy im Flur an?', o:['Marlowe','Pilar','Mr Jimenez'], p:'S. 211', x:'Marlowe wundert sich, dass Izzy noch bei der Bibliothek ist.'},
+   {q:'Wovon erzählt Kassidy auf der Terrasse?', o:['Von ihrer geplanten Zukunft mit Blaine','Von einem Streit mit ihrem Vater','Von ihrem Verdacht gegen Izzy'], p:'S. 212–213', x:'Kassidy hatte schon ihr ganzes Leben mit Blaine geplant.'},
+   {q:'Was fürchtet Izzy?', o:['Dass die Polizei ihr Messer findet','Dass Marlowe abreist','Dass Caye krank wird'], p:'S. 213', x:'Izzy hat Angst, dass Kassidy dann erfährt, was sie getan hat.'}
+  ],
+  tasks:[
+   {type:'time', id:'z24', title:'Zeitleiste', izzy:'Das letzte Verhör. Wer war vorher dran?',
+    q:'Wann spielt Kapitel 24?', o:['Nach dem Verhör von Ellison','Vor dem Verhör von Fergus','Eine Woche nach dem Mord'], p:'S. 206',
+    kap:'Kapitel 24', label:'Chloe wird verhört. Izzy spricht mit Kassidy auf der Terrasse.', when:'Tag 3', t:3.7},
+   {type:'steps', id:'s24', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Chloe will zuerst nicht mit der Polizei reden.','Chloe erzählt, wie Kassidy im Meer in Gefahr war.','Chloe will nicht über ihre Beziehung mit Blaine sprechen.','Chloe sagt, dass sie Fergus verdächtigt.','Pilar erklärt, warum alle auf der Insel bleiben sollen.','Izzy versteckt sich in der Bibliothek hinter einem Sofa.','Kassidy erzählt Izzy von ihren Plänen mit Blaine.']},
+   {type:'summary', id:'w24', title:'Inhaltsangabe schreiben', needs:'s24'},
+   {type:'verhoer', id:'v24c', title:'Verhörraum: Chloe', person:'chloe', drei:true, izzy:'Chloe ist sehr traurig. Trotzdem müssen wir ihre Antworten prüfen.',
+    items:[
+     {q:'Haben Sie Blaine vor der Cocktailstunde noch gesehen?', ans:'Nein. Seit dem Strand nicht mehr.', o:['Kapitel 12: Izzy belauscht einen Streit zwischen Chloe und Blaine in der Bibliothek.','Kapitel 6: Chloe benutzt dasselbe Parfüm wie Kassidy.','Kapitel 8: Chloe steht beim Tennis allein da.'], p:'S. 113–114', x:'Nach dem Strand hat Blaine die Affäre mit Chloe beendet. Chloe lügt.', c:'Lügt im Verhör: Sie hat Blaine nach dem Strand noch gesehen', cp:'S. 208'},
+     {q:'Hatten Sie eine Beziehung mit Blaine?', ans:'Darüber will ich nicht reden.', weg:true, o:['Kapitel 9: Chloe und Blaine schreiben sich heimlich Nachrichten.','Kapitel 1: Chloe hat die Abschlussrede gehalten.','Kapitel 3: Chloe schaut mit Ellison durch ein Fernglas.'], p:'S. 84–86', x:'Chloe und Blaine hatten eine heimliche Affäre. Das will sie nicht sagen.', c:'Will im Verhör nicht über ihre Beziehung mit Blaine reden', cp:'S. 208'},
+     {q:'Wer könnte es gewesen sein?', ans:'Vielleicht Fergus. Beim Tennis ist er total ausgeflippt.', ok:true, p:'S. 79', x:'Der Wutausbruch beim Tennis stimmt. Er beweist aber nicht, dass Fergus der Täter ist.'}
+    ]},
+   {type:'clues', id:'c24', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat Angst, dass die Polizei ein bestimmtes Messer findet', a:'izzy', p:'S. 213'},
+     {t:'Hatte schon das ganze Leben mit Blaine geplant', a:'kassidy', p:'S. 212–213'},
+     {t:'Hat laut Chloe die eigene Wut am wenigsten unter Kontrolle', a:'fergus', p:'S. 209'}
+    ]},
+   {type:'clues', id:'q24', title:'Wer hat das gesagt?', store:'none', izzy:'Alle sechs waren im Verhör. Lies die Aussagen. Wer hat das gesagt?', persons:['izzy','kassidy','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'„Alle lieben Blaine.“', a:'kassidy', p:'S. 155'},
+     {t:'„Ich habe gelesen und lange gebadet.“', a:'izzy', p:'S. 161'},
+     {t:'„Blaine war der bekannteste Dealer der Schule.“', a:'marlowe', p:'S. 174'},
+     {t:'„Ich war im Pinienwäldchen spazieren.“', a:'fergus', p:'S. 185'},
+     {t:'„Beim Rudern werden wir ständig getestet.“', a:'ellison', p:'S. 195'},
+     {t:'„Kassidy ist zu weit ins Meer hinausgeschwommen.“', a:'chloe', p:'S. 207'},
+     {t:'„Ellison war zehn Minuten allein bei Blaine.“', a:'marlowe', p:'S. 173'},
+     {t:'„Izzy sah aus, als wollte sie lächeln.“', a:'ellison', p:'S. 198'}
+    ]},
+   {type:'verdacht', id:'v24', title:'Verdacht prüfen', needs:'q24', izzy:'Alle Verhöre sind vorbei. Schau dir noch einmal alles an. Bleibst du bei deinem Verdacht? Oder änderst du ihn? Es gibt noch kein Richtig oder Falsch.', persons:['izzy','kassidy','chloe','fergus','ellison','marlowe'],
+    head:'Schreibe auf, was du jetzt denkst',
+    aufg:['<b>Wen verdächtigst du jetzt?</b> Nenne die Person und ihr Motiv.','<b>Hast du deine Meinung geändert?</b> Erkläre, warum oder warum nicht.','<b>Welche Aussage aus den Verhören war dafür wichtig?</b> Nenne sie mit Seitenzahl.'],
+    hak:['Eine Person und ihr Motiv genannt','Erklärt, ob und warum ich meine Meinung geändert habe','Eine Aussage aus den Verhören mit Seitenzahl genannt']}
   ]}
 ];
 
@@ -1054,7 +1257,12 @@ const GLOSSAR = {
  demuetigend:{w:"demütigend", re:/[A-Za-zÄÖÜäöüß]*[Dd]emütigend[A-Za-zÄÖÜäöüß]*/, text:["<b>Demütigend</b> heißt: Man fühlt sich vor anderen klein und schämt sich."]},
  skrupellos:{w:"skrupellos", re:/[A-Za-zÄÖÜäöüß]*skrupellos[A-Za-zÄÖÜäöüß]*/, text:["<b>Skrupellos</b> ist jemand, der anderen schadet und kein schlechtes Gewissen hat."]},
  dealer:{w:"Dealer", re:/[A-Za-zÄÖÜäöüß]*[Dd]ealer[A-Za-zÄÖÜäöüß]*/, text:["Ein <b>Dealer</b> verkauft Drogen. Das ist verboten."]},
- agent:{w:"Agentin, Agent", re:/[A-Za-zÄÖÜäöüß]*Agent[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Agentin</b> oder ein <b>Agent</b> hilft Sportlern oder Künstlern bei der Karriere, zum Beispiel bei Verträgen und Geld."]}
+ agent:{w:"Agentin, Agent", re:/[A-Za-zÄÖÜäöüß]*Agent[A-Za-zÄÖÜäöüß]*/, text:["Eine <b>Agentin</b> oder ein <b>Agent</b> hilft Sportlern oder Künstlern bei der Karriere, zum Beispiel bei Verträgen und Geld."]},
+ pinien:{w:'Pinienwäldchen', re:/Pinienwäldchen/, text:['Ein <b>Pinienwäldchen</b> ist ein kleiner Wald. Pinien sind Nadelbäume.']},
+ zeuge:{w:'Zeuge', re:/Zeugen?(?![a-zäöüß])/, text:['Ein <b>Zeuge</b> hat etwas gesehen oder gehört und kann der Polizei davon erzählen.']},
+ puls:{w:'Puls', re:/Puls(?![a-zäöüß])/, text:['Der <b>Puls</b> ist der Herzschlag. Man kann ihn am Hals oder am Handgelenk fühlen.']},
+ medien:{w:'Medien', re:/Medien(?![a-zäöüß])/, text:['<b>Medien</b> sind zum Beispiel Zeitungen, Fernsehen und Internet.']},
+ anwalt:{w:'Anwalt', re:/An(?:walt|wältin)(?![a-zäöüß])/, text:['Ein <b>Anwalt</b> oder eine <b>Anwältin</b> kennt die Gesetze gut und hilft Menschen vor Gericht oder bei der Polizei.']}
 };
 const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
     'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',

@@ -349,6 +349,108 @@ const LEVELS = {
     {q:'Wie alt ist Ellison? Schau auf Seite 180 nach.', o:['achtzehn','fünfzehn','zwanzig'], x:'Ellison ist achtzehn Jahre alt.'}
    ]}
  },
+ a20:{
+  f:{quiz:[0,1,2,3,4,5,6], steps:[0,1,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     verh:{v20f:['Fergus sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt er das, weil …']},
+     cloze:{text:'In Kapitel 20 des Romans „Suddenly a Murder“ von Lauren Muñoz wird {0} verhört. Er sagt, dass Blaine mit {1} Schluss machen wollte. Vor der Cocktailstunde war er angeblich im {2}. Zuerst behauptet er, dass Blaine kein {3} war. Später gibt er es zu. {4} hört im Geheimgang heimlich zu.',
+            gaps:['Fergus','Kassidy','Pinienwäldchen','Dealer','Izzy']}},
+  av:{
+   clues:[{t:'Sie denkt an ihr goldenes Messer.', a:'izzy', p:'S. 185'},{t:'Er wollte mit Kassidy Schluss machen.', a:'blaine', p:'S. 184'}],
+   verh:{
+    v20f:{izzy:'Fergus ist nervös. Stimmt das, was er sagt?', starts:['Fergus sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Was wollte Blaine tun?', ans:'Er wollte mit Kassidy Schluss machen.', ok:true, p:'S. 81', x:'Ja. Fergus und Blaine haben am Brunnen darüber geredet.'},
+     {q:'Waren Sie wütend auf Blaine?', ans:'Nein.', p:'S. 55', x:'Fergus war sehr wütend auf Blaine. Das sagt er nicht.', c:'Er war wütend auf Blaine. Er sagt es nicht.', cp:'S. 185'},
+     {q:'Hat Blaine Drogen verkauft?', ans:'Nein!', p:'S. 132', x:'Blaine hat Tabletten verkauft. Fergus weiß das.', c:'Er sagt zuerst: Blaine hat keine Drogen verkauft. Das stimmt nicht.', cp:'S. 187'}]}},
+   kurz:['Jetzt ist Fergus im Verhör. Izzy hört heimlich zu.','Fergus sagt: Blaine war mein bester Freund.','Er sagt: Blaine wollte mit Kassidy Schluss machen.','Er glaubt: Blaine hatte noch eine andere Freundin. Er kennt ihren Namen nicht.','Die Polizei fragt: Wo waren Sie vor dem Essen?','Fergus sagt: Ich war allein im Wald.','Die Polizei fragt: Hat Blaine Drogen verkauft?','Zuerst sagt Fergus: Nein. Dann sagt er: Ja, manchmal.','Izzy will auch die anderen Verhöre hören.'],
+   words:[['Schluss machen','eine Beziehung beenden'],['nervös','sehr unruhig, oft aus Angst'],['allein','ohne andere Menschen'],['verkaufen','etwas für Geld geben']],
+   quiz:[
+    {q:'Richtig oder falsch? Fergus war Blaines bester Freund.', o:['Richtig','Falsch'], x:'Richtig. Sie kannten sich sehr lange.'},
+    {q:'Richtig oder falsch? Blaine wollte Kassidy heiraten.', o:['Falsch','Richtig'], x:'Falsch. Er wollte mit ihr Schluss machen.'},
+    {q:'Richtig oder falsch? Izzy hört heimlich zu.', o:['Richtig','Falsch'], x:'Richtig. Sie sitzt im geheimen Gang.'},
+    {q:'Seit wann kennt Fergus Blaine? Schau auf Seite 187 nach.', o:['seit der ersten Klasse','seit der fünften Klasse','seit einem Jahr'], x:'Sie kennen sich seit der ersten Klasse.'},
+    {q:'Was wollten Fergus und Blaine als Kinder kaufen? Schau auf Seite 187 nach.', o:['Zigaretten','Eis','ein Fahrrad'], x:'Sie wollten Zigaretten kaufen. Danach war ihnen schlecht.'}
+   ]}
+ },
+ a21:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,2,3,4,6], clues:[0,1,2], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 21 des Romans „Suddenly a Murder“ von Lauren Muñoz springt die Handlung drei {0} zurück. Chloe fährt {1} zu Izzys Wohnung. Danach wartet sie heimlich im {2}. Sie sieht, wie Blaine und Izzy {3}. Am Ende holt {4} Blaine ab.',
+            gaps:['Wochen','Blaine','Auto','streiten','Fergus']}},
+  av:{
+   clues:[{t:'Sie wartet heimlich im Auto.', a:'chloe', p:'S. 191–192'},{t:'Sie schubst Blaine.', a:'izzy', p:'S. 193'}],
+   kurz:['Dieses Kapitel spielt drei Wochen vorher.','Blaine sagt zu Chloe: Fahr mich bitte zu Izzys Wohnung.','Er sagt: Izzys Mutter hilft mir bei Mathe.','Chloe glaubt ihm nicht. Aber sie fährt ihn.','Dann wartet Chloe heimlich in ihrem Auto.','Sie denkt: Vielleicht ist Blaine auch mit Izzy zusammen.','Später kommen Izzy und Blaine aus dem Haus. Sie streiten laut.','Izzy sagt: Ich sage es Kassidy!','Izzy schubst Blaine. Sie ist sehr wütend.','Fergus kommt mit dem Auto und holt Blaine ab.'],
+   words:[['heimlich','niemand soll es wissen'],['streiten','böse miteinander reden'],['schubsen','jemanden mit den Händen wegstoßen'],['abholen','kommen und jemanden mitnehmen']],
+   quiz:[
+    {q:'Richtig oder falsch? Chloe glaubt Blaine.', o:['Falsch','Richtig'], x:'Falsch. Sie denkt, dass er lügt.'},
+    {q:'Richtig oder falsch? Izzy und Blaine streiten.', o:['Richtig','Falsch'], x:'Richtig. Izzy ist sehr wütend.'},
+    {q:'Richtig oder falsch? Chloe fährt sofort nach Hause.', o:['Falsch','Richtig'], x:'Falsch. Sie wartet heimlich im Auto.'},
+    {q:'Welche Farbe hat Chloes Auto? Schau auf Seite 190 nach.', o:['schwarz','weiß','rot'], x:'Chloe hat ein schwarzes Auto.'},
+    {q:'Welche Farbe hat das Auto von Fergus? Schau auf Seite 193 nach.', o:['grün','blau','gelb'], x:'Das Auto von Fergus ist grün.'}
+   ]}
+ },
+ a22:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,1,4,5,6], items:{m22:[0,1]},
+     verh:{v22e:['Ellison sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt er das, weil …']},
+     cloze:{text:'In Kapitel 22 des Romans „Suddenly a Murder“ von Lauren Muñoz wird {0} verhört. Er sagt, dass er Blaine nicht {1} hat. Von Chloe weiß er, dass Blaine etwas mit {2} hatte. Er behauptet, dass er in Blaines {3} nichts berührt hat. Am Ende sagt er, dass Izzy aussah, als wollte sie {4}.',
+            gaps:['Ellison','ermordet','Izzy','Zimmer','lächeln']}},
+  av:{
+   verh:{
+    v22e:{izzy:'Ellison antwortet nur kurz. Stimmt das?', starts:['Ellison sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Haben Sie mit Blaine gestritten?', ans:'Ja. Beim Abendessen. Er war gemein zu mir.', ok:true, p:'S. 95–98', x:'Ja. Beim Abendessen gab es einen großen Streit.'},
+     {q:'Haben Sie etwas in Blaines Zimmer angefasst?', ans:'Nein, ich glaube nicht.', p:'S. 124', x:'Izzy hat es gesehen: Ellison hat etwas in seine Tasche gesteckt.', c:'Er hat etwas eingesteckt. Er sagt es nicht.', cp:'S. 198'}]}},
+   kurz:['Jetzt ist Ellison im Verhör. Izzy hört wieder zu.','Ellison sagt: Ich habe Blaine nicht getötet.','Er sagt: Ich nehme keine Drogen. Ich mache Sport.','Die Polizei fragt nach dem Streit beim Abendessen.','Ellison will nicht viel darüber sagen.','Er sagt: Blaine war vielleicht auch mit Izzy zusammen.','Izzy hört das. Sie ist sehr wütend.','Ellison sagt auch: Ich habe in Blaines Zimmer nichts angefasst.','Aber Izzy weiß: Ellison hat etwas eingesteckt.','Ellison sagt: Izzy wollte fast lächeln. Das war seltsam.'],
+   words:[['anfassen','etwas mit der Hand berühren'],['einstecken','etwas in die Tasche tun'],['seltsam','komisch, nicht normal'],['lächeln','leise und freundlich lachen']],
+   quiz:[
+    {q:'Richtig oder falsch? Ellison sagt: Ich habe Blaine getötet.', o:['Falsch','Richtig'], x:'Falsch. Er sagt: Ich war es nicht.'},
+    {q:'Richtig oder falsch? Ellison spricht über Izzy.', o:['Richtig','Falsch'], x:'Richtig. Izzy hört das und ist wütend.'},
+    {q:'Richtig oder falsch? Ellison hat etwas eingesteckt.', o:['Richtig','Falsch'], x:'Richtig. Izzy hat es gesehen.'},
+    {q:'Welche Note hatte Ellison am Ende in Physik? Schau auf Seite 196 nach.', o:['eine Zwei','eine Fünf','eine Eins'], x:'Ellison sagt, dass er eine Zwei hatte.'},
+    {q:'Wer hat Ellison beim Lernen geholfen? Schau auf Seite 197 nach.', o:['Fergus','Marlowe','Blaine'], x:'Ellison sagt, dass Fergus ihm geholfen hat.'}
+   ]}
+ },
+ a23:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[1,2,3,4,5], clues:[0,1], links:[1], traits:[0,1,2],
+     cloze:{text:'In Kapitel 23 des Romans „Suddenly a Murder“ von Lauren Muñoz ist Kassidy auf einer {0}. Ihr {1} sieht blass und müde aus. Trotzdem schenkt er ihr eine {2}. Danach bekommt Blaine eine schlechte Nachricht: Er hat die {3} nicht bestanden. Er muss jetzt zur Nachhilfe bei Izzys {4}.',
+            gaps:['Weihnachtsfeier','Vater','Yacht','Matheklausur','Mutter']}},
+  av:{
+   clues:[{t:'Ihr Freund hat sie schon früher betrogen.', a:'kassidy', p:'S. 204'},{t:'Er sagt seinem Vater nicht die Wahrheit.', a:'blaine', p:'S. 205'}],
+   kurz:['Dieses Kapitel spielt sechs Monate vorher. Es ist Weihnachten.','Kassidys Familie macht ein großes Fest.','Kassidys Vater sieht müde aus. Kassidy macht sich Sorgen.','Der Vater schenkt Kassidy ein großes Schiff. Das ist die Yacht.','Er sagt: Du darfst nur Izzy mitnehmen.','Er mag Blaine nicht.','Dann bekommt Blaine eine Nachricht. Kassidy hat Angst.','Sie denkt: Ist es ein anderes Mädchen?','Aber es ist eine E-Mail von der Schule. Blaine war schlecht in Mathe.','Jetzt muss er zu Izzys Mutter in die Nachhilfe.'],
+   words:[['die Yacht','ein großes, teures Schiff'],['schenken','jemandem etwas geben, ohne Geld zu wollen'],['sich Sorgen machen','Angst um jemanden haben'],['die Nachhilfe','extra Unterricht, wenn man schlechte Noten hat']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy bekommt ein Schiff.', o:['Richtig','Falsch'], x:'Richtig. Ihr Vater schenkt ihr eine Yacht.'},
+    {q:'Richtig oder falsch? Kassidys Vater mag Blaine.', o:['Falsch','Richtig'], x:'Falsch. Er mag Blaine nicht.'},
+    {q:'Richtig oder falsch? Blaine ist gut in Mathe.', o:['Falsch','Richtig'], x:'Falsch. Er muss zur Nachhilfe.'},
+    {q:'Welche Farbe hat der Schlüssel für die Yacht? Schau auf Seite 202 nach.', o:['schwarz','silber','rot'], x:'Der Schlüssel ist schwarz.'},
+    {q:'Wann kommt die Yacht? Schau auf Seite 203 nach.', o:['im März','im Juli','im Dezember'], x:'Die Yacht kommt im März.'}
+   ]}
+ },
+ a24:{
+  f:{quiz:[0,1,2,3,4,5,7,8], steps:[0,2,3,5,6], clues:[0,1,2], items:{q24:[0,1,2,3,4,5]},
+     verh:{v24c:['Chloe sagt, dass …','Das stimmt nicht, weil …','Vielleicht verschweigt sie das, weil …']},
+     vstarts:['Jetzt verdächtige ich …, weil …','Ich bleibe bei meiner Meinung, weil …','Ich habe meine Meinung geändert, weil …','Wichtig war die Aussage von …: „…“ (S. …).'],
+     cloze:{text:'In Kapitel 24 des Romans „Suddenly a Murder“ von Lauren Muñoz wird {0} verhört. Sie will nicht über ihre Beziehung mit {1} reden. Sie verdächtigt {2}. Danach versteckt sich Izzy hinter einem {3}. Am Ende sitzt sie mit {4} auf der Terrasse.',
+            gaps:['Chloe','Blaine','Fergus','Sofa','Kassidy']}},
+  av:{
+   vstarts:['Ich glaube, … war es.','Der Grund ist: …'],
+   clues:[{t:'Sie hat Angst: Die Polizei findet ihr Messer.', a:'izzy', p:'S. 213'},{t:'Sie wollte mit Blaine in einem Haus leben.', a:'kassidy', p:'S. 213'}],
+   verh:{
+    v24c:{izzy:'Chloe ist sehr traurig. Stimmt das, was sie sagt?', starts:['Chloe sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Was ist am Strand passiert?', ans:'Kassidy war in Gefahr. Blaine ist ins Meer gesprungen.', ok:true, p:'S. 110', x:'Ja. Blaine wollte Kassidy helfen.'},
+     {q:'Haben Sie Blaine danach noch gesehen?', ans:'Nein. Nur am Strand.', p:'S. 113–114', x:'Chloe und Blaine haben später noch in der Bibliothek gestritten.', c:'Sie hat Blaine nach dem Strand noch gesehen. Sie sagt es nicht.', cp:'S. 208'}]}},
+   aussagen:[
+    {t:'„Alle lieben Blaine.“', a:'kassidy', p:'S. 155'},
+    {t:'„Ich war im Wald spazieren.“', a:'fergus', p:'S. 185'},
+    {t:'„Blaine hat Drogen verkauft. Das wussten alle in der Schule.“', a:'marlowe', p:'S. 174'},
+    {t:'„Ich nehme keine Drogen. Ich bin Sportler.“', a:'ellison', p:'S. 195'}],
+   kurz:['Chloe ist die letzte Person im Verhör.','Sie weint. Sie ist sehr traurig.','Sie erzählt vom Strand. Kassidy war in Gefahr, und Blaine wollte helfen.','Die Polizei fragt: Waren Sie mit Blaine zusammen?','Chloe sagt: Darüber will ich nicht reden.','Sie sagt: Vielleicht war es Fergus. Er wird schnell wütend.','Danach geht Izzy zu Kassidy.','Kassidy weint. Sie wollte ihr ganzes Leben mit Blaine zusammen sein.','Izzy hat Angst. Sie denkt an ihr Messer.','Jetzt haben alle sechs mit der Polizei geredet.'],
+   words:[['die Gefahr','es kann etwas Schlimmes passieren'],['weinen','Tränen in den Augen haben, weil man traurig ist'],['vielleicht','es kann so sein, aber man weiß es nicht'],['wütend','sehr böse']],
+   quiz:[
+    {q:'Richtig oder falsch? Chloe weint.', o:['Richtig','Falsch'], x:'Richtig. Sie ist sehr traurig.'},
+    {q:'Richtig oder falsch? Chloe erzählt alles über Blaine.', o:['Falsch','Richtig'], x:'Falsch. Sie will nicht darüber reden.'},
+    {q:'Richtig oder falsch? Izzy hat Angst.', o:['Richtig','Falsch'], x:'Richtig. Sie denkt an ihr Messer.'},
+    {q:'Wo wartet Kassidy auf Izzy? Schau auf Seite 211 nach.', o:['auf der Terrasse','am Strand','in der Küche'], x:'Kassidy wartet auf der Terrasse.'},
+    {q:'Welches Tier wollte Kassidy mit Blaine haben? Schau auf Seite 213 nach.', o:['einen Hund','eine Katze','ein Pferd'], x:'Kassidy wollte einen jungen Hund. Das nennt man auch Welpe.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[

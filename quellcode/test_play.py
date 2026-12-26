@@ -96,15 +96,15 @@ def run(w, h, tag, q=''):
                         click(f'[data-act=feType][data-arg="{aid}:{tid}:{e}"]')
                     shot(f'{aid}_{tid}_done')
                 elif typ == 'verhoer':
-                    items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[!!x.ok,!!x.o])'); shot(f'{aid}_{tid}_start')
+                    items = pg.evaluate(f'TK("{aid}","{tid}").items.map(x=>[x.offen?2:x.ok?1:0,!!x.o])'); shot(f'{aid}_{tid}_start')
                     for i, (ok, hasb) in enumerate(items):
                         click(f'[data-act=vAsk][data-arg="{i}"]')
-                        if i == 0: shot(f'{aid}_{tid}_judge'); click(f'[data-act=vJudge][data-arg="{aid}:{tid}:{0 if ok else 1}"]'); shot(f'{aid}_{tid}_wrong')
+                        if i == 0: shot(f'{aid}_{tid}_judge'); click(f'[data-act=vJudge][data-arg="{aid}:{tid}:{0 if ok==1 else 1}"]'); shot(f'{aid}_{tid}_wrong')
                         if i == 1:
                             click('[data-act=askHelp]')
                             if pg.locator('[data-act=doHelp]').count(): click('[data-act=doHelp]')
                             shot(f'{aid}_{tid}_help')
-                        click(f'[data-act=vJudge][data-arg="{aid}:{tid}:{1 if ok else 0}"]')
+                        click(f'[data-act=vJudge][data-arg="{aid}:{tid}:{ok}"]')
                         if hasb:
                             if i == 1:
                                 pg.locator('[data-act=vBeleg]:not([data-arg$=":0"])').first.click(); shot(f'{aid}_{tid}_beleg')
