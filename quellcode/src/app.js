@@ -305,7 +305,7 @@ function viewVerhoerRoom(){
   const ps=Object.keys(S.verhoer);
   return topBar()+back('hub','Alle Akten')+`<h1>Verhörraum</h1><p class="muted">Hier findest du alle Protokolle.</p>${ps.map(p=>`<div class="panel"><h2 style="display:flex;align-items:center;gap:10px"><span style="width:48px;height:48px;display:inline-block">${avatarSVG(p,true)}</span>${PERSONS[p].name}</h2>${protokoll(S.verhoer[p])}</div>`).join('')}`;
 }
-function protokoll(list){ return list.map(x=>`<div class="card" style="margin-bottom:10px;border-color:${x.ok?'#2d6b4a':x.offen?'var(--info)':'#6b4a2a'}"><b>${x.q}</b><br>„${x.ans}“<br><span style="color:${x.ok?'var(--ok)':x.offen?'var(--info)':'var(--acc)'}">${x.ok?'✓ Passt:':x.offen?'? Noch offen:':x.weg?'! Verschweigt etwas:':'! Stimmt nicht:'}</span> ${x.x} <span class="muted">(${x.p})</span></div>`).join(''); }
+function protokoll(list){ return list.map(x=>`<div class="card" style="margin-bottom:10px;border-color:${x.ok?'#2d6b4a':x.offen?'var(--info)':'#6b4a2a'}"><b>${x.q}</b><br>„${x.ans}“<br><span style="color:${x.ok?'var(--ok)':x.offen?'var(--info)':'var(--acc)'}">${x.ok?'✓ Passt:':x.offen?'? Noch offen:':x.weg?'! Verschweigt etwas:':x.anders?'! Gestern anders:':'! Stimmt nicht:'}</span> ${x.x} <span class="muted">(${x.p})</span></div>`).join(''); }
 function viewVerhoer(aid,t){
   const ts=TS(aid,t.id), name=PERSONS[t.person].name; if(!ts.got) ts.got=[];
   if(T.vFor!==aid+t.id){ T.vFor=aid+t.id; T.vq=null; }
@@ -314,7 +314,7 @@ function viewVerhoer(aid,t){
   if(T.vq==null){
     const prot=ts.got.length?`<h3>Protokoll</h3>${protokoll(ts.got.map(i=>t.items[i]))}`:'';
     if(done){
-      const faz=t.easy?`<p>Schreibe zwei Sätze auf dein Verhör-Blatt.</p>`:`<p>Schreibe zwei bis drei Sätze auf dein Verhör-Blatt: Was verschweigt ${name}? Warum könnte ${['marlowe','fergus','ellison'].includes(t.person)?'er':'sie'} das tun?</p>`;
+      const faz=t.easy?`<p>Schreibe zwei Sätze auf dein Verhör-Blatt.</p>`:t.fazit?`<p>Schreibe zwei bis drei Sätze auf dein Verhör-Blatt: ${t.fazit}</p>`:`<p>Schreibe zwei bis drei Sätze auf dein Verhör-Blatt: Was verschweigt ${name}? Warum könnte ${['marlowe','fergus','ellison'].includes(t.person)?'er':'sie'} das tun?</p>`;
       return `<div class="fb ok">Das Verhör ist beendet. Du findest das Protokoll jederzeit im Verhörraum.</div>${prot}<div class="panel"><h3>Dein Fazit</h3>${faz}${t.starts?t.starts.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join(''):''}<p class="muted">Lege das Blatt danach in deine Mappe.</p></div>${ts.done?`<div class="fb ok">Erledigt.</div>`:`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}">Fazit fertig</button>`}`;
     }
     const open=t.items.map((x,i)=>i).filter(i=>!ts.got.includes(i));
@@ -324,9 +324,9 @@ function viewVerhoer(aid,t){
   const say=face(`<p class="muted" style="margin:4px 0">${x.q}</p><p class="q" style="margin:0">„${x.ans}“</p>`);
   const tip=T.vStep==='end'?'':helpBtn(`opt:${aid}:vh:${t.id}`);
   const note=T.helpNote&&T.vStep!=='end'?helpNoteBox():'';
-  if(T.vStep==='judge') return tip+say+`<p class="q">${t.easy?'Stimmt das?':'Was denkst du?'}${t.showP||t.easy?` <span class="muted">(${x.p})</span>`:''}</p><div class="opts"><button class="opt" data-act="vJudge" data-arg="${arg}:1">${t.easy?'Das stimmt.':'Das passt zu dem, was wir wissen.'}</button><button class="opt" data-act="vJudge" data-arg="${arg}:0">${t.easy?'Das stimmt nicht.':t.drei?'Hier stimmt etwas nicht oder es fehlt etwas.':'Hier stimmt etwas nicht.'}</button>${t.drei&&!t.easy?`<button class="opt" data-act="vJudge" data-arg="${arg}:2">Das können wir noch nicht prüfen.</button>`:''}</div>${T.vFb||''}${note}`;
-  if(T.vStep==='beleg') return tip+say+`<div class="fb ok"><b>Gut aufgepasst.</b> ${x.weg?'Hier wird etwas verschwiegen.':'Hier stimmt etwas nicht.'}</div><p class="q">Welche Spur zeigt das?</p><div class="opts">${T.vorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.vwrong.includes(k)?'wrong':''}" ${T.vwrong.includes(k)?'disabled':`data-act="vBeleg" data-arg="${arg}:${k}"`}>${x.o[k]}</button>`).join('')}</div>${T.vwrong.length?'<div class="fb no"><b>Passt nicht.</b> Diese Spur hat nichts mit der Antwort zu tun.</div>':''}${note}`;
-  return say+`<div class="fb ok"><b>${x.ok?'Das passt.':x.offen?'Noch offen.':x.weg?'Hier wird etwas verschwiegen.':(t.easy?'Das stimmt nicht.':'Widerspruch gefunden.')}</b> ${x.x} <span class="muted">(${x.p})</span></div><button class="btn" data-act="vNext">${done?'Zum Protokoll':'Nächste Frage'}</button>`;
+  if(T.vStep==='judge') return tip+say+`<p class="q">${t.easy?'Stimmt das?':x.anders?'Vergleiche mit dem ersten Verhör. Was fällt dir auf?':'Was denkst du?'}${t.showP||t.easy?` <span class="muted">(${x.p})</span>`:''}</p><div class="opts"><button class="opt" data-act="vJudge" data-arg="${arg}:1">${t.easy?'Das stimmt.':x.anders?`Das hat ${name} gestern auch gesagt.`:'Das passt zu dem, was wir wissen.'}</button><button class="opt" data-act="vJudge" data-arg="${arg}:0">${t.easy?'Das stimmt nicht.':x.anders?`Gestern hat ${name} etwas anderes gesagt.`:t.drei?'Hier stimmt etwas nicht oder es fehlt etwas.':'Hier stimmt etwas nicht.'}</button>${t.drei&&!t.easy&&!x.anders?`<button class="opt" data-act="vJudge" data-arg="${arg}:2">Das können wir noch nicht prüfen.</button>`:''}</div>${T.vFb||''}${note}`;
+  if(T.vStep==='beleg') return tip+say+`<div class="fb ok"><b>Gut aufgepasst.</b> ${x.weg?'Hier wird etwas verschwiegen.':x.anders?`${name} hat die Aussage geändert.`:'Hier stimmt etwas nicht.'}</div><p class="q">${x.anders?`Was hat ${name} gestern gesagt?`:'Welche Spur zeigt das?'}</p><div class="opts">${T.vorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.vwrong.includes(k)?'wrong':''}" ${T.vwrong.includes(k)?'disabled':`data-act="vBeleg" data-arg="${arg}:${k}"`}>${x.o[k]}</button>`).join('')}</div>${T.vwrong.length?'<div class="fb no"><b>Passt nicht.</b> Diese Spur hat nichts mit der Antwort zu tun.</div>':''}${note}`;
+  return say+`<div class="fb ok"><b>${x.ok?'Das passt.':x.offen?'Noch offen.':x.weg?'Hier wird etwas verschwiegen.':(t.easy?'Das stimmt nicht.':x.anders?'Widerspruch zu gestern gefunden.':'Widerspruch gefunden.')}</b> ${x.x} <span class="muted">(${x.p})</span></div><button class="btn" data-act="vNext">${done?'Zum Protokoll':'Nächste Frage'}</button>`;
 }
 function suspectCards(persons){
   const sel=S.verdacht&&S.verdacht.p;
@@ -539,7 +539,7 @@ const ACT = {
     save(); render(); },
   vBeleg(arg){ const [aid,tid,k]=arg.split(':'); if(+k===0) ACT.vSave(aid,tid); else { T.vwrong.push(+k); TS(aid,tid).fails++; } save(); render(); },
   vSave(aid,tid){ const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], p=t.person; T.vStep='end'; if(ts.got.includes(T.vq)) return; ts.got.push(T.vq);
-    (S.verhoer[p]=S.verhoer[p]||[]).push({q:x.q,ans:x.ans,ok:!!x.ok,offen:!!x.offen,weg:!!x.weg,x:x.x,p:x.p,a:A(aid).title}); if(x.c) (S.clues[p]=S.clues[p]||[]).push({t:x.c,a:A(aid).title,p:x.cp}); },
+    (S.verhoer[p]=S.verhoer[p]||[]).push({q:x.q,ans:x.ans,ok:!!x.ok,offen:!!x.offen,weg:!!x.weg,anders:!!x.anders,x:x.x,p:x.p,a:A(aid).title}); if(x.c) (S.clues[p]=S.clues[p]||[]).push({t:x.c,a:A(aid).title,p:x.cp}); },
   vNext(){ T.vq=null; render(); },
   pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){

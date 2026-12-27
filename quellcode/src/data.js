@@ -1420,7 +1420,7 @@ const AKTEN = [
    {type:'summary', id:'w30', title:'Inhaltsangabe schreiben', needs:'s30'},
    {type:'verhoer', id:'v30f', title:'Verhörraum: Fergus, Teil 2', person:'fergus', drei:true, izzy:'Fergus ist zum zweiten Mal hier. Vergleiche seine Antworten mit dem, was du schon weißt.',
     items:[
-     {q:'Waren Sie nach dem Streit wütend auf Blaine?', ans:'Ein bisschen.', o:['Kapitel 20: Fergus sagt im ersten Verhör, dass er nicht wütend war.','Kapitel 20: Fergus kennt Blaine seit der ersten Klasse.','Kapitel 11: Fergus geht mit Izzy zum Ball.'], p:'S. 185', x:'Gestern hat Fergus noch Nein gesagt. Heute ändert er seine Aussage.', c:'Ändert im zweiten Verhör seine Aussage: Er war doch wütend', cp:'S. 246'},
+     {q:'Waren Sie nach dem Streit wütend auf Blaine?', ans:'Ein bisschen.', anders:true, o:['Kapitel 20: Fergus sagt im ersten Verhör, dass er nicht wütend war.','Kapitel 20: Fergus kennt Blaine seit der ersten Klasse.','Kapitel 11: Fergus geht mit Izzy zum Ball.'], p:'S. 185', x:'Gestern hat Fergus noch Nein gesagt. Heute ändert er seine Aussage.', c:'Ändert im zweiten Verhör seine Aussage: Er war doch wütend', cp:'S. 246'},
      {q:'Welche Beziehung hatten Sie zu Ellison?', ans:'Wir hatten letzten Winter etwas miteinander.', ok:true, p:'S. 53', x:'In Kapitel 5 erinnert sich Fergus an die heimliche Affäre mit Ellison.'},
      {q:'Waren Sie in Blaines Zimmer?', ans:'Nein. Er kam zu mir, und ich habe ihm die Uhr gegeben.', offen:true, p:'S. 248–249', x:'Niemand hat die beiden gesehen, und Blaine ist tot. Es gibt keinen Beweis dafür und keinen dagegen.'}
     ]},
@@ -1442,6 +1442,244 @@ const AKTEN = [
      {src:'Kapitel 30, S. 248', q:'Fergus sollte Blaines Uhr vor Kassidy verstecken.', o:['Kapitel 4: Blaine will seine teure Uhr nicht abgeben.','Kapitel 12: Blaine hat ein zweites Handy.','Kapitel 1: Blaine öffnet eine Flasche Sekt.'], x:'Alle mussten moderne Sachen abgeben. Blaine hat seine Uhr heimlich behalten.'},
      {src:'Kapitel 30, S. 253', q:'Die Polizei hat in Blaines Zimmer Marlowes Manschettenknopf gefunden.', o:['Kapitel 15: Marlowe sucht nachts etwas in Blaines Zimmer.','Kapitel 8: Marlowe spielt Tennis gegen Fergus.','Kapitel 7: Marlowe hilft Izzy in der Buchhandlung.'], x:'Jetzt wissen wir, was Marlowe gesucht hat. Wann er den Knopf verloren hat, wissen wir noch nicht.'}
     ]}
+  ]},
+ {id:'a31', title:'Akte 31', sub:'Kapitel 31', pages:'S. 254–258', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Noch einmal die Party am See. Diesmal folgen wir Marlowe.','Er geht nie auf Partys. Warum ist er heute hier?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Marlowe','Aus der Sicht von Kassidy','Aus der Sicht von Izzy'], p:'S. 254', x:'Ein Er/Sie-Erzähler zeigt uns, was Marlowe denkt und fühlt.'},
+   {q:'Warum kommt Marlowe wirklich zur Party?', o:['Er will Blaine zur Rede stellen.','Er will sich entschuldigen.','Er will schwimmen.'], p:'S. 254', x:'Auf diesen Moment wartet Marlowe schon seit Jahren.'},
+   {q:'Wem hat Marlowe das versprochen?', o:['Seinem toten Bruder Augie','Seiner Mutter','Izzy'], p:'S. 254', x:'Augie war schon tot, als Marlowe ihm das Versprechen gab.'},
+   {q:'Wie reagieren die Gäste auf Marlowe?', o:['Sie staunen und flüstern.','Sie lachen ihn aus.','Niemand bemerkt ihn.'], p:'S. 255', x:'Marlowe geht sonst nie auf Partys. Deshalb sehen ihn alle an.'},
+   {q:'Was verrät Kassidy Marlowe?', o:['Izzy mag ihn.','Izzy hat einen Freund.','Izzy ist krank.'], p:'S. 256', x:'Kassidy merkt auch, dass Marlowe in Izzy verliebt ist.'},
+   {q:'Wie sieht Izzy aus, als Marlowe sie findet?', o:['Sie ist nass und in eine Decke gewickelt.','Sie trägt ein Ballkleid.','Sie hat einen Verband am Arm.'], p:'S. 257', x:'Izzy ist mit der Zipline zum See gefahren und war lange im Wasser.'},
+   {q:'Izzy fragt, warum Marlowe wirklich hier ist. Was macht er?', o:['Er schweigt.','Er erzählt alles.','Er wird laut.'], p:'S. 258', x:'Marlowe möchte die Wahrheit sagen, aber er schafft es nicht.'}
+  ],
+  tasks:[
+   {type:'time', id:'z31', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 31?', o:['Am selben Abend wie Kapitel 27 und 29','Am Tag nach dem Mord','Sechs Monate vor Kapitel 1'], p:'S. 254',
+    kap:'Kapitel 31', label:'Dieselbe Party: Marlowe will Blaine zur Rede stellen.', when:'vor 2 Wochen', t:-13.8},
+   {type:'steps', id:'s31', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Marlowe geht traurig auf Blaines Haustür zu.','Die Gäste staunen, weil Marlowe zur Party kommt.','Marlowe findet Kassidy im Garten.','Kassidy verrät Marlowe, dass Izzy ihn mag.','Marlowe trifft Izzy, die ganz nass ist.','Izzy fragt, warum Marlowe wirklich hier ist.','Izzy geht zur Feuerstelle, weil Marlowe schweigt.']},
+   {type:'summary', id:'w31', title:'Inhaltsangabe schreiben', needs:'s31'},
+   {type:'clues', id:'c31', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Stellt sich seit Jahren ein Treffen mit Blaine vor. Manchmal bringt er Blaine dabei um', a:'marlowe', p:'S. 254'},
+     {t:'War stundenlang im kalten See, statt bei den anderen zu sein', a:'izzy', p:'S. 257'}
+    ]},
+   {type:'link', id:'l31', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 31, S. 254', q:'Marlowe hat seinem toten Bruder versprochen, Blaine zur Rede zu stellen.', o:['Kapitel 10: Marlowes Bruder ist an einer Überdosis gestorben.','Kapitel 8: Marlowe gewinnt beim Tennis gegen Fergus.','Kapitel 25: Marlowe bestellt einen Karamell-Latte.'], x:'Marlowe glaubt also, dass Blaine etwas mit dem Tod seines Bruders zu tun hat.'}
+    ]},
+   {type:'traits', id:'f31', title:'Figurenmappe: Marlowe', person:'marlowe', izzy:'Sammle neue Belege über Marlowe. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Seine Familie hat ein großes Haus in der Nähe vom See', a:'leben', p:'S. 254'},
+     {t:'Fühlt große Trauer, als er zu Blaines Tür geht', a:'innen', p:'S. 254'},
+     {t:'Geht durch das Wohnzimmer, ohne jemanden anzusehen', a:'verhalten', p:'S. 255'}
+    ]}
+  ]},
+ {id:'a32', title:'Akte 32', sub:'Kapitel 32', pages:'S. 259–266', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Marlowe West und Chloe Li sind zum zweiten Mal bei uns.','Hör genau hin: Wer erzählt heute etwas anderes als gestern?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Warum warnt Izzy Marlowe?', o:['Er hat ihre Geheimnisse auch nicht verraten.','Er hat ihr Geld gegeben.','Pilar hat es verlangt.'], p:'S. 259', x:'Izzy findet das fair.'},
+   {q:'Was hat Marlowe nachts in Blaines Zimmer gesucht?', o:['Seinen Manschettenknopf','Das Messer','Blaines Handy'], p:'S. 260–261', x:'Marlowe sagt, dass er den Knopf am Tag von Blaines Tod verloren hat.'},
+   {q:'Woran ist Marlowes Bruder laut Marlowe gestorben?', o:['An Drogen, die Blaine verkauft hat','An den Folgen eines Autounfalls','An einer schweren Krankheit'], p:'S. 261', x:'Marlowes Bruder Augie war erst sechzehn Jahre alt.'},
+   {q:'Wie hat Blaine laut Marlowe reagiert, als er das hörte?', o:['Er wurde blass und weinte.','Er lachte.','Er warf Marlowe raus.'], p:'S. 262', x:'Blaine sagte, dass er das nicht gewusst hat. Marlowe hat ihm geglaubt.'},
+   {q:'Was fehlt an Marlowes Manschettenknopf?', o:['Der Diamant','Der Verschluss','Ein Buchstabe'], p:'S. 263', x:'Marlowe weiß nicht, wann der Diamant verschwunden ist.'},
+   {q:'Was gibt Chloe jetzt zu?', o:['Ihre Beziehung mit Blaine','Den Diebstahl des Handys','Einen Streit mit Izzy'], p:'S. 265', x:'Gestern wollte Chloe noch nicht darüber reden.'},
+   {q:'Was hat Chloe nach dem Streit mit Blaine gemacht?', o:['Sie ist in ihr Zimmer gerannt.','Sie ist zum Strand gegangen.','Sie hat mit Kassidy geredet.'], p:'S. 265', x:'Dort hat sie beschlossen, dass sie mit Blaine fertig ist.'},
+   {q:'Wie beschreibt Chloe Kassidy?', o:['Als treu','Als gefährlich','Als geizig'], p:'S. 266', x:'Chloe sagt: Kassidy hält zu den Menschen, die sie liebt.'}
+  ],
+  tasks:[
+   {type:'time', id:'z32', title:'Zeitleiste', izzy:'Die zweiten Verhöre gehen weiter. Wer war vor Marlowe dran?',
+    q:'Wann spielt Kapitel 32?', o:['Nach dem zweiten Verhör von Izzy','Vor dem zweiten Verhör von Fergus','In der Nacht nach dem Mord'], p:'S. 259–260',
+    kap:'Kapitel 32', label:'Marlowe und Chloe werden zum zweiten Mal verhört.', when:'Tag 4', t:4.3},
+   {type:'steps', id:'s32', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy erzählt Marlowe vom Manschettenknopf.','Izzy redet mit einem Zimmermädchen.','Marlowe gibt zu, dass er nachts in Blaines Zimmer war.','Marlowe erzählt vom Tod seines Bruders.','Marlowe merkt, dass an seinem Knopf der Diamant fehlt.','Chloe gibt zu, dass sie eine Beziehung mit Blaine hatte.','Chloe sagt, dass Kassidy treu ist.']},
+   {type:'summary', id:'w32', title:'Inhaltsangabe schreiben', needs:'s32'},
+   {type:'verhoer', id:'v32m', title:'Verhörraum: Marlowe, Teil 2', person:'marlowe', drei:true, izzy:'Marlowe redet heute mehr als gestern. Aber kann man alles prüfen, was er sagt?',
+    fazit:'Glaubst du Marlowe? Begründe deine Meinung mit einer Aussage aus dem Verhör.',
+    items:[
+     {q:'Warum waren Sie nachts in Blaines Zimmer?', ans:'Ich habe meinen Manschettenknopf gesucht.', ok:true, p:'S. 144', x:'In Kapitel 15 sucht Marlowe mit einer Taschenlampe etwas auf dem Boden.'},
+     {q:'Was ist mit Ihrem Bruder passiert?', ans:'Er ist an einer Überdosis gestorben.', ok:true, p:'S. 100', x:'Das wissen wir schon aus Kapitel 10.'},
+     {q:'Wann haben Sie den Knopf verloren?', ans:'Vor dem Strand. Blaine und ich haben geredet. Dann hat er mich umarmt.', offen:true, p:'S. 261–263', x:'Niemand war dabei, und Blaine ist tot. Es gibt keinen Beweis dafür und keinen dagegen.', c:'Hat für das Gespräch in Blaines Zimmer keinen Zeugen', cp:'S. 263'}
+    ]},
+   {type:'verhoer', id:'v32c', title:'Verhörraum: Chloe, Teil 2', person:'chloe', drei:true, izzy:'Chloe hat gestern nicht alles erzählt. Vergleiche ihre Antworten mit dem ersten Verhör.',
+    fazit:'Was hat Chloe gestern anders erzählt? Warum könnte sie das getan haben?',
+    items:[
+     {q:'Hatten Sie eine Beziehung mit Blaine?', ans:'Ja.', ok:true, p:'S. 84–86', x:'In Kapitel 9 schreiben sich Chloe und Blaine heimlich Nachrichten.'},
+     {q:'Haben Sie sich nach dem Strand mit Blaine gestritten?', ans:'Ja. Er wollte frei sein, um andere Mädchen zu treffen.', anders:true, o:['Kapitel 24: Chloe sagt, dass sie Blaine nach dem Strand nicht mehr gesehen hat.','Kapitel 24: Chloe sagt, dass Kassidy im Meer in Gefahr war.','Kapitel 24: Chloe sagt, dass Fergus beim Tennis ausgeflippt ist.'], p:'S. 208', x:'Gestern hat Chloe gelogen. Heute gibt sie den Streit zu.', c:'Gibt erst im zweiten Verhör den Streit mit Blaine zu', cp:'S. 265'},
+     {q:'Was haben Sie nach dem Streit gemacht?', ans:'Ich war in meinem Zimmer.', offen:true, p:'S. 265', x:'Chloe nennt niemanden, der sie dort gesehen hat. Wir können das noch nicht prüfen.', c:'Hat für die Zeit nach dem Streit keinen Zeugen', cp:'S. 265'}
+    ]},
+   {type:'clues', id:'c32', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat laut Marlowe die Drogen verkauft, an denen Augie gestorben ist', a:'blaine', p:'S. 261'},
+     {t:'Am eigenen Manschettenknopf fehlt der Diamant', a:'marlowe', p:'S. 263'}
+    ]},
+   {type:'link', id:'l32', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 32, S. 261', q:'Marlowe sagt: Blaine hat seinem Bruder die Drogen verkauft.', o:['Kapitel 25: Marlowe hat „gute Gründe“, nicht auf Blaines Partys zu gehen.','Kapitel 18: Marlowe sagt, dass Ellison allein bei Blaine war.','Kapitel 28: Marlowe sitzt am Springbrunnen.'], x:'Jetzt kennen wir den Grund, den Marlowe in der Buchhandlung nicht nennen wollte.'}
+    ]}
+  ]},
+ {id:'a33', title:'Akte 33', sub:'Kapitel 33', pages:'S. 267–270', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Immer noch dieselbe Party. Jetzt sitzen wir mit Ellison am Feuer.','Achte darauf, wie er reagiert, wenn er wütend wird.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Ellison','Aus der Sicht von Fergus','Aus der Sicht von Nestor'], p:'S. 267', x:'Ein Er/Sie-Erzähler zeigt uns, was Ellison denkt und fühlt.'},
+   {q:'Was spielen die Jungen am Feuer?', o:['Pantomime','Karten','Schach'], p:'S. 267', x:'Fergus spielt Robin Hood vor, und die anderen raten.'},
+   {q:'Was ist früher zwischen Fergus und Marlowe passiert?', o:['Fergus warf ihm ein Gummimesser an den Kopf.','Marlowe hat Fergus bestohlen.','Sie waren beste Freunde.'], p:'S. 267–268', x:'Danach hat Marlowes Bruder Fergus verprügelt.'},
+   {q:'Was gefällt Ellison an Izzy und Fergus?', o:['Es war ihnen egal, dass er rudert.','Sie rudern auch.','Sie sind reich.'], p:'S. 268', x:'Viele andere sind nur nett zu Ellison, weil er so erfolgreich ist.'},
+   {q:'Was macht Ellison, als Nestor schlecht über Chloe redet?', o:['Er drückt Nestors Hand ganz fest.','Er lacht mit.','Er holt Blaine.'], p:'S. 269', x:'Ellison lässt erst los, als Marlowe etwas sagt.'},
+   {q:'Wozu gratuliert Marlowe Ellison?', o:['Zum Landesrekord','Zum Geburtstag','Zum Schulabschluss'], p:'S. 270', x:'Ellison hat den Rekord an diesem Tag geschafft.'},
+   {q:'Was sagt Fergus über Marlowe?', o:['Er hasst ihn.','Er bewundert ihn.','Er vermisst ihn.'], p:'S. 270', x:'Ellison antwortet: Fergus soll lernen, was Neid ist und was Hass ist.'}
+  ],
+  tasks:[
+   {type:'time', id:'z33', title:'Zeitleiste', izzy:'Achte auf die Überschrift über dem Kapitel.',
+    q:'Wann spielt Kapitel 33?', o:['Auf der Party zwei Wochen vor Kapitel 1','Auf der Weihnachtsfeier vor sechs Monaten','Am Morgen nach dem Mord'], p:'S. 267',
+    kap:'Kapitel 33', label:'Dieselbe Party: Ellison streitet am Feuer mit Nestor.', when:'vor 2 Wochen', t:-13.7},
+   {type:'steps', id:'s33', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Fergus spielt am Feuer Pantomime.','Marlowe kommt vom Waldrand dazu.','Ellison sieht, wie Izzy und Kassidy Räder schlagen.','Chloe flüstert Blaine am Pool etwas ins Ohr.','Ellison drückt Nestors Hand ganz fest.','Marlowe gratuliert Ellison zum Landesrekord.','Fergus sagt, dass er Marlowe hasst.']},
+   {type:'summary', id:'w33', title:'Inhaltsangabe schreiben', needs:'s33'},
+   {type:'clues', id:'c33', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat Marlowe früher ein schweres Gummimesser an den Kopf geworfen', a:'fergus', p:'S. 268'},
+     {t:'Tut Nestor weh, weil der schlecht über Chloe redet', a:'ellison', p:'S. 269'}
+    ]},
+   {type:'link', id:'l33', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 33, S. 269', q:'Ellison drückt Nestors Hand so fest, dass es wehtut.', o:['Kapitel 14: Ellison packt Fergus in der Umkleide an der Kehle.','Kapitel 3: Ellison schaut durch ein Fernglas.','Kapitel 19: Ellison denkt an seine Mutter.'], x:'Wenn Ellison wütend ist, wird er manchmal grob.'}
+    ]},
+   {type:'rels', id:'r33', title:'Beziehungen klären', izzy:'Wie stehen die Personen zueinander? Deine Antwort kommt in die Figurenkonstellation.', items:[
+     {a:'fergus', b:'marlowe', q:'Wie steht Fergus zu Marlowe?', o:['Fergus hasst Marlowe.','Fergus ist in Marlowe verliebt.','Fergus kennt Marlowe nicht.'], c:'n', l:'Fergus hasst Marlowe', p:'S. 270'}]},
+   {type:'traits', id:'f33', title:'Figurenmappe: Ellison', person:'ellison', izzy:'Sammle Belege über Ellison. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Ist genervt, wenn Leute nur wegen seiner Rudererfolge nett sind', a:'innen', p:'S. 268'},
+     {t:'Hält Nestors Faust fest und verteidigt Chloe', a:'verhalten', p:'S. 269'},
+     {t:'Hat seit dem Vorfall in der Umkleide nicht mehr mit Fergus gesprochen', a:'bez', p:'S. 268'}
+    ]}
+  ]},
+ {id:'a34', title:'Akte 34', sub:'Kapitel 34', pages:'S. 271–279', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Ellison Stephens und Kassidy Logan sind die Letzten für heute.','Beide haben uns gestern nicht alles gesagt. Was fehlt noch?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was hatte Ellison gestern verschwiegen?', o:['Er war ein paar Stunden vor Mr Bensons Tod bei ihm.','Er kannte Mr Benson gar nicht.','Er hat Blaine auf der Insel geschlagen.'], p:'S. 271', x:'Mr Benson hat Ellison bei sich zu Hause Nachhilfe gegeben.'},
+   {q:'Warum war die Nachhilfe bei Mr Benson zu Hause?', o:['Niemand sollte davon erfahren.','Die Schule war geschlossen.','Mr Benson hatte kein Auto.'], p:'S. 272', x:'Ellison wollte nicht, dass jemand von seinen schlechten Noten hört.'},
+   {q:'Hat die Polizei das Messer gefunden?', o:['Nein, sie sucht es noch.','Ja, es lag im Garten.','Ja, es war bei Izzy.'], p:'S. 274', x:'Die Polizei darf noch nicht das ganze Haus durchsuchen.'},
+   {q:'Worüber haben Kassidy und Blaine an dem Abend gestritten, an dem er starb?', o:['Über Chloe','Über das College','Über Geld'], p:'S. 275–276', x:'Kassidy sagt, dass Blaine sie mit Chloe betrogen hat.'},
+   {q:'Wie hat Kassidy von Blaine und Chloe erfahren?', o:['Durch eine Nachricht auf Blaines Handy','Durch Izzy','Durch Ellison'], p:'S. 276', x:'In der Nachricht waren viele Herzen und Kuss-Emojis.'},
+   {q:'Woher weiß die Polizei, dass Blaine noch ein Handy hatte?', o:['Er hat seinen Eltern geschrieben.','Sie hat es in seinem Zimmer gefunden.','Fergus hat es verraten.'], p:'S. 277', x:'Alle hatten ihr Handy abgegeben. Trotzdem kam am Morgen eine Nachricht von Blaine an.'},
+   {q:'Wovor hat Izzy Angst?', o:['Vor den Nachrichten auf dem Handy','Vor Ellison','Vor dem Sturm'], p:'S. 277', x:'Izzy hofft, dass Blaine die Nachrichten gelöscht hat.'},
+   {q:'Was erzählt Kassidy den Ermittlern nicht?', o:['Dass ihre Eltern gestritten haben','Dass sie traurig ist','Dass sie Blaine geliebt hat'], p:'S. 278', x:'Izzy merkt, dass Kassidy ihren Vater schützen will.'},
+   {q:'Was sagt Pilar am Ende?', o:['Man muss die sechs im Auge behalten.','Der Fall ist gelöst.','Alle sind unschuldig.'], p:'S. 279', x:'Die Ermittler glauben, dass noch jemand etwas Wichtiges verschweigt.'}
+  ],
+  tasks:[
+   {type:'time', id:'z34', title:'Zeitleiste', izzy:'Wer wurde an diesem Tag schon verhört?',
+    q:'Wann spielt Kapitel 34?', o:['Nach dem zweiten Verhör von Chloe','Vor dem zweiten Verhör von Izzy','Auf der Party am See'], p:'S. 266 und 271',
+    kap:'Kapitel 34', label:'Ellison und Kassidy werden zum zweiten Mal verhört.', when:'Tag 4', t:4.4},
+   {type:'steps', id:'s34', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Ellison droht mit dem Fernsehsender seiner Mutter.','Ellison gibt zu, dass er bei Mr Benson zu Hause war.','Ellison redet über Fergus und seinen Ruf.','Detective Cates sagt, dass er noch nach dem Messer sucht.','Kassidy erzählt vom Streit wegen Chloe.','Detective Cates fragt nach Blaines zweitem Handy.','Pilar will die sechs im Auge behalten.']},
+   {type:'summary', id:'w34', title:'Inhaltsangabe schreiben', needs:'s34'},
+   {type:'verhoer', id:'v34e', title:'Verhörraum: Ellison, Teil 2', person:'ellison', drei:true, izzy:'Ellison ist genervt. Passen seine Antworten zu dem, was du über ihn weißt?',
+    items:[
+     {q:'Was war zwischen Ihnen und Fergus?', ans:'Mir hat es nichts bedeutet.', o:['Kapitel 33: Ellison kann Fergus nicht in die Augen sehen, ohne etwas zu fühlen.','Kapitel 33: Ellison rät beim Pantomimespiel „Peter Pan“.','Kapitel 8: Ellison spielt mit Kassidy Tennis.'], p:'S. 270', x:'Ellison fühlt noch etwas für Fergus. Er will nur nicht darüber nachdenken.', c:'Behauptet, dass Fergus ihm nichts bedeutet hat', cp:'S. 272–273'},
+     {q:'Warum sollte niemand davon wissen?', ans:'Ich wollte meinen Ruf schützen.', ok:true, p:'S. 53', x:'Schon in Kapitel 5 musste Fergus versprechen, dass er über die Affäre schweigt.'},
+     {q:'Haben Sie das Messer angefasst?', ans:'Nein. Meine Fingerabdrücke werden Sie darauf nicht finden.', offen:true, p:'S. 274', x:'Das Messer ist noch verschwunden. Deshalb kann niemand die Fingerabdrücke prüfen.'}
+    ]},
+   {type:'verhoer', id:'v34k', title:'Verhörraum: Kassidy, Teil 2', person:'kassidy', drei:true, izzy:'Kassidy war schon in Akte 16 im Verhör. Erinnerst du dich an ihre Antworten?',
+    fazit:'Was hat Kassidy gestern anders erzählt? Und was verschweigt sie heute? Warum könnte sie das tun?',
+    items:[
+     {q:'Haben Sie sich mit Blaine gestritten?', ans:'Ja. Wir haben uns wegen Chloe gestritten.', anders:true, o:['Kapitel 16: Kassidy sagt, dass sie nie wegen etwas Wichtigem gestritten haben.','Kapitel 16: Kassidy sagt, dass die Woche auf der Insel ihre Idee war.','Kapitel 4: Kassidy erzählt die Geschichte von Cara Ashwood.'], p:'S. 154', x:'Gestern hat Kassidy den Streit verschwiegen. Heute gibt sie ihn zu.', c:'Gibt erst im zweiten Verhör den Streit mit Blaine zu', cp:'S. 276'},
+     {q:'Seit wann wussten Sie von Blaine und Chloe?', ans:'Seit ein paar Wochen.', ok:true, p:'S. 241', x:'Auf der Party vor zwei Wochen war Kassidy schon wütend auf Chloe.'},
+     {q:'War Ihr Vater in letzter Zeit gestresst?', ans:'Mir ist nichts aufgefallen.', weg:true, o:['Kapitel 23: Kassidy macht sich Sorgen, weil ihr Vater so erschöpft aussieht.','Kapitel 23: Kassidy bekommt eine Yacht.','Kapitel 29: Kassidy entdeckt Chloe am Buffet.'], p:'S. 201', x:'Kassidy macht sich schon lange Sorgen um ihren Vater. Der Polizei sagt sie das nicht.', c:'Verschweigt der Polizei die Sorgen um ihren Vater', cp:'S. 278'}
+    ]},
+   {type:'clues', id:'c34', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat am Abend von Blaines Tod mit ihm gestritten', a:'kassidy', p:'S. 275–276'},
+     {t:'Hat Angst vor den Nachrichten auf Blaines zweitem Handy', a:'izzy', p:'S. 277'}
+    ]},
+   {type:'link', id:'l34', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 34, S. 277', q:'Die Polizei glaubt, dass Blaine noch ein zweites Handy hatte.', o:['Kapitel 12: Blaine fällt vor Izzy ein kleines schwarzes Handy aus der Tasche.','Kapitel 4: Kassidy sammelt alle Handys ein.','Kapitel 9: Chloe löscht eine Zeile.'], x:'Izzy weiß also schon lange von dem Handy. Der Polizei sagt sie das nicht.'}
+    ]},
+   {type:'traits', id:'f34', title:'Figurenmappe: Ellison', person:'ellison', izzy:'Im Verhör erfährst du mehr über Ellison. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Will seit seiner Kindheit zu den Olympischen Spielen', a:'innen', p:'S. 273'},
+     {t:'Muss doppelt so gut sein wie andere, weil es nur wenige Schwarze Ruderer gibt', a:'leben', p:'S. 273'},
+     {t:'Steht im Verhör auf und läuft hin und her', a:'verhalten', p:'S. 272'}
+    ]}
+  ]},
+ {id:'a35', title:'Akte 35', sub:'Kapitel 35', pages:'S. 280–283', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Das Ende der Party. Und der Anfang von allem, was danach passiert.','Heute kannst du den ganzen Abend zusammensetzen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Aus wessen Sicht wird erzählt?', o:['Aus der Sicht von Marlowe','Aus der Sicht von Kassidy','Aus der Sicht von Blaine'], p:'S. 280', x:'Ein Er/Sie-Erzähler zeigt uns, was Marlowe denkt und fühlt.'},
+   {q:'Wo trifft Marlowe Kassidy?', o:['In der Küche','Am Pool','Im Auto'], p:'S. 280', x:'Kassidy steht dort allein in einer dunklen Ecke.'},
+   {q:'Wen beobachtet Kassidy durchs Fenster?', o:['Chloe und Ellison','Izzy und Blaine','Fergus und Nestor'], p:'S. 280–281', x:'Die beiden sitzen am Pool.'},
+   {q:'Woran merkt man, dass es Kassidy nicht gut geht?', o:['Sie wischt eine Träne weg.','Sie schreit.','Sie fällt hin.'], p:'S. 281', x:'Kassidy sagt aber, dass alles in Ordnung ist.'},
+   {q:'Wozu lädt Kassidy Marlowe ein?', o:['Zu einer Woche auf Ashwood Manor','Zu einem Filmabend','Zu einem Tennisspiel'], p:'S. 282', x:'Izzy weiß noch nichts von der Einladung.'},
+   {q:'Warum lädt Kassidy ihn ein?', o:['Sie will Izzy eine Freude machen.','Blaine will es so.','Ihr Vater will es so.'], p:'S. 281–282', x:'Kassidy weiß, dass Izzy Marlowe mag.'},
+   {q:'Warum folgt Marlowe Blaine jetzt nicht mehr?', o:['Auf der Insel kann er ungestört mit ihm reden.','Er hat Blaine verziehen.','Blaine ist weggefahren.'], p:'S. 282', x:'Marlowe denkt: Dort sieht niemand, wie er Blaine zur Rede stellt.'},
+   {q:'Was fühlt Marlowe am Ende?', o:['Hoffnung','Langeweile','Angst'], p:'S. 283', x:'Marlowe freut sich darauf, Izzy besser kennenzulernen.'}
+  ],
+  tasks:[
+   {type:'time', id:'z35', title:'Zeitleiste', izzy:'Wie viele Kapitel erzählen inzwischen von diesem Abend?',
+    q:'Wann spielt Kapitel 35?', o:['Direkt nach Kapitel 33, auf derselben Party','Einen Monat nach Kapitel 33','Vor Kapitel 27, bei der Ankunft auf der Party'], p:'S. 280',
+    kap:'Kapitel 35', label:'Ende der Party: Kassidy lädt Marlowe nach Ashwood Manor ein.', when:'vor 2 Wochen', t:-13.6},
+   {type:'steps', id:'s35', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Marlowe wartet im Schatten der Bäume auf Blaine.','Marlowe folgt Blaine ins Haus.','Marlowe trifft Kassidy in der Küche.','Marlowe erfährt, dass Izzy schon gegangen ist.','Kassidy lädt Marlowe nach Ashwood Manor ein.','Kassidy droht ihm im Spaß, damit er nichts verrät.','Marlowe verlässt das Haus und fühlt Hoffnung.']},
+   {type:'summary', id:'w35', title:'Inhaltsangabe schreiben', needs:'s35'},
+   {type:'steps', id:'p35', title:'Ein Abend, fünf Kapitel', izzy:'Die Party am See wird in Kapitel 27, 29, 31, 33 und 35 erzählt. Setze den Abend zusammen. Was passiert zuerst, was zuletzt?',
+    items:['Izzy weicht Blaines Umarmung aus. (Izzys Sicht)','Kassidy entdeckt Chloe am Buffet. (Kassidys Sicht)','Marlowe kommt auf der Party an. (Marlowes Sicht)','Marlowe trifft die nasse Izzy. (Marlowes Sicht)','Ellison drückt Nestors Hand. (Ellisons Sicht)','Kassidy lädt Marlowe nach Ashwood Manor ein. (Marlowes Sicht)']},
+   {type:'clues', id:'c35', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Will Blaine auf der Insel zur Rede stellen, ohne dass es jemand sieht', a:'marlowe', p:'S. 282'},
+     {t:'Weint heimlich auf Blaines Party', a:'kassidy', p:'S. 281'}
+    ]},
+   {type:'link', id:'l35', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 35, S. 282', q:'Kassidy lädt Marlowe ein. Izzy soll noch nichts davon wissen.', o:['Kapitel 2: Kassidy verrät Izzy, dass Marlowe mitkommt.','Kapitel 6: Marlowe fragt nach Isadora.','Kapitel 23: Kassidys Vater erlaubt nur, dass Izzy mitkommt.'], x:'Elf Tage nach der Party verrät Kassidy ihr Geheimnis.'}
+    ]}
+  ]},
+ {id:'a36', title:'Akte 36', sub:'Kapitel 36', pages:'S. 284–292', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Ein Sturm kommt. Bis Freitag kann niemand die Insel verlassen. Auch wir nicht.','Zeit für eine Pause. Und dann ordnen wir, was wir schon wissen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was sagt Marlowe über Blaine?', o:['Er hasst ihn seit Jahren.','Er vermisst ihn.','Er kannte ihn kaum.'], p:'S. 284', x:'Marlowe sagt noch einmal, dass er ein Motiv hat.'},
+   {q:'Warum können alle erst am Freitag nach Hause?', o:['Wegen des Sturms','Die Yacht ist weg.','Pilar hat alle Schlüssel.'], p:'S. 285', x:'Bei einem Sturm fährt keine Fähre.'},
+   {q:'Woher hatte Kassidy laut Izzy die Pillen?', o:['Aus Blaines Zimmer','Von einer Ärztin','Von Chloe'], p:'S. 285', x:'Izzy hat Angst, dass Kassidy zu viel davon nimmt.'},
+   {q:'Was passiert in Izzys Lieblingsfilm?', o:['Ein Mann wird erstochen.','Ein Schiff geht unter.','Ein Haus brennt ab.'], p:'S. 286–287', x:'Im Film sucht die Frau des Opfers den Mörder.'},
+   {q:'Was ist an Marlowe besonders?', o:['Er kann Wörter schmecken.','Er kann keine Farben sehen.','Er vergisst alle Namen.'], p:'S. 288–289', x:'Das nennt man Synästhesie. Das Wort „Sand“ schmeckt für ihn wie ein Sandwich.'},
+   {q:'Wonach schmeckt für ihn der Name „Isadora“?', o:['Nach einem Essen seiner Mutter','Nach Salzwasser','Nach Kaffee'], p:'S. 289–291', x:'Es ist seine liebste Erinnerung: ein Abend mit der ganzen Familie.'},
+   {q:'Was macht Izzy am Strand?', o:['Sie küsst Marlowe.','Sie sucht das Messer.','Sie läuft weg.'], p:'S. 291', x:'Danach gehen die beiden Hand in Hand zurück.'},
+   {q:'Wo bleiben die Ermittler während des Sturms?', o:['Auch in Ashwood Manor','Auf der Fähre','In der Stadt'], p:'S. 291', x:'Izzy gefällt das gar nicht.'}
+  ],
+  tasks:[
+   {type:'time', id:'z36', title:'Zeitleiste', izzy:'Was ist kurz vorher passiert?',
+    q:'Wann spielt Kapitel 36?', o:['Nach allen zweiten Verhören','Vor den ersten Verhören','Am Freitag, als die Fähre kommt'], p:'S. 284',
+    kap:'Kapitel 36', label:'Izzy und Marlowe sind am Strand. Ein Sturm zieht auf.', when:'Tag 4', t:4.5},
+   {type:'steps', id:'s36', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy trifft Marlowe im Speisesaal.','Marlowe erzählt vom Sturm und von der Fähre.','Izzy und Marlowe gehen an den Strand.','Izzy erzählt von ihrem Lieblingsfilm.','Marlowe erklärt, dass er Wörter schmecken kann.','Izzy küsst Marlowe.','Detective Cates sagt, dass die Ermittler im Haus bleiben.']},
+   {type:'summary', id:'w36', title:'Inhaltsangabe schreiben', needs:'s36'},
+   {type:'mc', id:'m36', title:'Stand der Ermittlung', izzy:'Alle zweiten Verhöre sind vorbei. Was wissen wir schon? Was fehlt noch? Entscheide bei jeder Frage.', items:[
+     {q:'Wem gehört der Manschettenknopf?', o:['Das ist geklärt.','Das ist noch offen.'], p:'S. 261', x:'Der Knopf gehört Marlowe. Er hat es selbst zugegeben.'},
+     {q:'Wo ist das goldene Messer?', o:['Das ist noch offen.','Das ist geklärt.'], p:'S. 274', x:'Die Polizei sucht es noch. Auch Izzy weiß nicht, wo es ist.'},
+     {q:'Warum hasst Marlowe Blaine?', o:['Das ist geklärt.','Das ist noch offen.'], p:'S. 261', x:'Marlowe sagt: Blaine hat seinem Bruder die Drogen verkauft, an denen er starb.'},
+     {q:'Wo ist Blaines zweites Handy?', o:['Das ist noch offen.','Das ist geklärt.'], p:'S. 277', x:'Es war nicht in seinem Zimmer. Izzy will es auch finden.'},
+     {q:'Wer hat die heimliche Liste geschrieben?', o:['Das ist geklärt.','Das ist noch offen.'], p:'S. 227', x:'Es war Izzy. Wir Leser wissen das. Die Polizei weiß es nicht.'},
+     {q:'Was ist in Chloes roter Ampulle?', o:['Das ist noch offen.','Das ist geklärt.'], p:'S. 225', x:'Chloe sagt „Parfüm“. Izzy glaubt ihr nicht. Mehr wissen wir noch nicht.'}]},
+   {type:'clues', id:'c36', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Sagt offen, dass der Hass auf Blaine schon Jahre alt ist', a:'marlowe', p:'S. 284'},
+     {t:'Will Blaines zweites Handy heimlich suchen', a:'izzy', p:'S. 291'}
+    ]},
+   {type:'link', id:'l36', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 36, S. 290–291', q:'Der Name „Isadora“ schmeckt für Marlowe nach seiner liebsten Erinnerung.', o:['Kapitel 7: Der Name auf Izzys Schild weckt eine alte Erinnerung in Marlowe.','Kapitel 2: Izzys Mutter nennt sie Isadora.','Kapitel 18: Marlowe spricht mit der Polizei.'], x:'Jetzt verstehen wir, warum Marlowe sie immer Isadora nennt.'},
+     {src:'Kapitel 36, S. 286–287', q:'Izzy redet über einen Film, in dem ein Mann erstochen wird.', o:['Kapitel 2: „The Secret of the Ruby Dagger“ ist der Lieblingsfilm von Izzy und Kassidy.','Kapitel 14: Blaine verkauft am See Tabletten.','Kapitel 25: Izzy malt ein Herz auf einen Becher.'], x:'Im Film und auf der Insel passiert etwas Ähnliches. Izzy bekommt davon Gänsehaut.'}
+    ]},
+   {type:'rels', id:'r36', title:'Beziehungen im Wandel', izzy:'Diese Beziehung hat sich wieder verändert. Deine Antwort kommt in die Figurenkonstellation.', items:[
+     {a:'izzy', b:'marlowe', q:'Wie stehen Izzy und Marlowe jetzt zueinander?', o:['Sie sind verliebt und zeigen es auch.','Sie gehen sich aus dem Weg.','Sie sind nur Bekannte.'], c:'g', l:'verliebt', p:'S. 291'}]}
   ]}
 ];
 
@@ -1490,7 +1728,13 @@ const GLOSSAR = {
  zipline:{w:'Zipline', re:/Zipline/, text:['Eine <b>Zipline</b> ist ein langes Seil. Man hält sich an einem Griff fest und rutscht daran nach unten.']},
  chauffeur:{w:'Chauffeur', re:/Chauffeur/, text:['Ein <b>Chauffeur</b> fährt andere Menschen mit dem Auto. Das ist sein Beruf.']},
  abscheu:{w:'Abscheu', re:/Abscheu/, text:['<b>Abscheu</b> ist ein starkes Gefühl: Man findet jemanden oder etwas sehr schlimm und eklig.']},
- gestehen:{w:'Geständnis', re:/Geständnis/, text:['Bei einem <b>Geständnis</b> gibt eine Person zu, dass sie etwas getan hat.']}
+ gestehen:{w:'Geständnis', re:/Geständnis/, text:['Bei einem <b>Geständnis</b> gibt eine Person zu, dass sie etwas getan hat.']},
+ rede:{w:'jemanden zur Rede stellen', re:/zur Rede (?:zu )?stell[a-z]+/, text:['<b>Jemanden zur Rede stellen</b> heißt: Man fragt eine Person direkt, warum sie etwas Schlimmes getan hat.']},
+ pantomime:{w:'Pantomime', re:/Pantomime/, text:['Bei einer <b>Pantomime</b> spielt man etwas ohne Worte vor. Die anderen raten, was es ist.']},
+ rekord:{w:'Landesrekord', re:/Landesrekord/, text:['Ein <b>Landesrekord</b> ist die beste Leistung, die es in einem Land bisher gab.']},
+ ruf:{w:'der Ruf', re:/(?:meinen|seinen) Ruf(?![a-zäöüß])/, text:['Der <b>Ruf</b> ist das, was andere Menschen über eine Person denken.']},
+ faehre:{w:'Fähre', re:/Fähre/, text:['Eine <b>Fähre</b> ist ein Schiff. Sie bringt Menschen und Autos über das Wasser.']},
+ synaesthesie:{w:'Synästhesie', re:/Synästhesie/, text:['Bei einer <b>Synästhesie</b> arbeiten zwei Sinne zusammen. Manche Menschen schmecken Wörter, andere sehen Farben, wenn sie Musik hören.']}
 };
 const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
     'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',

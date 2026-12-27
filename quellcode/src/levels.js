@@ -555,6 +555,118 @@ const LEVELS = {
     {q:'Welches Tier sieht man an Pilars Kleidung? Schau auf Seite 243 nach.', o:['einen Vogel','eine Katze','einen Fisch'], x:'An ihrer Weste ist ein kleiner silberner Vogel.'}
    ]}
  },
+ a31:{
+  f:{quiz:[0,1,2,3,4,5,6], steps:[0,1,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     cloze:{text:'Kapitel 31 des Romans „Suddenly a Murder“ von Lauren Muñoz zeigt die Party aus der Sicht von {0}. Er will {1} zur Rede stellen. Das hat er seinem toten {2} versprochen. Zuerst redet er mit {3}. Später trifft er Izzy, die ganz {4} ist.',
+            gaps:['Marlowe','Blaine','Bruder','Kassidy','nass']}},
+  av:{
+   clues:[{t:'Er will mit Blaine über seinen toten Bruder reden.', a:'marlowe', p:'S. 254'},{t:'Sie war lange im kalten Wasser.', a:'izzy', p:'S. 257'}],
+   kurz:['Das ist wieder die Party bei Blaine. Jetzt sehen wir, was Marlowe denkt.','Marlowe geht sonst nie auf Partys.','Er ist traurig. Sein Bruder Augie ist tot.','Marlowe ist wütend auf Blaine. Er will mit ihm reden.','Im Garten trifft Marlowe Kassidy.','Kassidy sagt: Izzy mag dich!','Dann trifft Marlowe Izzy. Sie ist ganz nass. Sie war im See.','Izzy fragt: Warum bist du wirklich hier?','Marlowe sagt nichts. Izzy geht weg.'],
+   words:[['traurig','man möchte weinen'],['der Garten','dort wachsen Gras und Blumen beim Haus'],['nass','voll Wasser'],['wirklich','echt, nicht gelogen']],
+   quiz:[
+    {q:'Richtig oder falsch? Marlowe ist wütend auf Blaine.', o:['Richtig','Falsch'], x:'Richtig. Er will mit ihm reden.'},
+    {q:'Richtig oder falsch? Izzy ist ganz nass.', o:['Richtig','Falsch'], x:'Richtig. Sie war im See.'},
+    {q:'Richtig oder falsch? Marlowe sagt Izzy, warum er hier ist.', o:['Falsch','Richtig'], x:'Falsch. Er sagt nichts.'},
+    {q:'Wie heißt Marlowes Bruder? Schau auf Seite 254 nach.', o:['Augie','Nestor','Miguel'], x:'Der Bruder heißt Augie.'},
+    {q:'Wohin springen Blaine und seine Freunde? Schau auf Seite 255 nach.', o:['in den Pool','ins Meer','in ein Auto'], x:'Sie springen vom Dach in den Pool.'}
+   ]}
+ },
+ a32:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,2,3,4,5], clues:[0,1], links:[0],
+     verh:{v32m:['Ich glaube Marlowe, weil …','Ich glaube Marlowe nicht, weil …','Marlowe sagt, dass …'], v32c:['Gestern hat Chloe gesagt, dass …','Heute sagt sie, dass …','Vielleicht hat sie gelogen, weil …']},
+     cloze:{text:'In Kapitel 32 des Romans „Suddenly a Murder“ von Lauren Muñoz wird {0} noch einmal verhört. Er hat nachts seinen {1} in Blaines Zimmer gesucht. Er sagt, dass Blaine seinem Bruder {2} verkauft hat. Danach wird {3} verhört. Sie gibt zu, dass sie eine {4} mit Blaine hatte.',
+            gaps:['Marlowe','Manschettenknopf','Drogen','Chloe','Beziehung']}},
+  av:{
+   clues:[{t:'An seinem Knopf fehlt ein teurer Stein.', a:'marlowe', p:'S. 263'},{t:'Sie sagt jetzt: Ich war mit Blaine zusammen.', a:'chloe', p:'S. 265'}],
+   verh:{
+    v32m:{izzy:'Marlowe erzählt heute mehr. Stimmt das, was er sagt?', fazit:null, starts:['Marlowe sagt: …','Das stimmt. …'], items:[
+     {q:'Waren Sie nachts in Blaines Zimmer?', ans:'Ja. Ich habe meinen Knopf gesucht.', ok:true, p:'S. 144', x:'Ja. Izzy hat ihn in der Nacht gesehen.'},
+     {q:'Was ist mit Ihrem Bruder passiert?', ans:'Er hat Drogen genommen und ist gestorben.', ok:true, p:'S. 100', x:'Ja. Das wissen wir schon aus Kapitel 10.'}]},
+    v32c:{izzy:'Chloe weint. Stimmt das, was sie sagt?', fazit:null, starts:['Chloe sagt: …','Das stimmt. …'], items:[
+     {q:'Waren Sie mit Blaine zusammen?', ans:'Ja.', ok:true, p:'S. 84–86', x:'Ja. Chloe und Blaine haben sich heimlich geschrieben.'},
+     {q:'Haben Sie nach dem Strand mit Blaine gestritten?', ans:'Ja.', ok:true, p:'S. 113–114', x:'Ja. Aber im ersten Verhör hat Chloe das nicht gesagt.', c:'Sie hat mit Blaine gestritten. Das sagt sie erst jetzt.', cp:'S. 265'}]}},
+   kurz:['Jetzt ist Marlowe wieder im Verhör. Izzy hört heimlich zu.','Marlowe sagt: Ich war nachts in Blaines Zimmer. Ich habe meinen Knopf gesucht.','Er sagt: Blaine hat meinem Bruder Drogen verkauft. Mein Bruder ist daran gestorben.','Marlowe war sehr wütend auf Blaine.','Er sagt: Ich habe mit Blaine geredet. Blaine hat geweint.','An Marlowes Knopf fehlt ein teurer Stein. Marlowe weiß nicht, wo der Stein ist.','Dann kommt Chloe ins Verhör.','Chloe weint. Sie sagt: Ja, ich war mit Blaine zusammen.','Sie sagt auch: Wir haben gestritten. Dann war ich in meinem Zimmer.'],
+   words:[['das Verhör','die Polizei stellt viele Fragen'],['der Knopf','ein kleines Teil an der Kleidung, zum Zumachen'],['fehlen','nicht da sein'],['der Stein','hier: ein kleiner, sehr teurer Diamant']],
+   quiz:[
+    {q:'Richtig oder falsch? Marlowe hat nachts seinen Knopf gesucht.', o:['Richtig','Falsch'], x:'Richtig. Er war in Blaines Zimmer.'},
+    {q:'Richtig oder falsch? Der Stein ist noch am Knopf.', o:['Falsch','Richtig'], x:'Falsch. Der Stein fehlt.'},
+    {q:'Richtig oder falsch? Chloe war mit Blaine zusammen.', o:['Richtig','Falsch'], x:'Richtig. Jetzt sagt sie es der Polizei.'},
+    {q:'Wie alt war Marlowes Bruder? Schau auf Seite 261 nach.', o:['sechzehn','zehn','dreißig'], x:'Der Bruder war sechzehn Jahre alt.'},
+    {q:'Was soll das Zimmermädchen Kassidy bringen? Schau auf Seite 260 nach.', o:['eine Tasse Tee','ein Buch','ein Handtuch'], x:'Sie soll Kassidy eine Tasse Tee bringen.'}
+   ]}
+ },
+ a33:{
+  f:{quiz:[0,1,2,3,4,5,6], steps:[0,1,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     cloze:{text:'Kapitel 33 des Romans „Suddenly a Murder“ von Lauren Muñoz zeigt die Party aus der Sicht von {0}. Er sitzt mit Fergus und Nestor am {1}. Dann kommt {2} dazu. Nestor redet schlecht über {3}. Deshalb drückt Ellison ganz fest seine {4}.',
+            gaps:['Ellison','Feuer','Marlowe','Chloe','Hand']}},
+  av:{
+   clues:[{t:'Er drückt Nestors Hand. Das tut Nestor weh.', a:'ellison', p:'S. 269'},{t:'Er sagt: Ich hasse Marlowe.', a:'fergus', p:'S. 270'}],
+   kurz:['Das ist immer noch die Party. Jetzt sehen wir, was Ellison denkt.','Ellison sitzt mit Fergus und Nestor am Feuer. Sie spielen ein Spiel.','Marlowe kommt dazu. Fergus mag das nicht.','Am Pool redet Chloe leise mit Blaine.','Nestor sagt etwas Gemeines über Chloe.','Ellison wird wütend. Er drückt Nestors Hand ganz fest. Das tut Nestor weh.','Marlowe sagt zu Ellison: Du warst heute sehr gut beim Rudern!','Dann geht Marlowe weg.','Fergus sagt: Ich hasse ihn.'],
+   words:[['das Feuer','es brennt und ist heiß'],['gemein','nicht nett, böse'],['drücken','mit Kraft festhalten'],['hassen','jemanden gar nicht mögen']],
+   quiz:[
+    {q:'Richtig oder falsch? Ellison sitzt am Feuer.', o:['Richtig','Falsch'], x:'Richtig. Fergus und Nestor sind auch da.'},
+    {q:'Richtig oder falsch? Nestor redet nett über Chloe.', o:['Falsch','Richtig'], x:'Falsch. Er sagt etwas Gemeines.'},
+    {q:'Richtig oder falsch? Fergus mag Marlowe.', o:['Falsch','Richtig'], x:'Falsch. Er sagt: Ich hasse ihn.'},
+    {q:'Welches Tier passt zu Izzys Anzug? Schau auf Seite 268 nach.', o:['ein Einhorn','ein Löwe','eine Katze'], x:'Izzy trägt einen Einhorn-Anzug von Kassidy.'},
+    {q:'Was nimmt Ellison am Ende von einer Bank? Schau auf Seite 270 nach.', o:['eine Decke','eine Jacke','ein Handy'], x:'Ellison nimmt eine Decke.'}
+   ]}
+ },
+ a34:{
+  f:{quiz:[0,1,2,3,4,5,6,8], steps:[1,3,4,5,6], clues:[0,1], links:[0], traits:[0,1,2],
+     verh:{v34e:['Ellison sagt, dass …','Das stimmt nicht, weil …','Vielleicht sagt er das, weil …'], v34k:['Gestern hat Kassidy gesagt, dass …','Heute sagt sie, dass …','Sie verschweigt, dass …']},
+     cloze:{text:'In Kapitel 34 des Romans „Suddenly a Murder“ von Lauren Muñoz werden Ellison und {0} noch einmal verhört. Die Polizei sucht noch nach dem {1}. Kassidy gibt zu, dass sie mit Blaine wegen {2} gestritten hat. Die Polizei weiß jetzt, dass Blaine ein zweites {3} hatte. Izzy hat Angst vor den {4} darauf.',
+            gaps:['Kassidy','Messer','Chloe','Handy','Nachrichten']}},
+  av:{
+   clues:[{t:'Sie hat mit Blaine gestritten.', a:'kassidy', p:'S. 276'},{t:'Sie hat Angst wegen Blaines Handy.', a:'izzy', p:'S. 277'}],
+   verh:{
+    v34e:{izzy:'Ellison ist wütend. Stimmt das, was er sagt?', starts:['Ellison sagt: …','Das stimmt nicht. …'], items:[
+     {q:'War Fergus Ihnen wichtig?', ans:'Nein.', p:'S. 270', x:'Ellison fühlt noch etwas für Fergus. Er sagt es nicht.', c:'Er sagt: Fergus war mir nicht wichtig. Das stimmt nicht.', cp:'S. 273'},
+     {q:'Welchen Traum haben Sie?', ans:'Ich will zu den Olympischen Spielen.', ok:true, p:'S. 12', x:'Ja. Ellison trainiert sehr viel dafür.'}]},
+    v34k:{izzy:'Kassidy ist traurig. Stimmt das, was sie sagt?', fazit:null, starts:['Kassidy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Wussten Sie von Chloe und Blaine?', ans:'Ja, seit ein paar Wochen.', ok:true, p:'S. 241', x:'Ja. Auf der Party war Kassidy schon wütend auf Chloe.'},
+     {q:'Geht es Ihrem Vater gut?', ans:'Ja, er ist wie immer.', p:'S. 201', x:'Kassidys Vater sieht krank und müde aus. Das sagt sie nicht.', c:'Sie macht sich Sorgen um ihren Vater. Sie sagt es nicht.', cp:'S. 278'}]}},
+   kurz:['Jetzt ist Ellison wieder im Verhör.','Er sagt: Niemand sollte wissen, dass ich schlecht in der Schule bin.','Er sagt: Ich will zu den Olympischen Spielen.','Die Polizei sagt: Wir haben das Messer noch nicht gefunden.','Dann kommt Kassidy ins Verhör.','Kassidy sagt: Ich habe mit Blaine gestritten. Er war heimlich mit Chloe zusammen.','Die Polizei sagt: Blaine hatte noch ein zweites Handy.','Izzy hört das im geheimen Gang. Sie hat Angst.','Sie denkt: Sind meine Nachrichten noch auf dem Handy?','Die Polizei hat das Handy noch nicht.'],
+   words:[['zweites Handy','noch ein Handy, nicht nur eins'],['die Nachricht','ein kurzer Text auf dem Handy'],['finden','etwas suchen und dann haben'],['der Gang','ein langer, schmaler Weg im Haus']],
+   quiz:[
+    {q:'Richtig oder falsch? Die Polizei hat das Messer.', o:['Falsch','Richtig'], x:'Falsch. Sie sucht es noch.'},
+    {q:'Richtig oder falsch? Kassidy hat mit Blaine gestritten.', o:['Richtig','Falsch'], x:'Richtig. Es ging um Chloe.'},
+    {q:'Richtig oder falsch? Blaine hatte zwei Handys.', o:['Richtig','Falsch'], x:'Richtig. Das zweite Handy war geheim.'},
+    {q:'Welchen Sport mochte Mr Benson? Schau auf Seite 272 nach.', o:['Rudern','Tennis','Fußball'], x:'Mr Benson mochte Rudern.'},
+    {q:'Was will Kassidy werden? Schau auf Seite 275 nach.', o:['Kostümdesignerin','Ärztin','Polizistin'], x:'Eine Kostümdesignerin macht Kleider, zum Beispiel für Filme.'}
+   ]}
+ },
+ a35:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,2,3,4,6], items:{p35:[0,2,3,4,5]}, clues:[0,1], links:[0],
+     cloze:{text:'In Kapitel 35 des Romans „Suddenly a Murder“ von Lauren Muñoz wartet {0} auf Blaine. In der {1} trifft er Kassidy. Sie hat heimlich {2}. Kassidy lädt ihn auf die {3} ein, weil Izzy ihn mag. Am Ende fühlt Marlowe {4}.',
+            gaps:['Marlowe','Küche','geweint','Insel','Hoffnung']}},
+  av:{
+   clues:[{t:'Er will auf der Insel mit Blaine reden. Niemand soll es sehen.', a:'marlowe', p:'S. 282'},{t:'Sie weint heimlich auf der Party.', a:'kassidy', p:'S. 281'}],
+   kurz:['Die Party ist fast vorbei.','Marlowe will jetzt mit Blaine reden. Er geht ins Haus.','In der Küche steht Kassidy. Sie ist allein. Sie hat geweint.','Kassidy sagt: Izzy ist schon nach Hause gegangen.','Dann sagt sie: Komm mit uns auf die Insel! Izzy mag dich.','Izzy weiß das noch nicht.','Marlowe sagt: Ja, ich komme mit.','Er freut sich auf Izzy.','Er denkt auch: Auf der Insel kann ich mit Blaine allein reden.'],
+   words:[['fast','noch nicht ganz'],['einladen','jemanden bitten zu kommen'],['die Insel','Land mit Wasser rundherum'],['sich freuen','froh sein']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy ist in der Küche.', o:['Richtig','Falsch'], x:'Richtig. Sie ist allein.'},
+    {q:'Richtig oder falsch? Marlowe will nicht auf die Insel.', o:['Falsch','Richtig'], x:'Falsch. Er sagt: Ja, ich komme mit.'},
+    {q:'Richtig oder falsch? Marlowe freut sich auf Izzy.', o:['Richtig','Falsch'], x:'Richtig. Er mag sie sehr.'},
+    {q:'Welche Farbe hat Kassidys Kleid? Schau auf Seite 281 nach.', o:['schwarz','weiß','gelb'], x:'Das Kleid ist schwarz.'},
+    {q:'Wie viele Personen fahren auf die Insel? Schau auf Seite 282 nach.', o:['sieben','drei','zwanzig'], x:'Kassidy sagt: Wir sind nur zu siebt. Das sind sieben Personen.'}
+   ]}
+ },
+ a36:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,1,2,4,5], clues:[0,1], links:[0,1], items:{m36:[0,1,2,3]},
+     cloze:{text:'In Kapitel 36 des Romans „Suddenly a Murder“ von Lauren Muñoz gehen Izzy und {0} an den {1}. Marlowe erklärt, dass er Wörter {2} kann. Dann {3} Izzy ihn. Weil ein {4} kommt, müssen die Ermittler im Haus bleiben.',
+            gaps:['Marlowe','Strand','schmecken','küsst','Sturm']}},
+  av:{
+   clues:[{t:'Er sagt: Ich hasse Blaine schon lange.', a:'marlowe', p:'S. 284'},{t:'Sie will Blaines Handy suchen.', a:'izzy', p:'S. 291'}],
+   kurz:['Das Verhör ist vorbei. Izzy trifft Marlowe.','Marlowe sagt: Ein Sturm kommt. Wir können erst am Freitag nach Hause.','Izzy und Marlowe gehen an den Strand.','Sie reden über Filme und Bücher.','Marlowe ist besonders: Er kann Wörter schmecken.','Der Name Isadora schmeckt wie das Essen von seiner Mutter. Das ist seine liebste Erinnerung.','Izzy küsst Marlowe.','Dann gehen sie zurück ins Haus.','Die Polizei sagt: Der Sturm ist gefährlich. Wir bleiben auch hier.','Izzy hat Angst. Sie wollte Blaines Handy suchen.'],
+   words:[['der Sturm','sehr starker Wind, oft mit Regen'],['schmecken','mit der Zunge merken, wie etwas ist'],['die Erinnerung','etwas von früher, an das man denkt'],['küssen','jemandem mit dem Mund zeigen, dass man ihn liebt']],
+   quiz:[
+    {q:'Richtig oder falsch? Ein Sturm kommt.', o:['Richtig','Falsch'], x:'Richtig. Alle müssen im Haus bleiben.'},
+    {q:'Richtig oder falsch? Izzy küsst Marlowe.', o:['Richtig','Falsch'], x:'Richtig. Sie sind am Strand.'},
+    {q:'Richtig oder falsch? Die Polizei fährt nach Hause.', o:['Falsch','Richtig'], x:'Falsch. Sie bleibt auch im Haus.'},
+    {q:'Was trinkt Marlowe? Schau auf Seite 284 nach.', o:['Tee','Milch','Cola'], x:'Marlowe trinkt eine Tasse Tee.'},
+    {q:'Welche Farbe hat das Kleid aus dem Film? Schau auf Seite 287 nach.', o:['grün','rot','blau'], x:'Das Kleid ist grün.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[
