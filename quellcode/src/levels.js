@@ -450,6 +450,111 @@ const LEVELS = {
     {q:'Welches Tier wollte Kassidy mit Blaine haben? Schau auf Seite 213 nach.', o:['einen Hund','eine Katze','ein Pferd'], x:'Kassidy wollte einen jungen Hund. Das nennt man auch Welpe.'}
    ]}
  },
+ a25:{
+  f:{quiz:[0,1,2,3,4,5,6], steps:[0,2,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 25 des Romans „Suddenly a Murder“ von Lauren Muñoz arbeitet Izzy in einer {0}. Sie ist heimlich in {1} verliebt. Er bestellt bei ihr einen {2}. Als Izzy über Blaines {3} spricht, wird Marlowe wütend. Am Ende will Izzy ihn {4}.',
+            gaps:['Buchhandlung','Marlowe','Kaffee','Partys','vergessen']}},
+  av:{
+   clues:[{t:'Er geht nicht auf Blaines Partys.', a:'marlowe', p:'S. 218'},{t:'Sie hat ein Herz auf einen Becher gemalt.', a:'izzy', p:'S. 214'}],
+   kurz:['Dieses Kapitel spielt sechs Monate vorher.','Izzy arbeitet in der Buchhandlung. Dort gibt es auch Kaffee.','Marlowe kommt jeden Sonntag. Er liest dort Bücher.','Izzy ist in Marlowe verliebt. Sie sagt es ihm nicht.','Heute kommt Marlowe zu ihr. Er möchte einen süßen Kaffee.','Izzy fragt: Kommst du zu Blaines Party?','Marlowe sagt: Ich gehe nie auf Blaines Partys.','Er wird wütend. Er sagt nicht, warum.','Izzy denkt: Ich will Marlowe vergessen.'],
+   words:[['verliebt','man mag jemanden sehr, sehr gern'],['die Buchhandlung','ein Laden, in dem man Bücher kauft'],['wütend','sehr böse'],['vergessen','nicht mehr an etwas denken']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy ist in Marlowe verliebt.', o:['Richtig','Falsch'], x:'Richtig. Sie sagt es ihm aber nicht.'},
+    {q:'Richtig oder falsch? Marlowe geht gern auf Blaines Partys.', o:['Falsch','Richtig'], x:'Falsch. Er geht nie dorthin.'},
+    {q:'Was möchte Marlowe von Izzy haben?', o:['einen Kaffee','einen Apfel','ein Handy'], x:'Marlowe möchte einen süßen Kaffee.'},
+    {q:'Welche Farbe hat Izzys T-Shirt? Schau auf Seite 215 nach.', o:['blau','rot','grün'], x:'Das T-Shirt ist blau.'},
+    {q:'Wann spielt das Kapitel? Schau auf Seite 214 nach.', o:['vor sechs Monaten','vor sechs Tagen','vor sechs Jahren'], x:'Das Kapitel spielt vor sechs Monaten.'}
+   ]}
+ },
+ a26:{
+  f:{quiz:[0,2,3,4,5,6,8,9], steps:[0,1,2,4,6], clues:[0,1,2], links:[0],
+     cloze:{text:'In Kapitel 26 des Romans „Suddenly a Murder“ von Lauren Muñoz findet Izzy in der Nacht ein Tütchen mit {0}. Danach trifft sie {1} in der Bibliothek. Izzy fragt nach der roten {2}, aber Chloe lügt. Dann schreibt Izzy heimlich eine {3} für die Polizei. Sie will, dass die Polizei die {4} verdächtigt.',
+            gaps:['Pillen','Chloe','Ampulle','Liste','anderen']}},
+  av:{
+   clues:[{t:'Sie schreibt heimlich eine Liste für die Polizei.', a:'izzy', p:'S. 227'},{t:'Neben ihr liegen Pillen.', a:'kassidy', p:'S. 222'}],
+   kurz:['Es ist Abend. Alle essen zusammen.','Kassidys Glas geht kaputt. Plötzlich lachen alle.','In der Nacht sieht Izzy ein Tütchen mit Pillen. Es liegt neben Kassidy. Izzy hat Angst um sie.','Izzy geht in die Bibliothek. Dort sitzt Chloe.','Chloe sagt: Die Polizei redet auch mit Kassidys Vater. Seine Firma hat Probleme.','Chloe sagt auch: Blaine wollte mit mir zusammen sein.','Dann sagt sie zu Izzy: Du warst auch mit Blaine zusammen!','Izzy sagt: Nein.','Später ist Izzy allein. Sie schreibt eine Liste für die Polizei.','Die Polizei soll die anderen fragen. Niemand soll wissen, dass die Liste von Izzy ist.'],
+   words:[['die Pille','eine kleine, feste Medizin'],['die Bibliothek','ein Raum mit vielen Büchern'],['die Liste','man schreibt mehrere Dinge untereinander auf'],['heimlich','niemand soll es wissen']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidys Glas geht kaputt.', o:['Richtig','Falsch'], x:'Richtig. Danach lachen alle.'},
+    {q:'Richtig oder falsch? Izzy trifft Marlowe in der Bibliothek.', o:['Falsch','Richtig'], x:'Falsch. Sie trifft Chloe.'},
+    {q:'Richtig oder falsch? Izzy schreibt eine Liste für die Polizei.', o:['Richtig','Falsch'], x:'Richtig. Niemand soll es wissen.'},
+    {q:'Welche Farbe hat Chloes kleine Flasche? Schau auf Seite 225 nach.', o:['rot','blau','grün'], x:'Die kleine Flasche ist rot.'},
+    {q:'Wo hat Izzy Blaines Briefe versteckt? Schau auf Seite 228 nach.', o:['in einem Kissenbezug','in einem Buch','im Garten'], x:'Die Briefe sind in einem Kissenbezug.'}
+   ]}
+ },
+ a27:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,1,3,4,6], clues:[0,1,2], links:[0],
+     cloze:{text:'In Kapitel 27 des Romans „Suddenly a Murder“ von Lauren Muñoz fahren Izzy und {0} zu einer Party. Sie ist in Blaines Haus am {1}. Blaine will Izzy {2}, aber sie weicht ihm aus. Auf der Terrasse trifft Izzy {3}. Am Ende will sie mit der {4} über das Wasser fahren.',
+            gaps:['Kassidy','See','umarmen','Ellison','Zipline']}},
+  av:{
+   clues:[{t:'Sie will Blaine nicht umarmen.', a:'izzy', p:'S. 231'},{t:'Er macht eine Party in seinem Haus.', a:'blaine', p:'S. 230'}],
+   kurz:['Dieses Kapitel spielt zwei Wochen vorher.','Blaine macht eine große Party. Sein Haus liegt an einem See.','Es ist die letzte Party in der Schulzeit. Kassidy ist deshalb traurig.','Izzy und Kassidy fahren zusammen hin.','Blaine öffnet die Tür. Er will Izzy umarmen.','Izzy will das nicht. Sie geht schnell weg.','Draußen trifft Izzy Ellison.','Über dem See gibt es ein langes Seil. Daran kann man rutschen.','Izzy ist wütend auf Blaine. Sie will weit weg von ihm sein.','Sie sagt: Heute rutsche ich auch!'],
+   words:[['der See','ein großes Wasser mit Land rundherum'],['umarmen','die Arme um jemanden legen'],['das Seil','eine dicke, starke Schnur'],['rutschen','schnell nach unten gleiten']],
+   quiz:[
+    {q:'Richtig oder falsch? Die Party ist in Blaines Haus.', o:['Richtig','Falsch'], x:'Richtig. Das Haus liegt an einem See.'},
+    {q:'Richtig oder falsch? Izzy umarmt Blaine.', o:['Falsch','Richtig'], x:'Falsch. Sie geht schnell weg.'},
+    {q:'Richtig oder falsch? Izzy trifft draußen Ellison.', o:['Richtig','Falsch'], x:'Richtig. Er steht auf der Terrasse.'},
+    {q:'Wie heißt Blaines Katze? Schau auf Seite 229 nach.', o:['Queenie','Minka','Lucy'], x:'Die Katze heißt Queenie.'},
+    {q:'Welche Farbe hat Izzys Becher? Schau auf Seite 232 nach.', o:['rot','blau','weiß'], x:'Der Becher ist rot.'}
+   ]}
+ },
+ a28:{
+  f:{quiz:[0,1,2,3,4,5,6], steps:[0,1,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 28 des Romans „Suddenly a Murder“ von Lauren Muñoz trifft Izzy am Morgen {0} im {1}. Marlowe sagt, dass er auch ein {2} hat. Izzy und Marlowe merken, dass sie sich {3}. Am Ende erfährt Izzy, dass Marlowe vom {4} weiß.',
+            gaps:['Marlowe','Garten','Motiv','mögen','Geheimgang']}},
+  av:{
+   clues:[{t:'Er sagt: Ich habe auch ein Motiv.', a:'marlowe', p:'S. 235'},{t:'Sie hat Angst: Die Polizei findet vielleicht ihr Messer.', a:'izzy', p:'S. 234'}],
+   kurz:['Es ist Morgen. Izzy geht im Garten spazieren.','Dort sitzt Marlowe auf einer Bank.','Izzy fragt: Glaubst du, dass ich Blaine getötet habe?','Marlowe sagt: Ich weiß es nicht.','Er sagt auch: Ich habe auch ein Motiv. Er sagt nicht, welches.','Dann reden sie über früher.','Marlowe mag Izzy schon lange. Izzy mag ihn auch.','Marlowe weiß: Izzy hat die Polizei heimlich belauscht.','Er sagt es niemandem. Izzy sagt: Danke.'],
+   words:[['spazieren gehen','langsam zu Fuß gehen, weil es schön ist'],['das Motiv','der Grund, warum jemand etwas tut'],['belauschen','heimlich zuhören'],['verraten','ein Geheimnis weitersagen']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy trifft Marlowe im Garten.', o:['Richtig','Falsch'], x:'Richtig. Er sitzt auf einer Bank.'},
+    {q:'Richtig oder falsch? Marlowe mag Izzy.', o:['Richtig','Falsch'], x:'Richtig. Er mag sie schon lange.'},
+    {q:'Richtig oder falsch? Marlowe will Izzy verraten.', o:['Falsch','Richtig'], x:'Falsch. Er sagt es niemandem.'},
+    {q:'Wie nennt Marlowe Izzy? Schau auf Seite 234 nach.', o:['Isadora','Isabella','Ms Morales'], x:'Marlowe nennt sie Isadora.'},
+    {q:'Welche Vögel sind im Garten? Schau auf Seite 238 nach.', o:['Spatzen','Enten','Möwen'], x:'Im Garten sind Spatzen. Das sind kleine Vögel.'}
+   ]}
+ },
+ a29:{
+  f:{quiz:[0,1,2,3,4,5], steps:[0,2,3,4,6], clues:[0,1,2], links:[0], items:{m29:[0,1,2]},
+     cloze:{text:'Kapitel 29 des Romans „Suddenly a Murder“ von Lauren Muñoz zeigt die Party aus der Sicht von {0}. Sie wundert sich, weil {1} so komisch ist. In der Küche sieht sie {2} und wird wütend. Am Ende fragt sie sich, was {3} diesmal {4} hat.',
+            gaps:['Kassidy','Izzy','Chloe','Blaine','getan']}},
+  av:{
+   clues:[{t:'Sie denkt: Blaine hat etwas Schlimmes getan.', a:'kassidy', p:'S. 242'},{t:'Sie sieht Kassidy und geht schnell weg.', a:'chloe', p:'S. 241'}],
+   kurz:['Das ist die gleiche Party. Aber jetzt sehen wir, was Kassidy denkt.','Kassidy fragt Blaine: Warum wollte Izzy dich nicht umarmen?','Blaine sagt: Ich weiß es nicht. Er sieht Kassidy nicht an.','Kassidy sagt: Izzy ist so anders. Sie redet nicht mehr viel.','Dann gehen Kassidy und Blaine in die Küche.','Dort steht Chloe. Kassidy ist wütend.','Chloe sieht das und geht schnell weg.','Kassidy denkt: Blaine lügt manchmal.','Sie fragt sich: Was hat er diesmal getan?'],
+   words:[['anders sein','nicht so sein wie früher'],['lügen','nicht die Wahrheit sagen'],['diesmal','jetzt, nicht früher'],['sich fragen','über etwas nachdenken, das man nicht weiß']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy macht sich Gedanken über Izzy.', o:['Richtig','Falsch'], x:'Richtig. Izzy ist anders als früher.'},
+    {q:'Richtig oder falsch? Kassidy freut sich über Chloe.', o:['Falsch','Richtig'], x:'Falsch. Sie ist wütend.'},
+    {q:'Richtig oder falsch? Kassidy denkt: Blaine lügt manchmal.', o:['Richtig','Falsch'], x:'Richtig. Sie traut ihm nicht ganz.'},
+    {q:'Wo steht Chloe? Schau auf Seite 241 nach.', o:['in der Küche','im Bad','im Auto'], x:'Chloe steht in der Küche beim Essen.'},
+    {q:'Wie sieht der braune Fleck neben Blaines Ohr aus? Schau auf Seite 242 nach.', o:['wie ein Stern','wie ein Herz','wie ein Apfel'], x:'Der Fleck sieht aus wie ein Stern.'}
+   ]}
+ },
+ a30:{
+  f:{quiz:[0,1,2,3,4,5,8,9], steps:[0,1,3,5,6], clues:[0,1,2], links:[1],
+     verh:{v30f:['Fergus sagt jetzt, dass …','Im ersten Verhör hat er gesagt, dass …','Vielleicht verschweigt er etwas, weil …'], v30i:['Izzy sagt, dass …','Das stimmt nicht, weil …','Vielleicht lügt sie, weil …']},
+     cloze:{text:'In Kapitel 30 des Romans „Suddenly a Murder“ von Lauren Muñoz verhört die Polizei die Gruppe noch einmal. {0} ist zuerst dran. An Blaines {1} wurde ein Haar von ihm gefunden. Danach wird {2} verhört. Ihre Fingerabdrücke waren in Blaines {3}. Am Ende warnt sie Marlowe, weil die Polizei seinen {4} hat.',
+            gaps:['Fergus','Uhr','Izzy','Kleiderschrank','Manschettenknopf']}},
+  av:{
+   clues:[{t:'Sein Haar war an Blaines Uhr.', a:'fergus', p:'S. 248'},{t:'Ihre Finger haben Spuren in Blaines Schrank gemacht.', a:'izzy', p:'S. 252'},{t:'Sein silberner Knopf lag in Blaines Zimmer.', a:'marlowe', p:'S. 253'}],
+   verh:{
+    v30f:{izzy:'Fergus ist noch einmal hier. Stimmt das, was er sagt?', starts:['Fergus sagt: …','Das stimmt. / Das stimmt nicht. …'], items:[
+     {q:'Hatten Sie Streit mit Blaine?', ans:'Ja. Er sollte mit Kassidy Schluss machen.', ok:true, p:'S. 80–81', x:'Ja. Fergus und Blaine haben am Brunnen gestritten.'},
+     {q:'Welche Beziehung hatten Sie zu Ellison?', ans:'Wir waren kurz heimlich zusammen.', ok:true, p:'S. 53', x:'Ja. Das war im Winter. Niemand sollte es wissen.'}]},
+    v30i:{izzy:'Izzy ist ganz ruhig. Stimmt das, was sie sagt?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Waren Sie mit Blaine zusammen?', ans:'Nein!', p:'S. 228', x:'Izzy hat Liebesbriefe von Blaine. Das sagt sie der Polizei nicht.', c:'Sie hat Liebesbriefe von Blaine. Sie sagt es nicht.', cp:'S. 250'},
+     {q:'Kennen Sie diesen Knopf?', ans:'Nein.', p:'S. 253', x:'Izzy kennt den Knopf. Er gehört Marlowe. Sie will ihm helfen.'},
+     {q:'Wie geht es Kassidy?', ans:'Nicht gut. Sie nimmt Pillen.', ok:true, p:'S. 222', x:'Ja. Izzy hat die Pillen in der Nacht gesehen.'}]}},
+   kurz:['Die Polizei ist wieder da. Sie will noch einmal mit allen reden.','Die Polizei hat Izzys Liste gefunden. Sie weiß nicht, dass die Liste von Izzy ist.','Zuerst muss Fergus zum Verhör.','Die Polizei sagt: An Blaines Uhr war ein Haar von Ihnen.','Fergus sagt: Ich habe die Uhr für Blaine versteckt. Ich war nicht in seinem Zimmer.','Dann ist Izzy dran.','Die Polizei sagt: Sie haben Blaines Schrank angefasst. Wir haben Ihre Spuren gefunden.','Izzy lügt. Sie sagt: Ich habe ein Kleid gesucht.','Die Polizei zeigt einen kleinen Knopf. Er lag in Blaines Zimmer.','Der Knopf gehört Marlowe. Izzy sagt es nicht. Danach warnt sie Marlowe.'],
+   words:[['die Uhr','sie zeigt die Zeit'],['der Schrank','ein Möbel für Kleidung'],['die Spur','etwas, das zurückbleibt, zum Beispiel ein Haar'],['warnen','jemandem sagen: Pass auf!']],
+   quiz:[
+    {q:'Richtig oder falsch? Fergus muss zuerst zum Verhör.', o:['Richtig','Falsch'], x:'Richtig. Danach kommt Izzy.'},
+    {q:'Richtig oder falsch? An Blaines Uhr war ein Haar von Izzy.', o:['Falsch','Richtig'], x:'Falsch. Das Haar war von Fergus.'},
+    {q:'Richtig oder falsch? Der Knopf gehört Marlowe.', o:['Richtig','Falsch'], x:'Richtig. Izzy sagt es der Polizei nicht.'},
+    {q:'Welche Farbe hat Pilars Brille heute? Schau auf Seite 243 nach.', o:['rot','gelb','blau'], x:'Die Brille ist heute rot.'},
+    {q:'Welches Tier sieht man an Pilars Kleidung? Schau auf Seite 243 nach.', o:['einen Vogel','eine Katze','einen Fisch'], x:'An ihrer Weste ist ein kleiner silberner Vogel.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[
