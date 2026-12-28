@@ -88,6 +88,8 @@ input.codein::placeholder{font-size:20px;letter-spacing:.04em;text-transform:non
 .gap.bad{border-color:var(--bad);background:#3a1c22}
 .gloss{display:inline;background:none;border:0;padding:6px 0;margin:-6px 0;font:inherit;color:var(--info);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .glossrow{margin:20px 0 0;color:var(--muted)}
+textarea.txt{width:100%;box-sizing:border-box;font:inherit;font-size:19px;line-height:1.5;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--text);resize:vertical;margin-top:8px}
+textarea.txt:focus{outline:none;border-color:var(--acc)}
 
 </style>
 </head>
@@ -1776,6 +1778,143 @@ const AKTEN = [
     ]},
    {type:'rels', id:'r36', title:'Beziehungen im Wandel', izzy:'Diese Beziehung hat sich wieder verändert. Deine Antwort kommt in die Figurenkonstellation.', items:[
      {a:'izzy', b:'marlowe', q:'Wie stehen Izzy und Marlowe jetzt zueinander?', o:['Sie sind verliebt und zeigen es auch.','Sie gehen sich aus dem Weg.','Sie sind nur Bekannte.'], c:'g', l:'verliebt', p:'S. 291'}]}
+  ]},
+ {id:'a37', title:'Akte 37', sub:'Kapitel 37', pages:'S. 293–305', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Draußen tobt der Sturm. Heute Abend essen wir alle zusammen an einem Tisch.','Und später streiten zwei, die sich eigentlich mögen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was sucht Izzy im Flur?', o:['Blaines Handy','Das Messer','Kassidys Pillen'], p:'S. 293–294', x:'Izzy sucht in den Schubladen und sogar in den Vasen.'},
+   {q:'Wen sieht Izzy durchs Fenster?', o:['Ellison','Marlowe','Chloe'], p:'S. 294', x:'Ellison sieht sich um. Er will nicht, dass ihm jemand folgt.'},
+   {q:'Wohin läuft er?', o:['Ins Pinienwäldchen','Zum Strand','Zur Fähre'], p:'S. 294', x:'Was er dort mitten im Sturm macht, weiß Izzy nicht.'},
+   {q:'Wer überrascht Izzy an der Abstellkammer?', o:['Pilar','Detective Cates','Fergus'], p:'S. 295', x:'Izzy erschrickt so sehr, dass sie schreit.'},
+   {q:'Welche Ausrede benutzt Izzy?', o:['Sie sucht Handtücher.','Sie sucht Kassidy.','Sie hat sich verlaufen.'], p:'S. 295', x:'In der Kammer liegen aber ganz viele Handtücher. Man kann sie nicht übersehen.'},
+   {q:'Was haben Pilar und Izzy gemeinsam?', o:['Jemand aus ihrer Familie wurde abgeschoben.','Sie sind in Chicago geboren.','Sie wohnen in Harker.'], p:'S. 298 und 302', x:'Izzys Vater und ein Teil von Pilars Familie mussten das Land verlassen.'},
+   {q:'Wann hat Izzy zuletzt mit ihrem Vater gesprochen?', o:['Vor acht Jahren','Vor acht Wochen','Letztes Weihnachten'], p:'S. 303', x:'Am Anfang hat er fast jeden Tag angerufen. Dann hat er sich nicht mehr gemeldet.'},
+   {q:'Was schlägt Marlowe vor?', o:['Izzy soll zur Polizei gehen.','Sie sollen zusammen fliehen.','Sie sollen das Handy zerstören.'], p:'S. 304', x:'Izzy ist entsetzt. Genau das will sie verhindern.'},
+   {q:'Was hätte Izzy am Ende lieber nicht getan?', o:['Das Messer mitgebracht','Marlowe geküsst','Nach dem Handy gesucht'], p:'S. 305', x:'Izzy denkt: Vielleicht wäre Blaine dann noch am Leben.'}
+  ],
+  tasks:[
+   {type:'time', id:'z37', title:'Zeitleiste', izzy:'Was ist an diesem Tag schon passiert?',
+    q:'Wann spielt Kapitel 37?', o:['Am Abend nach dem Spaziergang am Strand','Am Abend, an dem Blaine starb','Am Freitag, kurz vor der Abreise'], p:'S. 293',
+    kap:'Kapitel 37', label:'Abendessen mit der Polizei. Izzy und Marlowe streiten.', when:'Tag 4', t:4.6},
+   {type:'steps', id:'s37', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy sucht im Flur nach Blaines Handy.','Izzy sieht, wie Ellison in den Wald läuft.','Pilar überrascht Izzy an der Abstellkammer.','Alle essen zusammen mit der Polizei zu Abend.','Izzy belauscht Pilar und Detective Cates.','Marlowe fragt Izzy, ob sie zur Polizei gehen will.','Marlowe geht, und Izzy bleibt allein in der Bibliothek.']},
+   {type:'summary', id:'w37', title:'Inhaltsangabe schreiben', needs:'s37'},
+   {type:'clues', id:'m37', title:'Zwei Meinungen', store:'none', izzy:'Izzy und Marlowe streiten: Soll Izzy zur Polizei gehen? Wer sagt was? Ordne die Karten zu.', persons:['izzy','marlowe'],
+    after:{h:'Und was denkst du?', text:'Soll Izzy zur Polizei gehen? Schreibe zwei bis drei Sätze auf ein Blatt und begründe deine Meinung. Lege das Blatt danach in deine Mappe.', av:'Soll Izzy zur Polizei gehen? Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.',
+     foerder:['Ich finde, Izzy soll zur Polizei gehen, weil …','Ich finde, Izzy soll nicht zur Polizei gehen, weil …'], avs:['Ich finde: Izzy soll …','Der Grund ist: …']},
+    items:[
+     {t:'Die Polizei soll das Ganze einfach vergessen.', a:'izzy', p:'S. 304'},
+     {t:'Hast du schon daran gedacht, zur Polizei zu gehen?', a:'marlowe', p:'S. 304'},
+     {t:'Du setzt die Zukunft von jemand anderem aufs Spiel.', a:'marlowe', p:'S. 304'},
+     {t:'Die Wahrheit würde alles zerstören, wofür ich gearbeitet habe.', a:'izzy', p:'S. 304'}
+    ]},
+   {type:'clues', id:'c37', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Läuft mitten im Sturm heimlich in den Wald', a:'ellison', p:'S. 294'},
+     {t:'Möchte Pilar fast etwas beichten', a:'izzy', p:'S. 296–297'},
+     {t:'Wird wütend, als es um den verlorenen Diamanten geht', a:'marlowe', p:'S. 303'}
+    ]},
+   {type:'link', id:'l37', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 37, S. 295', q:'Izzy sagt zu Pilar, dass sie Handtücher sucht.', o:['Kapitel 30: Izzy sagt, dass sie in Blaines Schrank ein Kleid für Kassidy gesucht hat.','Kapitel 28: Izzy trifft Marlowe am Springbrunnen.','Kapitel 25: Izzy malt ein Herz auf einen Becher.'], x:'Beides ist erfunden. Izzy fällt schnell eine Ausrede ein, wenn jemand sie erwischt.'}
+    ]},
+   {type:'traits', id:'f37', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Sammle neue Belege über Izzy. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat früher in Chicago gewohnt', a:'leben', p:'S. 298'},
+     {t:'Versteckt sich schnell hinter einem Vorhang', a:'verhalten', p:'S. 294'},
+     {t:'Hat starke Schuldgefühle', a:'innen', p:'S. 297'}
+    ]}
+  ]},
+ {id:'a38', title:'Akte 38', sub:'Kapitel 38', pages:'S. 306–315', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Wir haben Ergebnisse aus dem Labor. Und wir haben neue Fragen.','Diesmal geht es um etwas Kleines, das glitzert.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was hat Izzy in der Nacht getan?', o:['Sie hat heimlich telefoniert.','Sie hat das Handy gefunden.','Sie hat das Haus verlassen.'], p:'S. 306', x:'Izzy hat angerufen, ohne ihren Namen zu sagen. Das nennt man anonym.'},
+   {q:'Welche gute Nachricht hat Detective Cates?', o:['Morgen können alle abreisen.','Der Täter ist gefunden.','Das Messer ist wieder da.'], p:'S. 308', x:'Der Sturm soll bis morgen früh vorbei sein.'},
+   {q:'Wer will keine Fragen mehr beantworten?', o:['Ellison','Fergus','Chloe'], p:'S. 308', x:'Seine Mutter hat ihm dazu geraten.'},
+   {q:'Wer meldet sich zuerst für das Verhör?', o:['Chloe','Fergus','Kassidy'], p:'S. 309', x:'Chloe will es schnell hinter sich bringen.'},
+   {q:'Wonach fragt die Polizei alle drei?', o:['Nach Diamanten','Nach Drogen','Nach Schlüsseln'], p:'S. 310–314', x:'Die Polizei macht eine Liste mit allen Diamanten, die in dieser Woche im Haus waren.'},
+   {q:'Was sagt Chloe über Blaines Uhr?', o:['Fergus durfte sie nicht einmal anfassen.','Fergus hat sie gekauft.','Die Uhr war kaputt.'], p:'S. 311', x:'Blaine hat die Uhr von seinem Vater zum achtzehnten Geburtstag bekommen.'},
+   {q:'Was soll nach dem Abendessen passieren?', o:['Ein letztes Treffen in der Bibliothek','Eine Durchsuchung der Zimmer','Eine Party für Blaine'], p:'S. 311', x:'Die Ermittler wollen allen sagen, was sie herausgefunden haben.'},
+   {q:'Wie ist die Stimmung von Fergus?', o:['Er ist voller Hoffnung.','Er ist voller Angst.','Er ist voller Wut.'], p:'S. 312', x:'Izzy wundert sich. In den letzten Tagen war Fergus ganz anders.'},
+   {q:'Wo wurde ein Diamant gefunden?', o:['In einer Wunde von Blaine','Unter Blaines Bett','Im Garten'], p:'S. 314', x:'Wie er dorthin gekommen ist, sagt Detective Cates nicht.'}
+  ],
+  tasks:[
+   {type:'time', id:'z38', title:'Zeitleiste', izzy:'Achte auf den ersten Satz im Kapitel.',
+    q:'Wann spielt Kapitel 38?', o:['Am Morgen nach dem Streit zwischen Izzy und Marlowe','Am Morgen nach Blaines Tod','Am Morgen der Abreise'], p:'S. 306',
+    kap:'Kapitel 38', label:'Chloe, Fergus und Kassidy werden nach Diamanten gefragt.', when:'Tag 5', t:5.1},
+   {type:'steps', id:'s38', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy und Kassidy schauen auf die Sturmwolken.','Detective Cates sagt, dass morgen alle abreisen können.','Ellison will keine Fragen mehr beantworten.','Chloe zählt auf, wer Diamanten hatte.','Fergus zeigt der Polizei sein Etui.','Kassidy erfährt vom Diamanten in der Wunde.','Pilar will allen auf der Insel die Wahrheit sagen.']},
+   {type:'summary', id:'w38', title:'Inhaltsangabe schreiben', needs:'s38'},
+   {type:'clues', id:'d38', title:'Die Spur der Diamanten', store:'none', izzy:'Die Polizei macht eine Liste mit allen Schmuckstücken. Wer hatte in dieser Woche was? Ordne die Karten zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    after:{h:'Denk nach', text:'In einer Wunde von Blaine lag ein Diamant. Von welchem Schmuckstück könnte er sein? Schreibe deine Vermutung mit einer Begründung auf ein Blatt. Lege das Blatt danach in deine Mappe.', av:'In Blaines Wunde war ein Diamant. Von wem ist er? Was glaubst du? Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.',
+     foerder:['Ich vermute, der Diamant ist von …','Das könnte sein, weil …'], avs:['Ich glaube: Der Diamant ist von …','Der Grund ist: …']},
+    items:[
+     {t:'Eine Kette mit Diamanten', a:'chloe', p:'S. 310'},
+     {t:'Manschettenknöpfe mit Diamanten', a:'marlowe', p:'S. 310'},
+     {t:'Ein Diamantring von einem Wettkampf', a:'ellison', p:'S. 310'},
+     {t:'Eine Armbanduhr mit Diamanten', a:'blaine', p:'S. 310'},
+     {t:'Ein Diamantarmband von der Großmutter', a:'kassidy', p:'S. 314'},
+     {t:'Ein Etui mit unechten Steinen', a:'fergus', p:'S. 313'}
+    ]},
+   {type:'verhoer', id:'v38', title:'Verhörraum: Chloe, Teil 3', person:'chloe', drei:true, izzy:'Chloe will es schnell hinter sich bringen. Passt das, was sie sagt, zu den anderen Aussagen?',
+    fazit:'Wem glaubst du bei der Uhr: Chloe oder Fergus? Begründe deine Meinung.',
+    items:[
+     {q:'Haben Sie an dem Abend Schmuck getragen?', ans:'Ja, meine Kette. Ich nehme sie nie ab.', offen:true, p:'S. 310', x:'Die Polizei sieht sich die Kette an. Ob Chloe sie wirklich nie abnimmt, wissen wir nicht.'},
+     {q:'Haben Sie Fergus je mit Blaines Uhr gesehen?', ans:'Ganz sicher nicht. Fergus durfte sie nicht einmal anfassen.', o:['Kapitel 30: Fergus sagt, dass er die Uhr für Blaine verstecken sollte.','Kapitel 20: Fergus kennt Blaine seit der ersten Klasse.','Kapitel 33: Fergus sitzt mit Ellison am Feuer.'], p:'S. 248', x:'Fergus sagt etwas anderes. Außerdem steckte ein Haar von ihm in der Uhr. Vielleicht wusste Chloe nichts davon.', c:'Sagt über Blaines Uhr etwas anderes als Fergus', cp:'S. 311'},
+     {q:'Wer hatte in dieser Woche noch Diamanten?', ans:'Marlowe. Er trug Manschettenknöpfe mit Diamanten.', ok:true, p:'S. 263', x:'In Kapitel 32 sagt auch Marlowe, dass an seinem Knopf ein Diamant war.'}
+    ]},
+   {type:'clues', id:'c38', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Will nicht gemerkt haben, dass ein Diamant verloren ging', a:'marlowe', p:'S. 312'},
+     {t:'Laut Polizei stimmt auch mit der eigenen Mutter etwas nicht', a:'kassidy', p:'S. 315'}
+    ]},
+   {type:'link', id:'l38', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 38, S. 314', q:'In einer Wunde von Blaine lag ein Diamant.', o:['Kapitel 32: An Marlowes Manschettenknopf fehlt der Diamant.','Kapitel 36: Izzy und Marlowe gehen an den Strand.','Kapitel 25: Marlowe bestellt einen Karamell-Latte.'], x:'Vielleicht gehören beide Spuren zusammen. Ein Beweis ist das noch nicht. In dieser Woche waren viele Diamanten im Haus.'}
+    ]}
+  ]},
+ {id:'a39', title:'Akte 39', sub:'Kapitel 39', pages:'S. 316–322', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Die letzten beiden Verhöre: Izzy Morales und Marlowe West.','Danach wissen wir genug. Und du?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wovor hat Caye Angst?', o:['Vor Blitzen','Vor Hunden','Vor Wasser'], p:'S. 316', x:'Bei Gewitter singt Izzy ihr ein Lied vor. Das beruhigt sie.'},
+   {q:'Was passiert, als Izzy von Caye erzählt?', o:['Pilar kommen die Tränen.','Detective Cates lacht.','Pilar verlässt den Raum.'], p:'S. 316–317', x:'Pilar sagt, dass Geschwister ein großes Geschenk sind.'},
+   {q:'Wonach fragt Detective Cates Izzy?', o:['Nach der Schülerzeitung','Nach ihrem Schmuck','Nach Marlowe'], p:'S. 317', x:'Er will wissen, wann sich das Team getroffen hat.'},
+   {q:'Hat Izzy schon einmal Anzeige bei der Polizei erstattet? Was antwortet sie?', o:['„Nein, noch nie.“','„Ja, gegen Blaine.“','Sie sagt nichts.'], p:'S. 317', x:'Bei dieser Frage wird Izzy ganz heiß.'},
+   {q:'Warum glaubt Marlowe nicht, dass Izzy es war?', o:['Sie würde ihre Schwester nicht alleinlassen.','Sie ist zu ängstlich.','Sie war die ganze Nacht bei ihm.'], p:'S. 319', x:'Marlowe sagt aber auch: Izzy würde für die Menschen, die sie liebt, viel tun.'},
+   {q:'Was gesteht Izzy Marlowe?', o:['Sie hat die Polizei angerufen.','Sie hat Blaines Handy.','Sie hat gelogen, wo sie wohnt.'], p:'S. 319', x:'Worum es bei dem Anruf ging, erfahren wir noch nicht genau.'},
+   {q:'Wo wurde Marlowes Diamant laut Detective Cates gefunden?', o:['In Blaines Zimmer','Am Strand','In der Bibliothek'], p:'S. 321', x:'Marlowe möchte ihn zurückhaben. Aber der Diamant ist jetzt ein Beweismittel.'},
+   {q:'Wer wartet am Ende auf Izzy?', o:['Pilar','Marlowe','Kassidy'], p:'S. 322', x:'Izzy kommt aus dem Geheimgang. Pilar sitzt da und lächelt.'}
+  ],
+  tasks:[
+   {type:'time', id:'z39', title:'Zeitleiste', izzy:'Wer war direkt vorher im Verhör?',
+    q:'Wann spielt Kapitel 39?', o:['Am selben Vormittag wie Kapitel 38','Am Abend vor Kapitel 38','Einen Tag nach Kapitel 38'], p:'S. 316 und 322',
+    kap:'Kapitel 39', label:'Izzy und Marlowe werden befragt. Pilar erwischt Izzy.', when:'Tag 5', t:5.2},
+   {type:'steps', id:'s39', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy erzählt im Verhör von Caye und den Blitzen.','Detective Cates fragt nach der Schülerzeitung.','Marlowe entschuldigt sich bei Izzy.','Izzy erzählt Marlowe von ihrem Anruf bei der Polizei.','Izzy und Marlowe küssen sich.','Marlowe wird nach seinem Diamanten gefragt.','Pilar wartet in der Bibliothek auf Izzy.']},
+   {type:'summary', id:'w39', title:'Inhaltsangabe schreiben', needs:'s39'},
+   {type:'verhoer', id:'v39i', title:'Verhörraum: Izzy, Teil 3', person:'izzy', drei:true, izzy:'Diesmal geht es bei Izzy nicht um Diamanten. Sagt sie alles, was sie weiß?',
+    items:[
+     {q:'Was haben Sie bei der Schülerzeitung gemacht?', ans:'Ich war Chefredakteurin.', ok:true, p:'S. 53', x:'Das wissen wir schon aus Kapitel 5.'},
+     {q:'Haben Sie je Anzeige bei der Polizei erstattet?', ans:'Nein, noch nie.', weg:true, o:['Kapitel 38: Izzy hat in der Nacht heimlich telefoniert.','Kapitel 36: Izzy geht mit Marlowe an den Strand.','Kapitel 28: Izzy geht im Garten spazieren.'], p:'S. 306', x:'Izzy hat nachts die Polizei angerufen. Den Ermittlern sagt sie das nicht.'}
+    ]},
+   {type:'verhoer', id:'v39m', title:'Verhörraum: Marlowe, Teil 3', person:'marlowe', drei:true, izzy:'Marlowe bleibt ganz ruhig. Was kann man prüfen und was nicht?',
+    fazit:'Der Diamant lag in Blaines Zimmer. Macht das Marlowe verdächtig? Begründe deine Meinung.',
+    items:[
+     {q:'Wo haben Sie den Diamanten verloren?', ans:'Das weiß ich nicht. Ich habe mein ganzes Zimmer durchsucht.', offen:true, p:'S. 320', x:'Niemand hat gesehen, wie Marlowe den Diamanten verloren hat.'},
+     {q:'Haben Sie mit Blaine über Ihren Bruder geredet?', ans:'Ja. Dabei habe ich aus dem Fenster gesehen.', ok:true, p:'S. 261–262', x:'Von dem Gespräch hat Marlowe schon im zweiten Verhör erzählt.'}
+    ]},
+   {type:'clues', id:'c39', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Der verlorene Diamant ist jetzt ein Beweismittel', a:'marlowe', p:'S. 321'},
+     {t:'Hat nachts anonym die Polizei angerufen', a:'izzy', p:'S. 306 und 319'}
+    ]},
+   {type:'link', id:'l39', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 39, S. 322', q:'Pilar sitzt in der Bibliothek, als Izzy aus dem Geheimgang kommt.', o:['Kapitel 28: Marlowe weiß, dass Izzy im Geheimgang gelauscht hat.','Kapitel 25: Marlowe kommt jeden Sonntag in die Buchhandlung.','Kapitel 23: Kassidy bekommt eine Yacht.'], x:'Izzy glaubt, dass ihr Versteck geheim ist. Marlowe hat es aber schon herausgefunden. Und jetzt auch Pilar?'}
+    ]}
   ]}
 ];
 
@@ -1830,7 +1969,14 @@ const GLOSSAR = {
  rekord:{w:'Landesrekord', re:/Landesrekord/, text:['Ein <b>Landesrekord</b> ist die beste Leistung, die es in einem Land bisher gab.']},
  ruf:{w:'der Ruf', re:/(?:meinen|seinen) Ruf(?![a-zäöüß])/, text:['Der <b>Ruf</b> ist das, was andere Menschen über eine Person denken.']},
  faehre:{w:'Fähre', re:/Fähre/, text:['Eine <b>Fähre</b> ist ein Schiff. Sie bringt Menschen und Autos über das Wasser.']},
- synaesthesie:{w:'Synästhesie', re:/Synästhesie/, text:['Bei einer <b>Synästhesie</b> arbeiten zwei Sinne zusammen. Manche Menschen schmecken Wörter, andere sehen Farben, wenn sie Musik hören.']}
+ synaesthesie:{w:'Synästhesie', re:/Synästhesie/, text:['Bei einer <b>Synästhesie</b> arbeiten zwei Sinne zusammen. Manche Menschen schmecken Wörter, andere sehen Farben, wenn sie Musik hören.']},
+ ausrede:{w:'Ausrede', re:/Ausreden?(?![a-zäöüß])/, text:['Eine <b>Ausrede</b> ist ein erfundener Grund. Man benutzt sie, damit niemand die Wahrheit merkt.']},
+ anonym:{w:'anonym', re:/anonym(?![a-zäöüß])/, text:['<b>Anonym</b> heißt: Man sagt seinen Namen nicht.']},
+ diamant:{w:'Diamant', re:/Diamant(?:en)?(?![a-zäöüß])/, text:['Ein <b>Diamant</b> ist ein sehr harter und teurer Edelstein. Man benutzt ihn für Schmuck.']},
+ etui:{w:'Etui', re:/Etui(?![a-zäöüß])/, text:['Ein <b>Etui</b> ist eine kleine, feste Hülle. Man bewahrt darin etwas auf.']},
+ anzeige:{w:'Anzeige erstatten', re:/Anzeige(?![a-zäöüß])/, text:['<b>Anzeige erstatten</b> heißt: Man meldet der Polizei eine Straftat.']},
+ beweismittel:{w:'Beweismittel', re:/Beweismittel/, text:['Ein <b>Beweismittel</b> ist ein Gegenstand, der bei einem Verbrechen etwas beweisen kann. Die Polizei behält ihn.']},
+ kammer:{w:'Abstellkammer', re:/Abstellkammer/, text:['Eine <b>Abstellkammer</b> ist ein sehr kleiner Raum für Dinge, die man nicht immer braucht.']}
 };
 const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
     'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',
@@ -2602,6 +2748,70 @@ const LEVELS = {
     {q:'Welche Farbe hat das Kleid aus dem Film? Schau auf Seite 287 nach.', o:['grün','rot','blau'], x:'Das Kleid ist grün.'}
    ]}
  },
+ a37:{
+  f:{quiz:[0,1,2,3,4,6,7,8], steps:[0,2,3,5,6], items:{m37:[0,1,2,3]}, clues:[0,1,2], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 37 des Romans „Suddenly a Murder“ von Lauren Muñoz sucht Izzy nach Blaines {0}. Dabei wird sie von {1} überrascht. Abends essen alle zusammen mit der {2}. Danach streitet Izzy mit {3}. Am Ende denkt sie an das {4}, das sie mitgebracht hat.',
+            gaps:['Handy','Pilar','Polizei','Marlowe','Messer']}},
+  av:{
+   clues:[{t:'Er läuft heimlich in den Wald.', a:'ellison', p:'S. 294'},{t:'Sie will Pilar fast ihr Geheimnis sagen.', a:'izzy', p:'S. 296'}],
+   aussagen:[{t:'Die Polizei soll alles vergessen.', a:'izzy', p:'S. 304'},{t:'Geh zur Polizei!', a:'marlowe', p:'S. 304'}],
+   aussagenText:'Izzy und Marlowe streiten. Wer sagt das? Tippe die Karte an. Tippe dann die Person an.',
+   kurz:['Es ist Abend. Draußen ist ein Sturm.','Izzy sucht Blaines Handy. Sie findet es nicht.','Sie sieht aus dem Fenster. Ellison läuft heimlich in den Wald.','Dann steht Pilar da. Izzy hat große Angst.','Izzy sagt: Ich suche nur Handtücher. Das ist nicht wahr.','Am Abend essen alle zusammen. Die Polizei isst auch mit.','Später sitzt Izzy mit Marlowe in der Bibliothek.','Marlowe sagt: Geh zur Polizei und sag die Wahrheit!','Izzy will das nicht. Sie streiten. Marlowe geht weg.','Izzy ist traurig. Sie denkt an das Messer.'],
+   words:[['der Wald','dort stehen viele Bäume'],['das Handtuch','damit macht man sich trocken'],['die Wahrheit','das, was wirklich passiert ist'],['streiten','böse miteinander reden']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy findet Blaines Handy.', o:['Falsch','Richtig'], x:'Falsch. Sie sucht es, aber sie findet es nicht.'},
+    {q:'Richtig oder falsch? Ellison läuft in den Wald.', o:['Richtig','Falsch'], x:'Richtig. Izzy sieht ihn durch das Fenster.'},
+    {q:'Richtig oder falsch? Izzy und Marlowe streiten.', o:['Richtig','Falsch'], x:'Richtig. Marlowe sagt: Geh zur Polizei!'},
+    {q:'Welche Farbe hat Ellisons Regenschirm? Schau auf Seite 294 nach.', o:['schwarz','rot','gelb'], x:'Der Regenschirm ist schwarz.'},
+    {q:'In welcher Stadt hat Izzy früher gewohnt? Schau auf Seite 298 nach.', o:['Chicago','Berlin','London'], x:'Izzy hat früher in Chicago gewohnt.'}
+   ]}
+ },
+ a38:{
+  f:{quiz:[0,1,2,3,4,5,6,8], steps:[1,2,3,4,5], items:{d38:[0,1,2,3,4,5]}, clues:[0,1], links:[0],
+     verh:{v38:['Ich glaube Chloe, weil …','Ich glaube Fergus, weil …','Chloe sagt, dass …, aber Fergus sagt, dass …']},
+     cloze:{text:'In Kapitel 38 des Romans „Suddenly a Murder“ von Lauren Muñoz werden Chloe, Fergus und {0} noch einmal verhört. {1} will keine Fragen mehr beantworten. Die Polizei fragt alle nach {2}. Kassidy erfährt, dass ein Diamant in einer {3} gefunden wurde. Am Abend soll es ein letztes {4} geben.',
+            gaps:['Kassidy','Ellison','Diamanten','Wunde','Treffen']}},
+  av:{
+   clues:[{t:'Er hat einen Diamanten verloren.', a:'marlowe', p:'S. 312'},{t:'Sie hat Probleme in der Familie.', a:'kassidy', p:'S. 315'}],
+   aussagen:[{t:'eine Kette', a:'chloe', p:'S. 310'},{t:'ein Ring vom Sport', a:'ellison', p:'S. 310'},{t:'eine Uhr', a:'blaine', p:'S. 310'},{t:'ein Armband von der Oma', a:'kassidy', p:'S. 314'}],
+   aussagenText:'Wer hatte diesen Schmuck? Tippe die Karte an. Tippe dann die Person an.',
+   verh:{v38:{izzy:'Die Polizei fragt Chloe nach Diamanten. Stimmt das, was sie sagt?', fazit:null, starts:['Chloe sagt: …','Das stimmt. …'], items:[
+     {q:'Hatte Marlowe auch Diamanten?', ans:'Ja, an seinen Knöpfen.', ok:true, p:'S. 263', x:'Ja. An Marlowes Knopf war ein Diamant.'},
+     {q:'Hatte Fergus Blaines Uhr?', ans:'Nein, nie.', p:'S. 248', x:'Fergus sagt: Ich hatte die Uhr. In der Uhr war auch ein Haar von ihm.', c:'Sie sagt: Fergus hatte die Uhr nie. Fergus sagt etwas anderes.', cp:'S. 311'}]}},
+   kurz:['Es ist Morgen. Der Sturm ist noch da.','Izzy hat in der Nacht heimlich telefoniert.','Die Polizei sagt: Morgen könnt ihr nach Hause fahren.','Die Polizei hat noch Fragen. Ellison will nicht antworten.','Zuerst kommt Chloe. Die Polizei fragt: Wer hatte Diamanten?','Chloe sagt: Viele von uns hatten Diamanten.','Dann kommt Fergus. Er hat gute Laune.','Dann kommt Kassidy. Sie sagt: Mein Armband ist weg.','Die Polizei sagt: In Blaines Wunde war ein Diamant.','Am Abend wollen alle noch einmal reden.'],
+   words:[['der Diamant','ein sehr teurer Stein'],['der Schmuck','zum Beispiel eine Kette oder ein Ring'],['die Wunde','dort ist die Haut kaputt'],['das Armband','Schmuck für den Arm']],
+   quiz:[
+    {q:'Richtig oder falsch? Ellison will nicht mehr antworten.', o:['Richtig','Falsch'], x:'Richtig. Seine Mutter hat das gesagt.'},
+    {q:'Richtig oder falsch? Die Polizei fragt nach Diamanten.', o:['Richtig','Falsch'], x:'Richtig. In Blaines Wunde war ein Diamant.'},
+    {q:'Richtig oder falsch? Alle dürfen heute nach Hause.', o:['Falsch','Richtig'], x:'Falsch. Sie dürfen erst morgen nach Hause.'},
+    {q:'Welche Farbe hatte Chloes Kleid? Schau auf Seite 310 nach.', o:['rosa','grün','schwarz'], x:'Chloes Kleid war rosa.'},
+    {q:'Wer hat Blaine die Uhr geschenkt? Schau auf Seite 311 nach.', o:['sein Vater','Kassidy','Fergus'], x:'Blaine hat die Uhr von seinem Vater bekommen.'}
+   ]}
+ },
+ a39:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,2,3,5,6], clues:[0,1], links:[0],
+     verh:{v39i:['Izzy sagt, dass …','Sie verschweigt, dass …','Vielleicht tut sie das, weil …'], v39m:['Ich finde, das macht Marlowe verdächtig, weil …','Ich finde, das macht Marlowe nicht verdächtig, weil …']},
+     cloze:{text:'In Kapitel 39 des Romans „Suddenly a Murder“ von Lauren Muñoz werden Izzy und {0} noch einmal verhört. Izzy erzählt von ihrer {1} Caye. Marlowe {2} sich bei Izzy. Die Polizei sagt, dass sein Diamant in Blaines {3} lag. Am Ende wird Izzy von {4} erwischt.',
+            gaps:['Marlowe','Schwester','entschuldigt','Zimmer','Pilar']}},
+  av:{
+   clues:[{t:'Die Polizei hat seinen Diamanten.', a:'marlowe', p:'S. 321'},{t:'Sie hat in der Nacht die Polizei angerufen.', a:'izzy', p:'S. 319'}],
+   verh:{
+    v39i:{izzy:'Jetzt ist Izzy im Verhör. Stimmt das, was sie sagt?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Haben Sie für die Schülerzeitung gearbeitet?', ans:'Ja.', ok:true, p:'S. 53', x:'Ja. Das steht schon in Kapitel 5.'},
+     {q:'Haben Sie schon einmal der Polizei etwas gemeldet?', ans:'Nein, noch nie.', p:'S. 319', x:'Izzy hat in der Nacht die Polizei angerufen.'}]},
+    v39m:{izzy:'Jetzt ist Marlowe im Verhör. Stimmt das, was er sagt?', fazit:null, starts:['Marlowe sagt: …','Das stimmt. …'], items:[
+     {q:'Haben Sie Ihren Diamanten verloren?', ans:'Ja.', ok:true, p:'S. 263', x:'Ja. An seinem Knopf fehlt der Diamant.'},
+     {q:'Haben Sie mit Blaine über Ihren Bruder geredet?', ans:'Ja.', ok:true, p:'S. 261–262', x:'Ja. Das hat Marlowe schon im zweiten Verhör gesagt.'}]}},
+   kurz:['Jetzt ist Izzy im Verhör.','Izzy erzählt von ihrer Schwester Caye. Caye hat Angst vor Blitzen.','Pilar weint ein bisschen.','Die Polizei fragt nach der Schülerzeitung.','Danach trifft Izzy Marlowe. Er sagt: Es tut mir leid.','Izzy sagt: Ich habe in der Nacht die Polizei angerufen.','Izzy und Marlowe küssen sich.','Dann ist Marlowe im Verhör. Izzy hört heimlich zu.','Die Polizei sagt: Ihr Diamant war in Blaines Zimmer.','Izzy kommt aus dem geheimen Gang. Da sitzt Pilar!'],
+   words:[['der Blitz','helles Licht am Himmel bei einem Sturm'],['es tut mir leid','das sagt man, wenn man etwas falsch gemacht hat'],['die Schülerzeitung','eine Zeitung von Schülern für Schüler'],['heimlich','niemand soll es wissen']],
+   quiz:[
+    {q:'Richtig oder falsch? Caye hat Angst vor Blitzen.', o:['Richtig','Falsch'], x:'Richtig. Izzy singt dann ein Lied für sie.'},
+    {q:'Richtig oder falsch? Marlowe sagt: Es tut mir leid.', o:['Richtig','Falsch'], x:'Richtig. Danach küssen sie sich.'},
+    {q:'Richtig oder falsch? Am Ende sitzt Kassidy in der Bibliothek.', o:['Falsch','Richtig'], x:'Falsch. Pilar sitzt dort.'},
+    {q:'Worum geht es in dem Lied für Caye? Schau auf Seite 316 nach.', o:['um den Mond','um die Sonne','um einen Hund'], x:'In dem Lied sucht der Mond seine Schwester.'},
+    {q:'Worauf sitzt Pilar am Ende? Schau auf Seite 322 nach.', o:['auf einem Stuhl','auf einem Tisch','auf dem Boden'], x:'Pilar sitzt auf einem Stuhl und lächelt.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[
@@ -2658,7 +2868,7 @@ function quizItems(a){
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'||t.type==='endverdacht'); const c=a.tasks.find(t=>t.type==='clues'&&!t.store); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:lv.av.aussagenText||'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -2859,6 +3069,7 @@ function viewTask(aid,tid){
   if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verhoer') return head+viewVerhoer(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
+  if(t.type==='endverdacht') return head+viewEnd(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
   if(t.type==='rels') return head+viewRels(aid,t);
@@ -2920,12 +3131,23 @@ function viewFehler(aid,t){
   const ask=T.feSel!=null?`<div class="panel"><div class="prog">Was ist hier falsch?</div><p class="q">${t.text[T.feSel].s}</p><div class="opts" style="margin-bottom:0">${t.types.map(k=>`<button class="opt ${T.feWrong.includes(k)?'wrong':''}" ${T.feWrong.includes(k)?'disabled':`data-act="feType" data-arg="${aid}:${t.id}:${k}"`}>${FEHLER[k]}</button>`).join('')}</div></div>`:'';
   return tipRow(t.marked?'':`fehler:${aid}:${t.id}`,t.merk)+izzy([t.izzy,t.marked?'Die falschen Sätze sind rot umrandet. Tippe sie an und wähle aus, was falsch ist.':'Tippe die falschen Sätze an. Wähle dann aus, was falsch ist.'])+`<div class="prog">Gefunden: ${ts.found.length} von ${total}</div>${T.feFb||''}${ask}${list}`;
 }
+function viewEnd(aid,t){
+  const ts=TS(aid,t.id), L=level(), av=L==='av', v=S.verdacht||{}, e=v.end;
+  if(e) return `<div class="fb ok">Dein endgültiger Verdacht ist gespeichert.</div>${endBox(e)}<button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`;
+  const s=av?['Ich glaube: Es war …','Der Grund ist: …']:L==='foerder'?['Ich verdächtige …, weil …','Ein wichtiges Indiz ist, dass … (S. …).','Außerdem …']:null;
+  return izzy(t.izzy)+`<div class="grid" style="margin-bottom:16px">${suspectCards(t.persons)}</div>
+  <div class="panel"><h3>Begründe deinen Verdacht</h3><p>${av?'Schreibe zwei Sätze. Warum glaubst du das?':`Warum war es diese Person? Nenne das Motiv und ${L==='foerder'?'ein Indiz':'mindestens zwei Indizien'} mit Seitenzahl.`}</p>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}
+  <textarea class="txt" id="endtxt" data-in="endTxt" data-arg="${aid}:${t.id}" rows="7" maxlength="1500" placeholder="Schreibe hier …" aria-label="Begründung">${esc(ts.txt||'')}</textarea>
+  <p class="muted">Dein Text bleibt auf diesem iPad.</p></div>${T.endFb||''}<button class="btn" data-act="endAsk" data-arg="${aid}:${t.id}">Verdacht festlegen</button>`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function endBox(e){ return `<div class="panel"><h3>Dein endgültiger Verdacht</h3><span class="chip" style="display:inline-flex">${chip(e.p)}</span><p style="white-space:pre-wrap;margin:12px 0 0">${esc(e.txt)}</p></div>`; }
 function verdachtOpen(){ return !!(PV() || S.verdacht || TS('a13','m13').done); }
 function lastAkte(){ let n='Akte 13'; AKTEN.forEach(a=>{ if(AS(a.id).quiz.done) n=a.title; }); return n; }
 function viewVerdachtRoom(){
   const log=(S.verdacht&&S.verdacht.log)||[];
   const hist=log.length?`<div class="panel"><h3>So hat sich dein Verdacht entwickelt</h3><div class="row">${log.map((x,i)=>`${i?'<span class="muted">→</span>':''}<span class="chip">${chip(x.p)} <span class="muted">(${x.nach})</span></span>`).join('')}</div>${log.length>1?'<p class="muted" style="margin:10px 0 0">Warum hast du deine Meinung geändert? Notiere den Grund in deiner Mappe.</p>':''}</div>`:'';
-  return topBar()+back('hub','Alle Akten')+`<h1>Mein Verdacht</h1><p class="muted">Wen verdächtigst du? Du kannst deine Meinung jederzeit ändern.</p>${hist}<div class="grid">${suspectCards(TK('a13','v13').persons)}</div>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>Mein Verdacht</h1><p class="muted">Wen verdächtigst du? Du kannst deine Meinung jederzeit ändern.</p>${S.verdacht&&S.verdacht.end?endBox(S.verdacht.end):''}${hist}<div class="grid">${suspectCards(TK('a13','v13').persons)}</div>`;
 }
 function viewVerhoerRoom(){
   const ps=Object.keys(S.verhoer);
@@ -2989,6 +3211,8 @@ function viewChar(aid,t){
 function uebersetzen(txt){ return `<a class="btn ghost" href="https://translate.google.com/?sl=de&op=translate&text=${encodeURIComponent(txt.join('\n').replace(/<[^>]+>/g,''))}" target="_blank" rel="noopener">Übersetzen</a>`; }
 function merkIndiz(){ return level()==='av' ? merkBox(MERK_INDIZ_AV)+`<p>${uebersetzen(MERK_INDIZ_AV.items)}</p>` : merkBox(MERK_INDIZ); }
 const INDIZ_BTN='<button class="btn ghost small" data-act="tipMerk" data-arg="indiz">Was ist ein Indiz?</button>';
+function afterBox(t){ const a=t.after, L=level(); if(!a) return ''; const s=L==='av'?a.avs:L==='foerder'?a.foerder:null;
+  return `<div class="panel"><h3>${a.h}</h3><p>${L==='av'?a.av:a.text}</p>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}</div>`; }
 function viewClues(aid,t){
   const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
   if(!t.store && !S.seenIndiz && !ts.got.length) return merkIndiz()+`<button class="btn" data-act="indizOk">Verstanden – los geht's</button>`;
@@ -2996,7 +3220,7 @@ function viewClues(aid,t){
   if(!open.length) ts.done=true;
   const cards = open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t}</button>`).join('');
   const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null||(T.chipHide||[]).includes(p)?'disabled':''} ${(T.chipHide||[]).includes(p)?'style="opacity:.25"':''}>${chip(p)}</button>`).join('');
-  return (open.length?`<div class="row" style="justify-content:flex-end;margin-bottom:8px;gap:10px">${t.store?'':INDIZ_BTN}<button class="btn ghost small" data-act="askHelp" data-arg="chip:${aid}:clue:${t.id}">Hilfekarte</button></div>`:'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
+  return (open.length?`<div class="row" style="justify-content:flex-end;margin-bottom:8px;gap:10px">${t.store?'':INDIZ_BTN}<button class="btn ghost small" data-act="askHelp" data-arg="chip:${aid}:clue:${t.id}">Hilfekarte</button></div>`:'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div>${afterBox(t)}<button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
 }
 function viewRels(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
@@ -3157,7 +3381,12 @@ const ACT = {
   suspect(p){ const y=window.scrollY; const v=S.verdacht||{}, log=v.log||(v.p?[{p:v.p,nach:'Akte 13'}]:[]), nach=lastAkte(), last=log[log.length-1];
     if(last && last.nach===nach) last.p=p; else if(!last || last.p!==p) log.push({p,nach});
     const clean=log.filter((x,i)=>!i||x.p!==log[i-1].p);
-    S.verdacht={p,at:new Date().toISOString(),log:clean}; save(); render(); window.scrollTo(0,y); },
+    S.verdacht=Object.assign({},v,{p,at:new Date().toISOString(),log:clean}); save(); render(); window.scrollTo(0,y); },
+  endAsk(arg){ const [aid,tid]=arg.split(':'), txt=(TS(aid,tid).txt||'').trim(), min=level()==='regel'?60:20;
+    T.endFb=!(S.verdacht&&S.verdacht.p)?'<div class="fb no"><b>Es fehlt noch etwas.</b> Tippe zuerst bei einer Person auf „Verdächtigen“.</div>':txt.length<min?'<div class="fb no"><b>Es fehlt noch etwas.</b> Schreibe deine Begründung in das Textfeld.</div>':'';
+    if(!T.endFb) T.modal=`<div class="modal"><div class="panel"><h2>Verdacht festlegen?</h2><p>Du verdächtigst <b>${PERSONS[S.verdacht.p].name}</b>. Danach kannst du diesen Text nicht mehr ändern.</p><div class="row"><button class="btn" data-act="endOk" data-arg="${arg}">Ja, festlegen</button><button class="btn ghost" data-act="closeModal">Noch einmal lesen</button></div></div></div>`;
+    render(); },
+  endOk(arg){ const [aid,tid]=arg.split(':'), ts=TS(aid,tid); S.verdacht.end={p:S.verdacht.p,txt:(ts.txt||'').trim(),at:new Date().toISOString()}; ts.done=true; T.modal=''; T.endFb=''; save(); render(); },
   vAsk(i){ T.vq=+i; T.vStep='judge'; T.vFb=''; T.helpNote=''; T.hide=[]; T.vorder=[0]; T.vwrong=[]; render(); },
   vJudge(arg){ const [aid,tid,j]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], soll=x.offen?'2':x.ok?'1':'0';
     if(j===soll){ T.helpNote=''; if(x.ok||x.offen||t.easy) ACT.vSave(aid,tid); else { T.vStep='beleg'; T.vorder=shuffle(x.o.map((_,k)=>k)); T.vwrong=[]; T.hide=[]; } }
@@ -3266,6 +3495,7 @@ document.addEventListener('click', e=>{
   if(el.id==='gloss' && (e.target!==el || e.target.closest('a'))) return;
   const fn=ACT[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset.arg||''); }
 });
+document.addEventListener('input', e=>{ if(e.target.dataset.in!=='endTxt') return; const [aid,tid]=e.target.dataset.arg.split(':'); TS(aid,tid).txt=e.target.value; save(); });
 document.addEventListener('submit', e=>{
   if(e.target.dataset.form!=='login') return; e.preventDefault();
   let c=(document.getElementById('codein').value||'').toUpperCase().replace(/\s/g,'');

@@ -667,6 +667,70 @@ const LEVELS = {
     {q:'Welche Farbe hat das Kleid aus dem Film? Schau auf Seite 287 nach.', o:['grün','rot','blau'], x:'Das Kleid ist grün.'}
    ]}
  },
+ a37:{
+  f:{quiz:[0,1,2,3,4,6,7,8], steps:[0,2,3,5,6], items:{m37:[0,1,2,3]}, clues:[0,1,2], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 37 des Romans „Suddenly a Murder“ von Lauren Muñoz sucht Izzy nach Blaines {0}. Dabei wird sie von {1} überrascht. Abends essen alle zusammen mit der {2}. Danach streitet Izzy mit {3}. Am Ende denkt sie an das {4}, das sie mitgebracht hat.',
+            gaps:['Handy','Pilar','Polizei','Marlowe','Messer']}},
+  av:{
+   clues:[{t:'Er läuft heimlich in den Wald.', a:'ellison', p:'S. 294'},{t:'Sie will Pilar fast ihr Geheimnis sagen.', a:'izzy', p:'S. 296'}],
+   aussagen:[{t:'Die Polizei soll alles vergessen.', a:'izzy', p:'S. 304'},{t:'Geh zur Polizei!', a:'marlowe', p:'S. 304'}],
+   aussagenText:'Izzy und Marlowe streiten. Wer sagt das? Tippe die Karte an. Tippe dann die Person an.',
+   kurz:['Es ist Abend. Draußen ist ein Sturm.','Izzy sucht Blaines Handy. Sie findet es nicht.','Sie sieht aus dem Fenster. Ellison läuft heimlich in den Wald.','Dann steht Pilar da. Izzy hat große Angst.','Izzy sagt: Ich suche nur Handtücher. Das ist nicht wahr.','Am Abend essen alle zusammen. Die Polizei isst auch mit.','Später sitzt Izzy mit Marlowe in der Bibliothek.','Marlowe sagt: Geh zur Polizei und sag die Wahrheit!','Izzy will das nicht. Sie streiten. Marlowe geht weg.','Izzy ist traurig. Sie denkt an das Messer.'],
+   words:[['der Wald','dort stehen viele Bäume'],['das Handtuch','damit macht man sich trocken'],['die Wahrheit','das, was wirklich passiert ist'],['streiten','böse miteinander reden']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy findet Blaines Handy.', o:['Falsch','Richtig'], x:'Falsch. Sie sucht es, aber sie findet es nicht.'},
+    {q:'Richtig oder falsch? Ellison läuft in den Wald.', o:['Richtig','Falsch'], x:'Richtig. Izzy sieht ihn durch das Fenster.'},
+    {q:'Richtig oder falsch? Izzy und Marlowe streiten.', o:['Richtig','Falsch'], x:'Richtig. Marlowe sagt: Geh zur Polizei!'},
+    {q:'Welche Farbe hat Ellisons Regenschirm? Schau auf Seite 294 nach.', o:['schwarz','rot','gelb'], x:'Der Regenschirm ist schwarz.'},
+    {q:'In welcher Stadt hat Izzy früher gewohnt? Schau auf Seite 298 nach.', o:['Chicago','Berlin','London'], x:'Izzy hat früher in Chicago gewohnt.'}
+   ]}
+ },
+ a38:{
+  f:{quiz:[0,1,2,3,4,5,6,8], steps:[1,2,3,4,5], items:{d38:[0,1,2,3,4,5]}, clues:[0,1], links:[0],
+     verh:{v38:['Ich glaube Chloe, weil …','Ich glaube Fergus, weil …','Chloe sagt, dass …, aber Fergus sagt, dass …']},
+     cloze:{text:'In Kapitel 38 des Romans „Suddenly a Murder“ von Lauren Muñoz werden Chloe, Fergus und {0} noch einmal verhört. {1} will keine Fragen mehr beantworten. Die Polizei fragt alle nach {2}. Kassidy erfährt, dass ein Diamant in einer {3} gefunden wurde. Am Abend soll es ein letztes {4} geben.',
+            gaps:['Kassidy','Ellison','Diamanten','Wunde','Treffen']}},
+  av:{
+   clues:[{t:'Er hat einen Diamanten verloren.', a:'marlowe', p:'S. 312'},{t:'Sie hat Probleme in der Familie.', a:'kassidy', p:'S. 315'}],
+   aussagen:[{t:'eine Kette', a:'chloe', p:'S. 310'},{t:'ein Ring vom Sport', a:'ellison', p:'S. 310'},{t:'eine Uhr', a:'blaine', p:'S. 310'},{t:'ein Armband von der Oma', a:'kassidy', p:'S. 314'}],
+   aussagenText:'Wer hatte diesen Schmuck? Tippe die Karte an. Tippe dann die Person an.',
+   verh:{v38:{izzy:'Die Polizei fragt Chloe nach Diamanten. Stimmt das, was sie sagt?', fazit:null, starts:['Chloe sagt: …','Das stimmt. …'], items:[
+     {q:'Hatte Marlowe auch Diamanten?', ans:'Ja, an seinen Knöpfen.', ok:true, p:'S. 263', x:'Ja. An Marlowes Knopf war ein Diamant.'},
+     {q:'Hatte Fergus Blaines Uhr?', ans:'Nein, nie.', p:'S. 248', x:'Fergus sagt: Ich hatte die Uhr. In der Uhr war auch ein Haar von ihm.', c:'Sie sagt: Fergus hatte die Uhr nie. Fergus sagt etwas anderes.', cp:'S. 311'}]}},
+   kurz:['Es ist Morgen. Der Sturm ist noch da.','Izzy hat in der Nacht heimlich telefoniert.','Die Polizei sagt: Morgen könnt ihr nach Hause fahren.','Die Polizei hat noch Fragen. Ellison will nicht antworten.','Zuerst kommt Chloe. Die Polizei fragt: Wer hatte Diamanten?','Chloe sagt: Viele von uns hatten Diamanten.','Dann kommt Fergus. Er hat gute Laune.','Dann kommt Kassidy. Sie sagt: Mein Armband ist weg.','Die Polizei sagt: In Blaines Wunde war ein Diamant.','Am Abend wollen alle noch einmal reden.'],
+   words:[['der Diamant','ein sehr teurer Stein'],['der Schmuck','zum Beispiel eine Kette oder ein Ring'],['die Wunde','dort ist die Haut kaputt'],['das Armband','Schmuck für den Arm']],
+   quiz:[
+    {q:'Richtig oder falsch? Ellison will nicht mehr antworten.', o:['Richtig','Falsch'], x:'Richtig. Seine Mutter hat das gesagt.'},
+    {q:'Richtig oder falsch? Die Polizei fragt nach Diamanten.', o:['Richtig','Falsch'], x:'Richtig. In Blaines Wunde war ein Diamant.'},
+    {q:'Richtig oder falsch? Alle dürfen heute nach Hause.', o:['Falsch','Richtig'], x:'Falsch. Sie dürfen erst morgen nach Hause.'},
+    {q:'Welche Farbe hatte Chloes Kleid? Schau auf Seite 310 nach.', o:['rosa','grün','schwarz'], x:'Chloes Kleid war rosa.'},
+    {q:'Wer hat Blaine die Uhr geschenkt? Schau auf Seite 311 nach.', o:['sein Vater','Kassidy','Fergus'], x:'Blaine hat die Uhr von seinem Vater bekommen.'}
+   ]}
+ },
+ a39:{
+  f:{quiz:[0,1,2,3,4,5,6,7], steps:[0,2,3,5,6], clues:[0,1], links:[0],
+     verh:{v39i:['Izzy sagt, dass …','Sie verschweigt, dass …','Vielleicht tut sie das, weil …'], v39m:['Ich finde, das macht Marlowe verdächtig, weil …','Ich finde, das macht Marlowe nicht verdächtig, weil …']},
+     cloze:{text:'In Kapitel 39 des Romans „Suddenly a Murder“ von Lauren Muñoz werden Izzy und {0} noch einmal verhört. Izzy erzählt von ihrer {1} Caye. Marlowe {2} sich bei Izzy. Die Polizei sagt, dass sein Diamant in Blaines {3} lag. Am Ende wird Izzy von {4} erwischt.',
+            gaps:['Marlowe','Schwester','entschuldigt','Zimmer','Pilar']}},
+  av:{
+   clues:[{t:'Die Polizei hat seinen Diamanten.', a:'marlowe', p:'S. 321'},{t:'Sie hat in der Nacht die Polizei angerufen.', a:'izzy', p:'S. 319'}],
+   verh:{
+    v39i:{izzy:'Jetzt ist Izzy im Verhör. Stimmt das, was sie sagt?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Haben Sie für die Schülerzeitung gearbeitet?', ans:'Ja.', ok:true, p:'S. 53', x:'Ja. Das steht schon in Kapitel 5.'},
+     {q:'Haben Sie schon einmal der Polizei etwas gemeldet?', ans:'Nein, noch nie.', p:'S. 319', x:'Izzy hat in der Nacht die Polizei angerufen.'}]},
+    v39m:{izzy:'Jetzt ist Marlowe im Verhör. Stimmt das, was er sagt?', fazit:null, starts:['Marlowe sagt: …','Das stimmt. …'], items:[
+     {q:'Haben Sie Ihren Diamanten verloren?', ans:'Ja.', ok:true, p:'S. 263', x:'Ja. An seinem Knopf fehlt der Diamant.'},
+     {q:'Haben Sie mit Blaine über Ihren Bruder geredet?', ans:'Ja.', ok:true, p:'S. 261–262', x:'Ja. Das hat Marlowe schon im zweiten Verhör gesagt.'}]}},
+   kurz:['Jetzt ist Izzy im Verhör.','Izzy erzählt von ihrer Schwester Caye. Caye hat Angst vor Blitzen.','Pilar weint ein bisschen.','Die Polizei fragt nach der Schülerzeitung.','Danach trifft Izzy Marlowe. Er sagt: Es tut mir leid.','Izzy sagt: Ich habe in der Nacht die Polizei angerufen.','Izzy und Marlowe küssen sich.','Dann ist Marlowe im Verhör. Izzy hört heimlich zu.','Die Polizei sagt: Ihr Diamant war in Blaines Zimmer.','Izzy kommt aus dem geheimen Gang. Da sitzt Pilar!'],
+   words:[['der Blitz','helles Licht am Himmel bei einem Sturm'],['es tut mir leid','das sagt man, wenn man etwas falsch gemacht hat'],['die Schülerzeitung','eine Zeitung von Schülern für Schüler'],['heimlich','niemand soll es wissen']],
+   quiz:[
+    {q:'Richtig oder falsch? Caye hat Angst vor Blitzen.', o:['Richtig','Falsch'], x:'Richtig. Izzy singt dann ein Lied für sie.'},
+    {q:'Richtig oder falsch? Marlowe sagt: Es tut mir leid.', o:['Richtig','Falsch'], x:'Richtig. Danach küssen sie sich.'},
+    {q:'Richtig oder falsch? Am Ende sitzt Kassidy in der Bibliothek.', o:['Falsch','Richtig'], x:'Falsch. Pilar sitzt dort.'},
+    {q:'Worum geht es in dem Lied für Caye? Schau auf Seite 316 nach.', o:['um den Mond','um die Sonne','um einen Hund'], x:'In dem Lied sucht der Mond seine Schwester.'},
+    {q:'Worauf sitzt Pilar am Ende? Schau auf Seite 322 nach.', o:['auf einem Stuhl','auf einem Tisch','auf dem Boden'], x:'Pilar sitzt auf einem Stuhl und lächelt.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[

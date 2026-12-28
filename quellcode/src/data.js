@@ -1680,6 +1680,143 @@ const AKTEN = [
     ]},
    {type:'rels', id:'r36', title:'Beziehungen im Wandel', izzy:'Diese Beziehung hat sich wieder verändert. Deine Antwort kommt in die Figurenkonstellation.', items:[
      {a:'izzy', b:'marlowe', q:'Wie stehen Izzy und Marlowe jetzt zueinander?', o:['Sie sind verliebt und zeigen es auch.','Sie gehen sich aus dem Weg.','Sie sind nur Bekannte.'], c:'g', l:'verliebt', p:'S. 291'}]}
+  ]},
+ {id:'a37', title:'Akte 37', sub:'Kapitel 37', pages:'S. 293–305', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Draußen tobt der Sturm. Heute Abend essen wir alle zusammen an einem Tisch.','Und später streiten zwei, die sich eigentlich mögen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was sucht Izzy im Flur?', o:['Blaines Handy','Das Messer','Kassidys Pillen'], p:'S. 293–294', x:'Izzy sucht in den Schubladen und sogar in den Vasen.'},
+   {q:'Wen sieht Izzy durchs Fenster?', o:['Ellison','Marlowe','Chloe'], p:'S. 294', x:'Ellison sieht sich um. Er will nicht, dass ihm jemand folgt.'},
+   {q:'Wohin läuft er?', o:['Ins Pinienwäldchen','Zum Strand','Zur Fähre'], p:'S. 294', x:'Was er dort mitten im Sturm macht, weiß Izzy nicht.'},
+   {q:'Wer überrascht Izzy an der Abstellkammer?', o:['Pilar','Detective Cates','Fergus'], p:'S. 295', x:'Izzy erschrickt so sehr, dass sie schreit.'},
+   {q:'Welche Ausrede benutzt Izzy?', o:['Sie sucht Handtücher.','Sie sucht Kassidy.','Sie hat sich verlaufen.'], p:'S. 295', x:'In der Kammer liegen aber ganz viele Handtücher. Man kann sie nicht übersehen.'},
+   {q:'Was haben Pilar und Izzy gemeinsam?', o:['Jemand aus ihrer Familie wurde abgeschoben.','Sie sind in Chicago geboren.','Sie wohnen in Harker.'], p:'S. 298 und 302', x:'Izzys Vater und ein Teil von Pilars Familie mussten das Land verlassen.'},
+   {q:'Wann hat Izzy zuletzt mit ihrem Vater gesprochen?', o:['Vor acht Jahren','Vor acht Wochen','Letztes Weihnachten'], p:'S. 303', x:'Am Anfang hat er fast jeden Tag angerufen. Dann hat er sich nicht mehr gemeldet.'},
+   {q:'Was schlägt Marlowe vor?', o:['Izzy soll zur Polizei gehen.','Sie sollen zusammen fliehen.','Sie sollen das Handy zerstören.'], p:'S. 304', x:'Izzy ist entsetzt. Genau das will sie verhindern.'},
+   {q:'Was hätte Izzy am Ende lieber nicht getan?', o:['Das Messer mitgebracht','Marlowe geküsst','Nach dem Handy gesucht'], p:'S. 305', x:'Izzy denkt: Vielleicht wäre Blaine dann noch am Leben.'}
+  ],
+  tasks:[
+   {type:'time', id:'z37', title:'Zeitleiste', izzy:'Was ist an diesem Tag schon passiert?',
+    q:'Wann spielt Kapitel 37?', o:['Am Abend nach dem Spaziergang am Strand','Am Abend, an dem Blaine starb','Am Freitag, kurz vor der Abreise'], p:'S. 293',
+    kap:'Kapitel 37', label:'Abendessen mit der Polizei. Izzy und Marlowe streiten.', when:'Tag 4', t:4.6},
+   {type:'steps', id:'s37', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy sucht im Flur nach Blaines Handy.','Izzy sieht, wie Ellison in den Wald läuft.','Pilar überrascht Izzy an der Abstellkammer.','Alle essen zusammen mit der Polizei zu Abend.','Izzy belauscht Pilar und Detective Cates.','Marlowe fragt Izzy, ob sie zur Polizei gehen will.','Marlowe geht, und Izzy bleibt allein in der Bibliothek.']},
+   {type:'summary', id:'w37', title:'Inhaltsangabe schreiben', needs:'s37'},
+   {type:'clues', id:'m37', title:'Zwei Meinungen', store:'none', izzy:'Izzy und Marlowe streiten: Soll Izzy zur Polizei gehen? Wer sagt was? Ordne die Karten zu.', persons:['izzy','marlowe'],
+    after:{h:'Und was denkst du?', text:'Soll Izzy zur Polizei gehen? Schreibe zwei bis drei Sätze auf ein Blatt und begründe deine Meinung. Lege das Blatt danach in deine Mappe.', av:'Soll Izzy zur Polizei gehen? Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.',
+     foerder:['Ich finde, Izzy soll zur Polizei gehen, weil …','Ich finde, Izzy soll nicht zur Polizei gehen, weil …'], avs:['Ich finde: Izzy soll …','Der Grund ist: …']},
+    items:[
+     {t:'Die Polizei soll das Ganze einfach vergessen.', a:'izzy', p:'S. 304'},
+     {t:'Hast du schon daran gedacht, zur Polizei zu gehen?', a:'marlowe', p:'S. 304'},
+     {t:'Du setzt die Zukunft von jemand anderem aufs Spiel.', a:'marlowe', p:'S. 304'},
+     {t:'Die Wahrheit würde alles zerstören, wofür ich gearbeitet habe.', a:'izzy', p:'S. 304'}
+    ]},
+   {type:'clues', id:'c37', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Läuft mitten im Sturm heimlich in den Wald', a:'ellison', p:'S. 294'},
+     {t:'Möchte Pilar fast etwas beichten', a:'izzy', p:'S. 296–297'},
+     {t:'Wird wütend, als es um den verlorenen Diamanten geht', a:'marlowe', p:'S. 303'}
+    ]},
+   {type:'link', id:'l37', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 37, S. 295', q:'Izzy sagt zu Pilar, dass sie Handtücher sucht.', o:['Kapitel 30: Izzy sagt, dass sie in Blaines Schrank ein Kleid für Kassidy gesucht hat.','Kapitel 28: Izzy trifft Marlowe am Springbrunnen.','Kapitel 25: Izzy malt ein Herz auf einen Becher.'], x:'Beides ist erfunden. Izzy fällt schnell eine Ausrede ein, wenn jemand sie erwischt.'}
+    ]},
+   {type:'traits', id:'f37', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Sammle neue Belege über Izzy. Ordne jede Textstelle einem Bereich zu.',
+    items:[
+     {t:'Hat früher in Chicago gewohnt', a:'leben', p:'S. 298'},
+     {t:'Versteckt sich schnell hinter einem Vorhang', a:'verhalten', p:'S. 294'},
+     {t:'Hat starke Schuldgefühle', a:'innen', p:'S. 297'}
+    ]}
+  ]},
+ {id:'a38', title:'Akte 38', sub:'Kapitel 38', pages:'S. 306–315', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Wir haben Ergebnisse aus dem Labor. Und wir haben neue Fragen.','Diesmal geht es um etwas Kleines, das glitzert.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Was hat Izzy in der Nacht getan?', o:['Sie hat heimlich telefoniert.','Sie hat das Handy gefunden.','Sie hat das Haus verlassen.'], p:'S. 306', x:'Izzy hat angerufen, ohne ihren Namen zu sagen. Das nennt man anonym.'},
+   {q:'Welche gute Nachricht hat Detective Cates?', o:['Morgen können alle abreisen.','Der Täter ist gefunden.','Das Messer ist wieder da.'], p:'S. 308', x:'Der Sturm soll bis morgen früh vorbei sein.'},
+   {q:'Wer will keine Fragen mehr beantworten?', o:['Ellison','Fergus','Chloe'], p:'S. 308', x:'Seine Mutter hat ihm dazu geraten.'},
+   {q:'Wer meldet sich zuerst für das Verhör?', o:['Chloe','Fergus','Kassidy'], p:'S. 309', x:'Chloe will es schnell hinter sich bringen.'},
+   {q:'Wonach fragt die Polizei alle drei?', o:['Nach Diamanten','Nach Drogen','Nach Schlüsseln'], p:'S. 310–314', x:'Die Polizei macht eine Liste mit allen Diamanten, die in dieser Woche im Haus waren.'},
+   {q:'Was sagt Chloe über Blaines Uhr?', o:['Fergus durfte sie nicht einmal anfassen.','Fergus hat sie gekauft.','Die Uhr war kaputt.'], p:'S. 311', x:'Blaine hat die Uhr von seinem Vater zum achtzehnten Geburtstag bekommen.'},
+   {q:'Was soll nach dem Abendessen passieren?', o:['Ein letztes Treffen in der Bibliothek','Eine Durchsuchung der Zimmer','Eine Party für Blaine'], p:'S. 311', x:'Die Ermittler wollen allen sagen, was sie herausgefunden haben.'},
+   {q:'Wie ist die Stimmung von Fergus?', o:['Er ist voller Hoffnung.','Er ist voller Angst.','Er ist voller Wut.'], p:'S. 312', x:'Izzy wundert sich. In den letzten Tagen war Fergus ganz anders.'},
+   {q:'Wo wurde ein Diamant gefunden?', o:['In einer Wunde von Blaine','Unter Blaines Bett','Im Garten'], p:'S. 314', x:'Wie er dorthin gekommen ist, sagt Detective Cates nicht.'}
+  ],
+  tasks:[
+   {type:'time', id:'z38', title:'Zeitleiste', izzy:'Achte auf den ersten Satz im Kapitel.',
+    q:'Wann spielt Kapitel 38?', o:['Am Morgen nach dem Streit zwischen Izzy und Marlowe','Am Morgen nach Blaines Tod','Am Morgen der Abreise'], p:'S. 306',
+    kap:'Kapitel 38', label:'Chloe, Fergus und Kassidy werden nach Diamanten gefragt.', when:'Tag 5', t:5.1},
+   {type:'steps', id:'s38', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy und Kassidy schauen auf die Sturmwolken.','Detective Cates sagt, dass morgen alle abreisen können.','Ellison will keine Fragen mehr beantworten.','Chloe zählt auf, wer Diamanten hatte.','Fergus zeigt der Polizei sein Etui.','Kassidy erfährt vom Diamanten in der Wunde.','Pilar will allen auf der Insel die Wahrheit sagen.']},
+   {type:'summary', id:'w38', title:'Inhaltsangabe schreiben', needs:'s38'},
+   {type:'clues', id:'d38', title:'Die Spur der Diamanten', store:'none', izzy:'Die Polizei macht eine Liste mit allen Schmuckstücken. Wer hatte in dieser Woche was? Ordne die Karten zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    after:{h:'Denk nach', text:'In einer Wunde von Blaine lag ein Diamant. Von welchem Schmuckstück könnte er sein? Schreibe deine Vermutung mit einer Begründung auf ein Blatt. Lege das Blatt danach in deine Mappe.', av:'In Blaines Wunde war ein Diamant. Von wem ist er? Was glaubst du? Schreibe zwei Sätze auf ein Blatt. Lege das Blatt danach in deine Mappe.',
+     foerder:['Ich vermute, der Diamant ist von …','Das könnte sein, weil …'], avs:['Ich glaube: Der Diamant ist von …','Der Grund ist: …']},
+    items:[
+     {t:'Eine Kette mit Diamanten', a:'chloe', p:'S. 310'},
+     {t:'Manschettenknöpfe mit Diamanten', a:'marlowe', p:'S. 310'},
+     {t:'Ein Diamantring von einem Wettkampf', a:'ellison', p:'S. 310'},
+     {t:'Eine Armbanduhr mit Diamanten', a:'blaine', p:'S. 310'},
+     {t:'Ein Diamantarmband von der Großmutter', a:'kassidy', p:'S. 314'},
+     {t:'Ein Etui mit unechten Steinen', a:'fergus', p:'S. 313'}
+    ]},
+   {type:'verhoer', id:'v38', title:'Verhörraum: Chloe, Teil 3', person:'chloe', drei:true, izzy:'Chloe will es schnell hinter sich bringen. Passt das, was sie sagt, zu den anderen Aussagen?',
+    fazit:'Wem glaubst du bei der Uhr: Chloe oder Fergus? Begründe deine Meinung.',
+    items:[
+     {q:'Haben Sie an dem Abend Schmuck getragen?', ans:'Ja, meine Kette. Ich nehme sie nie ab.', offen:true, p:'S. 310', x:'Die Polizei sieht sich die Kette an. Ob Chloe sie wirklich nie abnimmt, wissen wir nicht.'},
+     {q:'Haben Sie Fergus je mit Blaines Uhr gesehen?', ans:'Ganz sicher nicht. Fergus durfte sie nicht einmal anfassen.', o:['Kapitel 30: Fergus sagt, dass er die Uhr für Blaine verstecken sollte.','Kapitel 20: Fergus kennt Blaine seit der ersten Klasse.','Kapitel 33: Fergus sitzt mit Ellison am Feuer.'], p:'S. 248', x:'Fergus sagt etwas anderes. Außerdem steckte ein Haar von ihm in der Uhr. Vielleicht wusste Chloe nichts davon.', c:'Sagt über Blaines Uhr etwas anderes als Fergus', cp:'S. 311'},
+     {q:'Wer hatte in dieser Woche noch Diamanten?', ans:'Marlowe. Er trug Manschettenknöpfe mit Diamanten.', ok:true, p:'S. 263', x:'In Kapitel 32 sagt auch Marlowe, dass an seinem Knopf ein Diamant war.'}
+    ]},
+   {type:'clues', id:'c38', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Will nicht gemerkt haben, dass ein Diamant verloren ging', a:'marlowe', p:'S. 312'},
+     {t:'Laut Polizei stimmt auch mit der eigenen Mutter etwas nicht', a:'kassidy', p:'S. 315'}
+    ]},
+   {type:'link', id:'l38', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 38, S. 314', q:'In einer Wunde von Blaine lag ein Diamant.', o:['Kapitel 32: An Marlowes Manschettenknopf fehlt der Diamant.','Kapitel 36: Izzy und Marlowe gehen an den Strand.','Kapitel 25: Marlowe bestellt einen Karamell-Latte.'], x:'Vielleicht gehören beide Spuren zusammen. Ein Beweis ist das noch nicht. In dieser Woche waren viele Diamanten im Haus.'}
+    ]}
+  ]},
+ {id:'a39', title:'Akte 39', sub:'Kapitel 39', pages:'S. 316–322', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Die letzten beiden Verhöre: Izzy Morales und Marlowe West.','Danach wissen wir genug. Und du?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wovor hat Caye Angst?', o:['Vor Blitzen','Vor Hunden','Vor Wasser'], p:'S. 316', x:'Bei Gewitter singt Izzy ihr ein Lied vor. Das beruhigt sie.'},
+   {q:'Was passiert, als Izzy von Caye erzählt?', o:['Pilar kommen die Tränen.','Detective Cates lacht.','Pilar verlässt den Raum.'], p:'S. 316–317', x:'Pilar sagt, dass Geschwister ein großes Geschenk sind.'},
+   {q:'Wonach fragt Detective Cates Izzy?', o:['Nach der Schülerzeitung','Nach ihrem Schmuck','Nach Marlowe'], p:'S. 317', x:'Er will wissen, wann sich das Team getroffen hat.'},
+   {q:'Hat Izzy schon einmal Anzeige bei der Polizei erstattet? Was antwortet sie?', o:['„Nein, noch nie.“','„Ja, gegen Blaine.“','Sie sagt nichts.'], p:'S. 317', x:'Bei dieser Frage wird Izzy ganz heiß.'},
+   {q:'Warum glaubt Marlowe nicht, dass Izzy es war?', o:['Sie würde ihre Schwester nicht alleinlassen.','Sie ist zu ängstlich.','Sie war die ganze Nacht bei ihm.'], p:'S. 319', x:'Marlowe sagt aber auch: Izzy würde für die Menschen, die sie liebt, viel tun.'},
+   {q:'Was gesteht Izzy Marlowe?', o:['Sie hat die Polizei angerufen.','Sie hat Blaines Handy.','Sie hat gelogen, wo sie wohnt.'], p:'S. 319', x:'Worum es bei dem Anruf ging, erfahren wir noch nicht genau.'},
+   {q:'Wo wurde Marlowes Diamant laut Detective Cates gefunden?', o:['In Blaines Zimmer','Am Strand','In der Bibliothek'], p:'S. 321', x:'Marlowe möchte ihn zurückhaben. Aber der Diamant ist jetzt ein Beweismittel.'},
+   {q:'Wer wartet am Ende auf Izzy?', o:['Pilar','Marlowe','Kassidy'], p:'S. 322', x:'Izzy kommt aus dem Geheimgang. Pilar sitzt da und lächelt.'}
+  ],
+  tasks:[
+   {type:'time', id:'z39', title:'Zeitleiste', izzy:'Wer war direkt vorher im Verhör?',
+    q:'Wann spielt Kapitel 39?', o:['Am selben Vormittag wie Kapitel 38','Am Abend vor Kapitel 38','Einen Tag nach Kapitel 38'], p:'S. 316 und 322',
+    kap:'Kapitel 39', label:'Izzy und Marlowe werden befragt. Pilar erwischt Izzy.', when:'Tag 5', t:5.2},
+   {type:'steps', id:'s39', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy erzählt im Verhör von Caye und den Blitzen.','Detective Cates fragt nach der Schülerzeitung.','Marlowe entschuldigt sich bei Izzy.','Izzy erzählt Marlowe von ihrem Anruf bei der Polizei.','Izzy und Marlowe küssen sich.','Marlowe wird nach seinem Diamanten gefragt.','Pilar wartet in der Bibliothek auf Izzy.']},
+   {type:'summary', id:'w39', title:'Inhaltsangabe schreiben', needs:'s39'},
+   {type:'verhoer', id:'v39i', title:'Verhörraum: Izzy, Teil 3', person:'izzy', drei:true, izzy:'Diesmal geht es bei Izzy nicht um Diamanten. Sagt sie alles, was sie weiß?',
+    items:[
+     {q:'Was haben Sie bei der Schülerzeitung gemacht?', ans:'Ich war Chefredakteurin.', ok:true, p:'S. 53', x:'Das wissen wir schon aus Kapitel 5.'},
+     {q:'Haben Sie je Anzeige bei der Polizei erstattet?', ans:'Nein, noch nie.', weg:true, o:['Kapitel 38: Izzy hat in der Nacht heimlich telefoniert.','Kapitel 36: Izzy geht mit Marlowe an den Strand.','Kapitel 28: Izzy geht im Garten spazieren.'], p:'S. 306', x:'Izzy hat nachts die Polizei angerufen. Den Ermittlern sagt sie das nicht.'}
+    ]},
+   {type:'verhoer', id:'v39m', title:'Verhörraum: Marlowe, Teil 3', person:'marlowe', drei:true, izzy:'Marlowe bleibt ganz ruhig. Was kann man prüfen und was nicht?',
+    fazit:'Der Diamant lag in Blaines Zimmer. Macht das Marlowe verdächtig? Begründe deine Meinung.',
+    items:[
+     {q:'Wo haben Sie den Diamanten verloren?', ans:'Das weiß ich nicht. Ich habe mein ganzes Zimmer durchsucht.', offen:true, p:'S. 320', x:'Niemand hat gesehen, wie Marlowe den Diamanten verloren hat.'},
+     {q:'Haben Sie mit Blaine über Ihren Bruder geredet?', ans:'Ja. Dabei habe ich aus dem Fenster gesehen.', ok:true, p:'S. 261–262', x:'Von dem Gespräch hat Marlowe schon im zweiten Verhör erzählt.'}
+    ]},
+   {type:'clues', id:'c39', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Der verlorene Diamant ist jetzt ein Beweismittel', a:'marlowe', p:'S. 321'},
+     {t:'Hat nachts anonym die Polizei angerufen', a:'izzy', p:'S. 306 und 319'}
+    ]},
+   {type:'link', id:'l39', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 39, S. 322', q:'Pilar sitzt in der Bibliothek, als Izzy aus dem Geheimgang kommt.', o:['Kapitel 28: Marlowe weiß, dass Izzy im Geheimgang gelauscht hat.','Kapitel 25: Marlowe kommt jeden Sonntag in die Buchhandlung.','Kapitel 23: Kassidy bekommt eine Yacht.'], x:'Izzy glaubt, dass ihr Versteck geheim ist. Marlowe hat es aber schon herausgefunden. Und jetzt auch Pilar?'}
+    ]}
   ]}
 ];
 
@@ -1734,7 +1871,14 @@ const GLOSSAR = {
  rekord:{w:'Landesrekord', re:/Landesrekord/, text:['Ein <b>Landesrekord</b> ist die beste Leistung, die es in einem Land bisher gab.']},
  ruf:{w:'der Ruf', re:/(?:meinen|seinen) Ruf(?![a-zäöüß])/, text:['Der <b>Ruf</b> ist das, was andere Menschen über eine Person denken.']},
  faehre:{w:'Fähre', re:/Fähre/, text:['Eine <b>Fähre</b> ist ein Schiff. Sie bringt Menschen und Autos über das Wasser.']},
- synaesthesie:{w:'Synästhesie', re:/Synästhesie/, text:['Bei einer <b>Synästhesie</b> arbeiten zwei Sinne zusammen. Manche Menschen schmecken Wörter, andere sehen Farben, wenn sie Musik hören.']}
+ synaesthesie:{w:'Synästhesie', re:/Synästhesie/, text:['Bei einer <b>Synästhesie</b> arbeiten zwei Sinne zusammen. Manche Menschen schmecken Wörter, andere sehen Farben, wenn sie Musik hören.']},
+ ausrede:{w:'Ausrede', re:/Ausreden?(?![a-zäöüß])/, text:['Eine <b>Ausrede</b> ist ein erfundener Grund. Man benutzt sie, damit niemand die Wahrheit merkt.']},
+ anonym:{w:'anonym', re:/anonym(?![a-zäöüß])/, text:['<b>Anonym</b> heißt: Man sagt seinen Namen nicht.']},
+ diamant:{w:'Diamant', re:/Diamant(?:en)?(?![a-zäöüß])/, text:['Ein <b>Diamant</b> ist ein sehr harter und teurer Edelstein. Man benutzt ihn für Schmuck.']},
+ etui:{w:'Etui', re:/Etui(?![a-zäöüß])/, text:['Ein <b>Etui</b> ist eine kleine, feste Hülle. Man bewahrt darin etwas auf.']},
+ anzeige:{w:'Anzeige erstatten', re:/Anzeige(?![a-zäöüß])/, text:['<b>Anzeige erstatten</b> heißt: Man meldet der Polizei eine Straftat.']},
+ beweismittel:{w:'Beweismittel', re:/Beweismittel/, text:['Ein <b>Beweismittel</b> ist ein Gegenstand, der bei einem Verbrechen etwas beweisen kann. Die Polizei behält ihn.']},
+ kammer:{w:'Abstellkammer', re:/Abstellkammer/, text:['Eine <b>Abstellkammer</b> ist ein sehr kleiner Raum für Dinge, die man nicht immer braucht.']}
 };
 const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
     'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',

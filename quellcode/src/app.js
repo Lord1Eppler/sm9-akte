@@ -32,7 +32,7 @@ function quizItems(a){
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'); const c=a.tasks.find(t=>t.type==='clues'); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'||t.type==='endverdacht'); const c=a.tasks.find(t=>t.type==='clues'&&!t.store); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:lv.av.aussagenText||'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -233,6 +233,7 @@ function viewTask(aid,tid){
   if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verhoer') return head+viewVerhoer(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
+  if(t.type==='endverdacht') return head+viewEnd(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
   if(t.type==='rels') return head+viewRels(aid,t);
@@ -294,12 +295,23 @@ function viewFehler(aid,t){
   const ask=T.feSel!=null?`<div class="panel"><div class="prog">Was ist hier falsch?</div><p class="q">${t.text[T.feSel].s}</p><div class="opts" style="margin-bottom:0">${t.types.map(k=>`<button class="opt ${T.feWrong.includes(k)?'wrong':''}" ${T.feWrong.includes(k)?'disabled':`data-act="feType" data-arg="${aid}:${t.id}:${k}"`}>${FEHLER[k]}</button>`).join('')}</div></div>`:'';
   return tipRow(t.marked?'':`fehler:${aid}:${t.id}`,t.merk)+izzy([t.izzy,t.marked?'Die falschen Sätze sind rot umrandet. Tippe sie an und wähle aus, was falsch ist.':'Tippe die falschen Sätze an. Wähle dann aus, was falsch ist.'])+`<div class="prog">Gefunden: ${ts.found.length} von ${total}</div>${T.feFb||''}${ask}${list}`;
 }
+function viewEnd(aid,t){
+  const ts=TS(aid,t.id), L=level(), av=L==='av', v=S.verdacht||{}, e=v.end;
+  if(e) return `<div class="fb ok">Dein endgültiger Verdacht ist gespeichert.</div>${endBox(e)}<button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`;
+  const s=av?['Ich glaube: Es war …','Der Grund ist: …']:L==='foerder'?['Ich verdächtige …, weil …','Ein wichtiges Indiz ist, dass … (S. …).','Außerdem …']:null;
+  return izzy(t.izzy)+`<div class="grid" style="margin-bottom:16px">${suspectCards(t.persons)}</div>
+  <div class="panel"><h3>Begründe deinen Verdacht</h3><p>${av?'Schreibe zwei Sätze. Warum glaubst du das?':`Warum war es diese Person? Nenne das Motiv und ${L==='foerder'?'ein Indiz':'mindestens zwei Indizien'} mit Seitenzahl.`}</p>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}
+  <textarea class="txt" id="endtxt" data-in="endTxt" data-arg="${aid}:${t.id}" rows="7" maxlength="1500" placeholder="Schreibe hier …" aria-label="Begründung">${esc(ts.txt||'')}</textarea>
+  <p class="muted">Dein Text bleibt auf diesem iPad.</p></div>${T.endFb||''}<button class="btn" data-act="endAsk" data-arg="${aid}:${t.id}">Verdacht festlegen</button>`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function endBox(e){ return `<div class="panel"><h3>Dein endgültiger Verdacht</h3><span class="chip" style="display:inline-flex">${chip(e.p)}</span><p style="white-space:pre-wrap;margin:12px 0 0">${esc(e.txt)}</p></div>`; }
 function verdachtOpen(){ return !!(PV() || S.verdacht || TS('a13','m13').done); }
 function lastAkte(){ let n='Akte 13'; AKTEN.forEach(a=>{ if(AS(a.id).quiz.done) n=a.title; }); return n; }
 function viewVerdachtRoom(){
   const log=(S.verdacht&&S.verdacht.log)||[];
   const hist=log.length?`<div class="panel"><h3>So hat sich dein Verdacht entwickelt</h3><div class="row">${log.map((x,i)=>`${i?'<span class="muted">→</span>':''}<span class="chip">${chip(x.p)} <span class="muted">(${x.nach})</span></span>`).join('')}</div>${log.length>1?'<p class="muted" style="margin:10px 0 0">Warum hast du deine Meinung geändert? Notiere den Grund in deiner Mappe.</p>':''}</div>`:'';
-  return topBar()+back('hub','Alle Akten')+`<h1>Mein Verdacht</h1><p class="muted">Wen verdächtigst du? Du kannst deine Meinung jederzeit ändern.</p>${hist}<div class="grid">${suspectCards(TK('a13','v13').persons)}</div>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>Mein Verdacht</h1><p class="muted">Wen verdächtigst du? Du kannst deine Meinung jederzeit ändern.</p>${S.verdacht&&S.verdacht.end?endBox(S.verdacht.end):''}${hist}<div class="grid">${suspectCards(TK('a13','v13').persons)}</div>`;
 }
 function viewVerhoerRoom(){
   const ps=Object.keys(S.verhoer);
@@ -363,6 +375,8 @@ function viewChar(aid,t){
 function uebersetzen(txt){ return `<a class="btn ghost" href="https://translate.google.com/?sl=de&op=translate&text=${encodeURIComponent(txt.join('\n').replace(/<[^>]+>/g,''))}" target="_blank" rel="noopener">Übersetzen</a>`; }
 function merkIndiz(){ return level()==='av' ? merkBox(MERK_INDIZ_AV)+`<p>${uebersetzen(MERK_INDIZ_AV.items)}</p>` : merkBox(MERK_INDIZ); }
 const INDIZ_BTN='<button class="btn ghost small" data-act="tipMerk" data-arg="indiz">Was ist ein Indiz?</button>';
+function afterBox(t){ const a=t.after, L=level(); if(!a) return ''; const s=L==='av'?a.avs:L==='foerder'?a.foerder:null;
+  return `<div class="panel"><h3>${a.h}</h3><p>${L==='av'?a.av:a.text}</p>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}</div>`; }
 function viewClues(aid,t){
   const ts=TS(aid,t.id); if(!ts.got) ts.got=[];
   if(!t.store && !S.seenIndiz && !ts.got.length) return merkIndiz()+`<button class="btn" data-act="indizOk">Verstanden – los geht's</button>`;
@@ -370,7 +384,7 @@ function viewClues(aid,t){
   if(!open.length) ts.done=true;
   const cards = open.map(i=>`<button class="card ${T.clueSel===i?'sel':''}" data-act="pickClue" data-arg="${i}">${t.items[i].t}</button>`).join('');
   const chips = t.persons.map(p=>`<button class="chip" data-act="assign" data-arg="${aid}:${t.id}:${p}" ${T.clueSel==null||(T.chipHide||[]).includes(p)?'disabled':''} ${(T.chipHide||[]).includes(p)?'style="opacity:.25"':''}>${chip(p)}</button>`).join('');
-  return (open.length?`<div class="row" style="justify-content:flex-end;margin-bottom:8px;gap:10px">${t.store?'':INDIZ_BTN}<button class="btn ghost small" data-act="askHelp" data-arg="chip:${aid}:clue:${t.id}">Hilfekarte</button></div>`:'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
+  return (open.length?`<div class="row" style="justify-content:flex-end;margin-bottom:8px;gap:10px">${t.store?'':INDIZ_BTN}<button class="btn ghost small" data-act="askHelp" data-arg="chip:${aid}:clue:${t.id}">Hilfekarte</button></div>`:'')+izzy(t.izzy)+(T.clueFb||'')+(open.length?`<div class="prog">1 · ${t.store?'Karte':'Indiz'} antippen</div><div class="cards">${cards}</div><div class="prog" style="margin-top:18px">2 · Person antippen</div><div class="chips">${chips}</div>`:t.store==='motive'?`<div class="fb ok">Alle Karten zugeordnet. Jede Person im Haus ist verdächtig.</div><button class="btn" data-act="go" data-arg="task:${aid}:${(tasksFor(aid).find(x=>x.needs===t.id)||{}).id}">Weiter zu deiner Vermutung</button>`:t.store==='none'?`<div class="fb ok">Alle Karten richtig zugeordnet.</div>${afterBox(t)}<button class="btn" data-act="go" data-arg="akte:${aid}">Weiter</button>`:`<div class="fb ok">Alle Indizien gesichert. Du findest sie auf dem Indizienbrett.</div><button class="btn" data-act="go" data-arg="board">Zum Indizienbrett</button>`);
 }
 function viewRels(aid,t){
   const ts=TS(aid,t.id); if(ts.i==null) ts.i=0;
@@ -531,7 +545,12 @@ const ACT = {
   suspect(p){ const y=window.scrollY; const v=S.verdacht||{}, log=v.log||(v.p?[{p:v.p,nach:'Akte 13'}]:[]), nach=lastAkte(), last=log[log.length-1];
     if(last && last.nach===nach) last.p=p; else if(!last || last.p!==p) log.push({p,nach});
     const clean=log.filter((x,i)=>!i||x.p!==log[i-1].p);
-    S.verdacht={p,at:new Date().toISOString(),log:clean}; save(); render(); window.scrollTo(0,y); },
+    S.verdacht=Object.assign({},v,{p,at:new Date().toISOString(),log:clean}); save(); render(); window.scrollTo(0,y); },
+  endAsk(arg){ const [aid,tid]=arg.split(':'), txt=(TS(aid,tid).txt||'').trim(), min=level()==='regel'?60:20;
+    T.endFb=!(S.verdacht&&S.verdacht.p)?'<div class="fb no"><b>Es fehlt noch etwas.</b> Tippe zuerst bei einer Person auf „Verdächtigen“.</div>':txt.length<min?'<div class="fb no"><b>Es fehlt noch etwas.</b> Schreibe deine Begründung in das Textfeld.</div>':'';
+    if(!T.endFb) T.modal=`<div class="modal"><div class="panel"><h2>Verdacht festlegen?</h2><p>Du verdächtigst <b>${PERSONS[S.verdacht.p].name}</b>. Danach kannst du diesen Text nicht mehr ändern.</p><div class="row"><button class="btn" data-act="endOk" data-arg="${arg}">Ja, festlegen</button><button class="btn ghost" data-act="closeModal">Noch einmal lesen</button></div></div></div>`;
+    render(); },
+  endOk(arg){ const [aid,tid]=arg.split(':'), ts=TS(aid,tid); S.verdacht.end={p:S.verdacht.p,txt:(ts.txt||'').trim(),at:new Date().toISOString()}; ts.done=true; T.modal=''; T.endFb=''; save(); render(); },
   vAsk(i){ T.vq=+i; T.vStep='judge'; T.vFb=''; T.helpNote=''; T.hide=[]; T.vorder=[0]; T.vwrong=[]; render(); },
   vJudge(arg){ const [aid,tid,j]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], soll=x.offen?'2':x.ok?'1':'0';
     if(j===soll){ T.helpNote=''; if(x.ok||x.offen||t.easy) ACT.vSave(aid,tid); else { T.vStep='beleg'; T.vorder=shuffle(x.o.map((_,k)=>k)); T.vwrong=[]; T.hide=[]; } }
@@ -640,6 +659,7 @@ document.addEventListener('click', e=>{
   if(el.id==='gloss' && (e.target!==el || e.target.closest('a'))) return;
   const fn=ACT[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset.arg||''); }
 });
+document.addEventListener('input', e=>{ if(e.target.dataset.in!=='endTxt') return; const [aid,tid]=e.target.dataset.arg.split(':'); TS(aid,tid).txt=e.target.value; save(); });
 document.addEventListener('submit', e=>{
   if(e.target.dataset.form!=='login') return; e.preventDefault();
   let c=(document.getElementById('codein').value||'').toUpperCase().replace(/\s/g,'');
