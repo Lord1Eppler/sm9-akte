@@ -731,6 +731,42 @@ const LEVELS = {
     {q:'Worauf sitzt Pilar am Ende? Schau auf Seite 322 nach.', o:['auf einem Stuhl','auf einem Tisch','auf dem Boden'], x:'Pilar sitzt auf einem Stuhl und lächelt.'}
    ]}
  },
+ a40:{
+  f:{quiz:[0,2,3,4,5,6,7,8], steps:[0,1,3,5,6], items:{t40:[0,2,3,4,5,7]}, clues:[0,1], links:[0,1],
+     verh:{v40:['Izzy sagt, dass …','Sie verschweigt, dass …','Vielleicht hat sie Angst, dass …']},
+     cloze:{text:'In Kapitel 40 des Romans „Suddenly a Murder“ von Lauren Muñoz redet Izzy allein mit {0}. Sie sprechen über den Tag des {1}. Dann erfährt Izzy die Wahrheit über ihren {2}. Er hat sie jahrelang gesucht, aber die {3} hat gelogen. Am Ende erfährt Izzy, dass sie eine {4} in Mexiko hat.',
+            gaps:['Pilar','Mordes','Vater','Mutter','Tante']}},
+  av:{
+   clues:[{t:'Er war am Morgen in Blaines Zimmer.', a:'marlowe', p:'S. 325'},{t:'Sie erzählt Pilar nicht alles.', a:'izzy', p:'S. 327'}],
+   verh:{v40:{izzy:'Ich rede allein mit Izzy. Stimmt das, was sie sagt?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Haben Chloe und Blaine gestritten?', ans:'Ja.', ok:true, p:'S. 113–114', x:'Ja. Izzy hat das im geheimen Gang gehört.'},
+     {q:'Sind Sie dann gleich in Ihr Zimmer gegangen?', ans:'Ja.', p:'S. 116–117', x:'Izzy war zuerst in Blaines Zimmer. Sie hatte das Messer dabei.', c:'Sie war in Blaines Zimmer. Sie sagt es Pilar nicht.', cp:'S. 327'}]}},
+   kurz:['Pilar sagt: Ich weiß, dass du heimlich zuhörst.','Izzy hat Angst. Aber Pilar ist nicht böse.','Sie reden über den Tag, an dem Blaine gestorben ist.','Izzy erzählt viel. Aber sie sagt nicht: Ich war in Blaines Zimmer.','Dann sagt Pilar: Ich kannte deinen Vater.','Der Vater hat Izzy und Caye lange gesucht.','Die Mutter ist umgezogen. Sie hat dem Vater nichts gesagt.','Izzy ist sehr traurig: Ihr Vater ist vor zwei Jahren gestorben.','Aber Izzy hat eine Tante in Mexiko.','Die Tante ist die beste Freundin von Pilar.'],
+   words:[['zuhören','mit den Ohren gut aufpassen'],['umziehen','in eine neue Wohnung gehen'],['suchen','etwas oder jemanden finden wollen'],['die Tante','die Schwester von Mutter oder Vater']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy sagt Pilar die ganze Wahrheit.', o:['Falsch','Richtig'], x:'Falsch. Sie sagt nicht, dass sie in Blaines Zimmer war.'},
+    {q:'Richtig oder falsch? Izzys Vater hat Izzy und Caye gesucht.', o:['Richtig','Falsch'], x:'Richtig. Pilar hat ihm geholfen.'},
+    {q:'Richtig oder falsch? Izzys Vater lebt noch.', o:['Falsch','Richtig'], x:'Falsch. Er ist vor zwei Jahren gestorben.'},
+    {q:'Welche Farbe haben Pilars Fingernägel? Schau auf Seite 326 nach.', o:['rot','blau','grün'], x:'Pilars Fingernägel sind rot.'},
+    {q:'Wie heißt Izzys Tante? Schau auf Seite 336 nach.', o:['Noemí','Caye','Anne'], x:'Die Tante heißt Noemí.'}
+   ]}
+ },
+ a41:{
+  f:{quiz:[0,2,3,4,5,7,8,9], steps:[0,2,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 41 des Romans „Suddenly a Murder“ von Lauren Muñoz erzählt Izzy {0} von ihrer Tante. Zum letzten Mal essen die sechs {1} zusammen. {2} entschuldigt sich bei Izzy. Plötzlich weckt ein {3} eine Erinnerung in Izzy. Sie rennt nach oben und öffnet eine {4}.',
+            gaps:['Kassidy','Freunde','Chloe','Glitzern','Schublade']}},
+  av:{
+   clues:[{t:'Sie hat Angst: Pilar soll nicht alles wissen.', a:'izzy', p:'S. 341'},{t:'Sie hat Blaine geliebt. Jetzt schämt sie sich.', a:'chloe', p:'S. 343'}],
+   kurz:['Izzy erzählt Kassidy von ihrem Vater und von ihrer Tante.','Izzy weint. Kassidy hilft ihr.','Heute ist der letzte Abend auf der Insel.','Izzy und Kassidy ziehen schöne Kleider an.','Alle sechs essen zusammen. Sie lachen wieder.','Chloe sagt zu Izzy: Es tut mir leid.','Dann sieht Izzy etwas glitzern. Es ist nur ein Glas.','Aber jetzt erinnert sie sich an etwas Wichtiges.','Die Polizei wartet in der Bibliothek. Alle gehen hin.','Izzy rennt zuerst in ihr Zimmer. Sie macht eine Schublade auf. Jetzt versteht sie alles.'],
+   words:[['der letzte Abend','danach kommt kein Abend mehr auf der Insel'],['glitzern','hell leuchten wie ein Stern'],['sich erinnern','an etwas von früher denken'],['die Schublade','ein Fach im Schrank, das man herausziehen kann']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy hilft Izzy.', o:['Richtig','Falsch'], x:'Richtig. Izzy weint, und Kassidy ist für sie da.'},
+    {q:'Richtig oder falsch? Chloe ist böse auf Izzy.', o:['Falsch','Richtig'], x:'Falsch. Chloe sagt: Es tut mir leid.'},
+    {q:'Richtig oder falsch? Am Ende macht Izzy eine Schublade auf.', o:['Richtig','Falsch'], x:'Richtig. Was darin ist, wissen wir noch nicht.'},
+    {q:'Welche Farbe hat das Kleid, das Kassidy anzieht? Schau auf Seite 340 nach.', o:['silber','rot','schwarz'], x:'Kassidy zieht ein silbernes Kleid an.'},
+    {q:'Um wie viel Uhr ist das Treffen mit der Polizei? Schau auf Seite 341 nach.', o:['um zehn Uhr','um sechs Uhr','um zwölf Uhr'], x:'Das Treffen ist um zehn Uhr am Abend.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[

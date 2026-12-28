@@ -51,7 +51,9 @@ function tasksFor(aid){
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
 function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
-function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done); }
+function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done && endOk(i)); }
+// Nach einer Akte mit „endverdacht“ öffnet sich die nächste erst, wenn der Verdacht festgelegt ist
+function endOk(i){ const v=i>0&&AKTEN[i-1]; return !v || v.tasks.filter(t=>t.type==='endverdacht').every(t=>TS(v.id,t.id).done); }
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function knownPersons(){ const set=[]; AKTEN.forEach((a,i)=>{ if(akteOpen(i)) a.persons.forEach(p=>{ if(!set.includes(p)) set.push(p); }); }); return set; }
 function buildable(){ const list=[]; AKTEN.forEach(a=>{ if(!AS(a.id).quiz.done) return; tasksFor(a.id).filter(t=>t.type==='build').forEach(t=>t.persons.forEach(p=>list.push({p,aid:a.id,tid:t.id}))); }); return list; }
@@ -169,7 +171,7 @@ function viewHub(){
   const extra=id=>EXTRA.filter(x=>x.after===id).map(x=>{ const op=AS(id).quiz.done, tl=tasksFor(x.id), d=tl.filter(t=>TS(x.id,t.id).done).length; return `<button class="tile ${!op?'locked':(d===tl.length?'done':'next')}" style="border-style:dashed" ${op?`data-act="go" data-arg="akte:${x.id}"`:'disabled'}><span class="t">${x.title}</span><span class="s">${x.sub} · Pflicht · ${!op?'Gesperrt':(d===tl.length?'Abgeschlossen ✓':`Aufgaben ${d}/${tl.length}`)}</span></button>`; }).join('');
   let tiles = AKTEN.map((a,i)=>{
     const open=akteOpen(i), st=AS(a.id), tl=tasksFor(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
-    let s = !open ? 'Gesperrt – erst die vorige Akte lösen' : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
+    let s = !open ? (i>0&&AS(AKTEN[i-1].id).quiz.done&&!endOk(i)?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen') : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
   }).join('');
@@ -246,7 +248,7 @@ function viewTask(aid,tid){
 }
 function viewSteps(aid,t){
   const ts=TS(aid,t.id);
-  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
+  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${t.zeit?`<b>${t.zeit[s]}:</b> `:''}${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
   if(!T.steps || T.stepsFor!==aid+t.id){ T.steps=[]; T.pool=shuffle(t.items.map((_,i)=>i)); T.stepsFor=aid+t.id; T.stepFb=''; }
   const placed = T.steps.map((k,n)=>`<button class="card placed" data-act="unstep" data-arg="${n}"><span class="num">${n+1}</span><span>${t.items[k]}</span></button>`).join('');
   const pool = T.pool.filter(k=>!T.steps.includes(k)).map(k=>`<button class="card" data-act="step" data-arg="${k}">${t.items[k]}</button>`).join('');

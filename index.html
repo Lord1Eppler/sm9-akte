@@ -1915,6 +1915,90 @@ const AKTEN = [
     items:[
      {src:'Kapitel 39, S. 322', q:'Pilar sitzt in der Bibliothek, als Izzy aus dem Geheimgang kommt.', o:['Kapitel 28: Marlowe weiß, dass Izzy im Geheimgang gelauscht hat.','Kapitel 25: Marlowe kommt jeden Sonntag in die Buchhandlung.','Kapitel 23: Kassidy bekommt eine Yacht.'], x:'Izzy glaubt, dass ihr Versteck geheim ist. Marlowe hat es aber schon herausgefunden. Und jetzt auch Pilar?'}
     ]}
+  ]},
+ {id:'a40', title:'Akte 40', sub:'Kapitel 40', pages:'S. 323–336', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Ich habe Izzy erwischt. Jetzt reden wir unter vier Augen.','Sie erzählt mir vom Tag des Mordes. Und ich muss ihr auch etwas sagen.'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wusste Pilar, dass Izzy die Verhöre belauscht?', o:['Ja, die ganze Zeit.','Nein, erst seit heute.','Nein, Marlowe hat es verraten.'], p:'S. 323', x:'Pilar hat Izzy gehört. Sie hat aber nichts gesagt.'},
+   {q:'Woher weiß Pilar, wer die heimliche Liste geschrieben hat?', o:['Jemand hat die Handschriften verglichen.','Auf der Liste waren Fingerabdrücke.','Kassidy hat es ihr gesagt.'], p:'S. 323', x:'Alle mussten vor der Reise ein Formular ausfüllen. So hatte Pilar Izzys Handschrift.'},
+   {q:'Was hilft Pilar beim Lösen von Mordfällen am meisten?', o:['Der genaue Ablauf des Tages','Geheime Motive','Gerüchte'], p:'S. 324', x:'Pilar sagt: Alles dreht sich um die Zeit.'},
+   {q:'Was verschweigt Izzy Pilar?', o:['Dass sie in Blaines Zimmer war','Dass sie gebadet hat','Dass sie einen Streit gehört hat'], p:'S. 327', x:'Izzy behauptet, dass sie in ihrem Zimmer gelesen hat.'},
+   {q:'Wann starb Blaine laut Izzy vermutlich?', o:['Zwischen 16:15 Uhr und 18:30 Uhr','Vor dem Ausflug an den Strand','Nach 20 Uhr'], p:'S. 328–329', x:'Blaine hatte schon geduscht, war aber noch nicht angezogen.'},
+   {q:'Was sagt Pilar über das Messer?', o:['Jemand hat es mit auf die Insel gebracht.','Es stammt aus der Küche.','Die Polizei hat es gefunden.'], p:'S. 329–330', x:'Kein Messer aus Ashwood Manor fehlt. Und keins passt zu den Wunden.'},
+   {q:'Wen hat Pilar vor acht Jahren gesucht?', o:['Izzy und Caye','Izzys Vater','Marlowes Bruder'], p:'S. 330–331', x:'Izzys Vater hatte Pilar darum gebeten.'},
+   {q:'Warum konnte der Vater seine Töchter nicht finden?', o:['Die Mutter zog um und sagte es ihm nicht.','Er hat nie nach ihnen gesucht.','Izzy hat ihren Namen geändert.'], p:'S. 331', x:'Izzy hat immer geglaubt, dass ihr Vater nichts mehr von ihnen wissen will. Das stimmt nicht.'},
+   {q:'Was ist mit Izzys Vater?', o:['Er ist vor zwei Jahren gestorben.','Er lebt in Chicago.','Er wartet an der Fähre.'], p:'S. 334', x:'Izzy wollte ihn später selbst suchen und ihm viele Fragen stellen.'},
+   {q:'Warum hat Pilar trotzdem weitergesucht?', o:['Sie hat es Izzys Tante versprochen.','Sie bekam viel Geld dafür.','Detective Cates wollte es.'], p:'S. 336', x:'Izzys Tante Noemí ist Pilars beste Freundin.'}
+  ],
+  tasks:[
+   {type:'time', id:'z40', title:'Zeitleiste', izzy:'Wie hat Kapitel 39 geendet?',
+    q:'Wann spielt Kapitel 40?', o:['Direkt nach Kapitel 39, zur Mittagszeit','Am Abend vor Kapitel 39','Am Tag der Abreise'], p:'S. 322–323',
+    kap:'Kapitel 40', label:'Izzy erfährt von Pilar die Wahrheit über ihren Vater.', when:'Tag 5', t:5.3},
+   {type:'steps', id:'s40', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Pilar verrät, dass sie Izzy schon lange gehört hat.','Izzy erzählt, wie der Tag des Mordes abgelaufen ist.','Izzy und Pilar überlegen, wann Blaine gestorben ist.','Pilar sagt, dass sie Izzys Vater kannte.','Izzy erfährt, dass ihre Mutter sie angelogen hat.','Izzy erfährt, dass ihr Vater tot ist.','Pilar erzählt von Izzys Tante Noemí.']},
+   {type:'summary', id:'w40', title:'Inhaltsangabe schreiben', needs:'s40'},
+   {type:'steps', id:'t40', title:'Der Tag des Mordes', izzy:'Mir hilft es immer, einen Tag Schritt für Schritt durchzugehen. Ordne, was am Tag des Mordes passiert ist. Izzy erzählt es auf S. 325–328.',
+    zeit:{'Alle frühstücken.':'ca. 9 Uhr','Marlowe redet mit Blaine in dessen Zimmer.':'nach dem Frühstück','Kassidy gerät im Meer in Gefahr.':'am Nachmittag','Alle gehen vom Strand auf ihre Zimmer.':'ca. 15 Uhr','Chloe und Blaine streiten in der Bibliothek.':'15:30 Uhr','Blaine geht duschen.':'kurz vor 16 Uhr','Izzy und Kassidy gehen nach unten.':'19:15 Uhr','Marlowe klopft bei Blaine, aber niemand öffnet.':'19:30 Uhr'},
+    items:['Alle frühstücken.','Marlowe redet mit Blaine in dessen Zimmer.','Kassidy gerät im Meer in Gefahr.','Alle gehen vom Strand auf ihre Zimmer.','Chloe und Blaine streiten in der Bibliothek.','Blaine geht duschen.','Izzy und Kassidy gehen nach unten.','Marlowe klopft bei Blaine, aber niemand öffnet.']},
+   {type:'verhoer', id:'v40', title:'Verhörraum: Izzy, Teil 4', person:'izzy', drei:true, izzy:'Diesmal war ich mit Izzy allein. Hat sie mir alles gesagt?',
+    items:[
+     {q:'Was haben Sie um halb vier gehört?', ans:'Chloe und Blaine haben sich gestritten.', ok:true, p:'S. 113–114', x:'In Kapitel 12 belauscht Izzy diesen Streit im Geheimgang.'},
+     {q:'Was haben Sie danach gemacht?', ans:'Ich bin in mein Zimmer gegangen und habe gelesen.', weg:true, o:['Kapitel 12: Izzy schleicht mit dem Messer in Blaines Zimmer.','Kapitel 8: Izzy schaut beim Tennis zu.','Kapitel 36: Izzy geht mit Marlowe an den Strand.'], p:'S. 116–117', x:'Izzy war zuerst in Blaines Zimmer. Das sagt sie Pilar nicht.', c:'Verschweigt Pilar den Besuch in Blaines Zimmer', cp:'S. 327'},
+     {q:'Haben Sie im Bad etwas gehört?', ans:'Nein. Die Rohre waren zu laut.', offen:true, p:'S. 328', x:'Niemand war mit Izzy im Bad. Es gibt keinen Beweis dafür und keinen dagegen.'}
+    ]},
+   {type:'clues', id:'c40', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'War schon vor dem Strand in Blaines Zimmer', a:'marlowe', p:'S. 325'},
+     {t:'Zögert lange bei der Frage nach dem Titel eines Buches', a:'izzy', p:'S. 327–328'}
+    ]},
+   {type:'link', id:'l40', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 40, S. 330–331', q:'Pilar hat jahrelang nach Izzy und Caye gesucht.', o:['Kapitel 37: Pilar erzählt von einem Fall in Chicago, bei dem jemand vermisst wurde.','Kapitel 36: Marlowe erklärt, dass er Wörter schmecken kann.','Kapitel 33: Ellison sitzt mit Fergus am Feuer.'], x:'Der Fall in Chicago war also der Fall von Izzys Familie.'},
+     {src:'Kapitel 40, S. 336', q:'Izzys Tante ist Pilars beste Freundin.', o:['Kapitel 39: Pilar kommen die Tränen, als Izzy von Caye erzählt.','Kapitel 38: Chloe sagt, dass sie ihre Kette nie abnimmt.','Kapitel 35: Kassidy lädt Marlowe ein.'], x:'Jetzt verstehen wir, warum Pilar so traurig war.'}
+    ]}
+  ]},
+ {id:'a41', title:'Akte 41', sub:'Kapitel 41', pages:'S. 337–345', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
+  pilar:['Der letzte Abend in Ashwood Manor. Um zehn Uhr treffen wir uns alle in der Bibliothek.','Vorher musst du dich entscheiden: Wer war es?'],
+  merk:MERK_PERSPEKTIVE, merkRepeat:true,
+  quiz:[
+   {q:'Wie heißt Izzys Tante?', o:['Noemí','María','Cara'], p:'S. 337', x:'Izzy wusste bis heute nicht, dass sie eine Tante hat.'},
+   {q:'Wie redet Kassidy über Izzys Mutter?', o:['Sie nimmt sie in Schutz.','Sie beschimpft sie.','Sie lacht über sie.'], p:'S. 337–338', x:'Kassidy sagt, dass Izzys Mutter viel durchmachen musste.'},
+   {q:'Wozu will die Tante Izzy und Caye einladen?', o:['Zu einem Sommer in Mexiko','Zu einer Hochzeit','Zu einem Studium in Mexiko'], p:'S. 338', x:'Ihr Haus soll so werden, dass Caye mit dem Rollstuhl überall hinkommt.'},
+   {q:'Was sieht Kassidy zum ersten Mal?', o:['Izzy weint.','Izzy lügt.','Izzy tanzt.'], p:'S. 339', x:'Izzy weint um ihren Vater, um Caye und wegen ihrer Mutter.'},
+   {q:'Wie ziehen sich Izzy und Kassidy an?', o:['Wie zwei Filmstars','Ganz in Schwarz','In Jeans und T-Shirt'], p:'S. 340–341', x:'Einen Abend lang wollen sie Marla und Cara sein.'},
+   {q:'Wo erwarten die Ermittler alle um zehn Uhr?', o:['In der Bibliothek','Am Strand','Im Salon'], p:'S. 341', x:'Dort soll das letzte Treffen stattfinden.'},
+   {q:'Wofür entschuldigt sich Chloe?', o:['Für ein Gespräch mit Izzy','Für den Streit beim Tennis','Für eine Lüge bei der Polizei'], p:'S. 342', x:'Auch Izzy entschuldigt sich bei Chloe.'},
+   {q:'Wer lacht wieder zusammen?', o:['Fergus und Ellison','Marlowe und Fergus','Chloe und Kassidy'], p:'S. 343', x:'Chloe ist überrascht. Sie dachte, dass die beiden sich hassen.'},
+   {q:'Was weckt Izzys Erinnerung?', o:['Ein Glitzern','Ein Geräusch','Ein Geruch'], p:'S. 344', x:'Das Kerzenlicht spiegelt sich in einem Glas.'},
+   {q:'Wohin rennt Izzy am Ende?', o:['Zur Schublade am Nachttisch','In Blaines Zimmer','In den Geheimgang'], p:'S. 345', x:'Izzy nimmt etwas aus der Schublade. Was es ist, steht noch nicht im Text.'}
+  ],
+  tasks:[
+   {type:'time', id:'z41', title:'Zeitleiste', izzy:'Was sollte nach dem Abendessen passieren?',
+    q:'Wann spielt Kapitel 41?', o:['Am letzten Abend, vor dem Treffen in der Bibliothek','Am ersten Abend auf der Insel','Nach der Abreise von der Insel'], p:'S. 340–341',
+    kap:'Kapitel 41', label:'Der letzte Abend. Izzy erinnert sich und rennt zur Schublade.', when:'Tag 5', t:5.6},
+   {type:'steps', id:'s41', title:'Handlungsschritte ordnen', izzy:'Bring die Ereignisse in die richtige Reihenfolge. Tippe die Karten nacheinander an.',
+    items:['Izzy erzählt Kassidy von ihrer Tante.','Izzy weint, und Kassidy tröstet sie.','Izzy und Kassidy ziehen sich schick an.','Die sechs essen zum letzten Mal zusammen.','Ein Glitzern weckt eine Erinnerung in Izzy.','Mr Jimenez ruft alle in die Bibliothek.','Izzy rennt nach oben und öffnet die Schublade.']},
+   {type:'summary', id:'w41', title:'Inhaltsangabe schreiben', needs:'s41'},
+   {type:'clues', id:'c41', title:'Indizien sichern', izzy:'Ordne jedes Indiz der richtigen Person zu.', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe'],
+    items:[
+     {t:'Hat Angst, dass Pilar die eigene Tat entdeckt', a:'izzy', p:'S. 341'},
+     {t:'Schämt sich für die Liebe zu Blaine', a:'chloe', p:'S. 343'}
+    ]},
+   {type:'link', id:'l41', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
+    items:[
+     {src:'Kapitel 41, S. 343', q:'Fergus und Ellison lachen beim Essen zusammen.', o:['Kapitel 38: Fergus ist im Verhör plötzlich voller Hoffnung.','Kapitel 33: Fergus sagt, dass er Marlowe hasst.','Kapitel 8: Fergus spielt Tennis gegen Marlowe.'], x:'Zwischen den beiden hat sich etwas verändert. Vielleicht war Fergus deshalb so fröhlich.'}
+    ]},
+   {type:'rels', id:'r41', title:'Beziehungen im Wandel', izzy:'Am letzten Abend ist vieles anders als am Anfang. Deine Antworten verändern die Figurenkonstellation.', items:[
+     {a:'fergus', b:'ellison', q:'Wie stehen Fergus und Ellison jetzt zueinander?', o:['Sie verstehen sich wieder.','Sie streiten laut.','Sie reden nicht miteinander.'], c:'g', l:'versöhnt', p:'S. 343'},
+     {a:'izzy', b:'chloe', q:'Was ist zwischen Izzy und Chloe passiert?', o:['Sie haben sich versöhnt.','Sie haben sich neu gestritten.','Sie gehen sich aus dem Weg.'], c:'g', l:'versöhnt', p:'S. 342–343'}]},
+   {type:'traits', id:'f41', title:'Figurenmappe: Izzy', person:'izzy', izzy:'Izzy hat sich verändert. Heute kommt zum ersten Mal der Bereich „Entwicklung“ dran. Er zeigt, wie sich eine Figur im Laufe der Geschichte verändert.',
+    items:[
+     {t:'Dachte früher, dass ihr Vater sie verlassen hat. Jetzt kennt sie die Wahrheit', a:'entw', p:'S. 339'},
+     {t:'Kann ihre Mutter trotz der Lüge nicht hassen', a:'innen', p:'S. 339'},
+     {t:'Rennt plötzlich die Treppe hinauf', a:'verhalten', p:'S. 345'}
+    ]},
+   {type:'endverdacht', id:'e41', title:'Mein endgültiger Verdacht', izzy:['Gleich beginnt das letzte Treffen. Lies noch nicht weiter! Lege dich zuerst fest: Wer hat Blaine getötet?','Izzy hat sich an etwas erinnert. Du auch?'], persons:['izzy','kassidy','chloe','fergus','ellison','marlowe']}
   ]}
 ];
 
@@ -1976,7 +2060,11 @@ const GLOSSAR = {
  etui:{w:'Etui', re:/Etui(?![a-zäöüß])/, text:['Ein <b>Etui</b> ist eine kleine, feste Hülle. Man bewahrt darin etwas auf.']},
  anzeige:{w:'Anzeige erstatten', re:/Anzeige(?![a-zäöüß])/, text:['<b>Anzeige erstatten</b> heißt: Man meldet der Polizei eine Straftat.']},
  beweismittel:{w:'Beweismittel', re:/Beweismittel/, text:['Ein <b>Beweismittel</b> ist ein Gegenstand, der bei einem Verbrechen etwas beweisen kann. Die Polizei behält ihn.']},
- kammer:{w:'Abstellkammer', re:/Abstellkammer/, text:['Eine <b>Abstellkammer</b> ist ein sehr kleiner Raum für Dinge, die man nicht immer braucht.']}
+ kammer:{w:'Abstellkammer', re:/Abstellkammer/, text:['Eine <b>Abstellkammer</b> ist ein sehr kleiner Raum für Dinge, die man nicht immer braucht.']},
+ handschrift:{w:'Handschrift', re:/Handschrift(?:en)?(?![a-zäöüß])/, text:['Die <b>Handschrift</b> ist die Art, wie jemand mit der Hand schreibt. Sie sieht bei jedem Menschen anders aus.']},
+ schutz:{w:'jemanden in Schutz nehmen', re:/in Schutz/, text:['<b>Jemanden in Schutz nehmen</b> heißt: Man verteidigt eine Person, wenn andere schlecht über sie reden.']},
+ versoehnt:{w:'sich versöhnen', re:/versöhnt/, text:['<b>Sich versöhnen</b> heißt: Man hört auf zu streiten und verträgt sich wieder.']},
+ nachttisch:{w:'Nachttisch', re:/Nachttisch/, text:['Der <b>Nachttisch</b> ist ein kleiner Schrank oder Tisch neben dem Bett.']}
 };
 const MERK_INDIZ = {title:'Merkkasten: Was ist ein Indiz?', items:[
     'Ein <b>Indiz</b> ist ein Hinweis. Er kann helfen, einen Fall zu lösen. Mehrere Hinweise heißen <b>Indizien</b>.',
@@ -2812,6 +2900,42 @@ const LEVELS = {
     {q:'Worauf sitzt Pilar am Ende? Schau auf Seite 322 nach.', o:['auf einem Stuhl','auf einem Tisch','auf dem Boden'], x:'Pilar sitzt auf einem Stuhl und lächelt.'}
    ]}
  },
+ a40:{
+  f:{quiz:[0,2,3,4,5,6,7,8], steps:[0,1,3,5,6], items:{t40:[0,2,3,4,5,7]}, clues:[0,1], links:[0,1],
+     verh:{v40:['Izzy sagt, dass …','Sie verschweigt, dass …','Vielleicht hat sie Angst, dass …']},
+     cloze:{text:'In Kapitel 40 des Romans „Suddenly a Murder“ von Lauren Muñoz redet Izzy allein mit {0}. Sie sprechen über den Tag des {1}. Dann erfährt Izzy die Wahrheit über ihren {2}. Er hat sie jahrelang gesucht, aber die {3} hat gelogen. Am Ende erfährt Izzy, dass sie eine {4} in Mexiko hat.',
+            gaps:['Pilar','Mordes','Vater','Mutter','Tante']}},
+  av:{
+   clues:[{t:'Er war am Morgen in Blaines Zimmer.', a:'marlowe', p:'S. 325'},{t:'Sie erzählt Pilar nicht alles.', a:'izzy', p:'S. 327'}],
+   verh:{v40:{izzy:'Ich rede allein mit Izzy. Stimmt das, was sie sagt?', starts:['Izzy sagt: …','Das stimmt nicht. …'], items:[
+     {q:'Haben Chloe und Blaine gestritten?', ans:'Ja.', ok:true, p:'S. 113–114', x:'Ja. Izzy hat das im geheimen Gang gehört.'},
+     {q:'Sind Sie dann gleich in Ihr Zimmer gegangen?', ans:'Ja.', p:'S. 116–117', x:'Izzy war zuerst in Blaines Zimmer. Sie hatte das Messer dabei.', c:'Sie war in Blaines Zimmer. Sie sagt es Pilar nicht.', cp:'S. 327'}]}},
+   kurz:['Pilar sagt: Ich weiß, dass du heimlich zuhörst.','Izzy hat Angst. Aber Pilar ist nicht böse.','Sie reden über den Tag, an dem Blaine gestorben ist.','Izzy erzählt viel. Aber sie sagt nicht: Ich war in Blaines Zimmer.','Dann sagt Pilar: Ich kannte deinen Vater.','Der Vater hat Izzy und Caye lange gesucht.','Die Mutter ist umgezogen. Sie hat dem Vater nichts gesagt.','Izzy ist sehr traurig: Ihr Vater ist vor zwei Jahren gestorben.','Aber Izzy hat eine Tante in Mexiko.','Die Tante ist die beste Freundin von Pilar.'],
+   words:[['zuhören','mit den Ohren gut aufpassen'],['umziehen','in eine neue Wohnung gehen'],['suchen','etwas oder jemanden finden wollen'],['die Tante','die Schwester von Mutter oder Vater']],
+   quiz:[
+    {q:'Richtig oder falsch? Izzy sagt Pilar die ganze Wahrheit.', o:['Falsch','Richtig'], x:'Falsch. Sie sagt nicht, dass sie in Blaines Zimmer war.'},
+    {q:'Richtig oder falsch? Izzys Vater hat Izzy und Caye gesucht.', o:['Richtig','Falsch'], x:'Richtig. Pilar hat ihm geholfen.'},
+    {q:'Richtig oder falsch? Izzys Vater lebt noch.', o:['Falsch','Richtig'], x:'Falsch. Er ist vor zwei Jahren gestorben.'},
+    {q:'Welche Farbe haben Pilars Fingernägel? Schau auf Seite 326 nach.', o:['rot','blau','grün'], x:'Pilars Fingernägel sind rot.'},
+    {q:'Wie heißt Izzys Tante? Schau auf Seite 336 nach.', o:['Noemí','Caye','Anne'], x:'Die Tante heißt Noemí.'}
+   ]}
+ },
+ a41:{
+  f:{quiz:[0,2,3,4,5,7,8,9], steps:[0,2,3,4,6], clues:[0,1], links:[0], traits:[0,1,2],
+     cloze:{text:'In Kapitel 41 des Romans „Suddenly a Murder“ von Lauren Muñoz erzählt Izzy {0} von ihrer Tante. Zum letzten Mal essen die sechs {1} zusammen. {2} entschuldigt sich bei Izzy. Plötzlich weckt ein {3} eine Erinnerung in Izzy. Sie rennt nach oben und öffnet eine {4}.',
+            gaps:['Kassidy','Freunde','Chloe','Glitzern','Schublade']}},
+  av:{
+   clues:[{t:'Sie hat Angst: Pilar soll nicht alles wissen.', a:'izzy', p:'S. 341'},{t:'Sie hat Blaine geliebt. Jetzt schämt sie sich.', a:'chloe', p:'S. 343'}],
+   kurz:['Izzy erzählt Kassidy von ihrem Vater und von ihrer Tante.','Izzy weint. Kassidy hilft ihr.','Heute ist der letzte Abend auf der Insel.','Izzy und Kassidy ziehen schöne Kleider an.','Alle sechs essen zusammen. Sie lachen wieder.','Chloe sagt zu Izzy: Es tut mir leid.','Dann sieht Izzy etwas glitzern. Es ist nur ein Glas.','Aber jetzt erinnert sie sich an etwas Wichtiges.','Die Polizei wartet in der Bibliothek. Alle gehen hin.','Izzy rennt zuerst in ihr Zimmer. Sie macht eine Schublade auf. Jetzt versteht sie alles.'],
+   words:[['der letzte Abend','danach kommt kein Abend mehr auf der Insel'],['glitzern','hell leuchten wie ein Stern'],['sich erinnern','an etwas von früher denken'],['die Schublade','ein Fach im Schrank, das man herausziehen kann']],
+   quiz:[
+    {q:'Richtig oder falsch? Kassidy hilft Izzy.', o:['Richtig','Falsch'], x:'Richtig. Izzy weint, und Kassidy ist für sie da.'},
+    {q:'Richtig oder falsch? Chloe ist böse auf Izzy.', o:['Falsch','Richtig'], x:'Falsch. Chloe sagt: Es tut mir leid.'},
+    {q:'Richtig oder falsch? Am Ende macht Izzy eine Schublade auf.', o:['Richtig','Falsch'], x:'Richtig. Was darin ist, wissen wir noch nicht.'},
+    {q:'Welche Farbe hat das Kleid, das Kassidy anzieht? Schau auf Seite 340 nach.', o:['silber','rot','schwarz'], x:'Kassidy zieht ein silbernes Kleid an.'},
+    {q:'Um wie viel Uhr ist das Treffen mit der Polizei? Schau auf Seite 341 nach.', o:['um zehn Uhr','um sechs Uhr','um zwölf Uhr'], x:'Das Treffen ist um zehn Uhr am Abend.'}
+   ]}
+ },
  b1:{
   f:{items:{t1:[0,2,3,5,6,7,12,13], t2:[0,1,2,4], t4:[0,1,3]}},
   av:{tasks:[
@@ -2887,7 +3011,9 @@ function tasksFor(aid){
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
 function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
-function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done); }
+function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done && endOk(i)); }
+// Nach einer Akte mit „endverdacht“ öffnet sich die nächste erst, wenn der Verdacht festgelegt ist
+function endOk(i){ const v=i>0&&AKTEN[i-1]; return !v || v.tasks.filter(t=>t.type==='endverdacht').every(t=>TS(v.id,t.id).done); }
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function knownPersons(){ const set=[]; AKTEN.forEach((a,i)=>{ if(akteOpen(i)) a.persons.forEach(p=>{ if(!set.includes(p)) set.push(p); }); }); return set; }
 function buildable(){ const list=[]; AKTEN.forEach(a=>{ if(!AS(a.id).quiz.done) return; tasksFor(a.id).filter(t=>t.type==='build').forEach(t=>t.persons.forEach(p=>list.push({p,aid:a.id,tid:t.id}))); }); return list; }
@@ -3005,7 +3131,7 @@ function viewHub(){
   const extra=id=>EXTRA.filter(x=>x.after===id).map(x=>{ const op=AS(id).quiz.done, tl=tasksFor(x.id), d=tl.filter(t=>TS(x.id,t.id).done).length; return `<button class="tile ${!op?'locked':(d===tl.length?'done':'next')}" style="border-style:dashed" ${op?`data-act="go" data-arg="akte:${x.id}"`:'disabled'}><span class="t">${x.title}</span><span class="s">${x.sub} · Pflicht · ${!op?'Gesperrt':(d===tl.length?'Abgeschlossen ✓':`Aufgaben ${d}/${tl.length}`)}</span></button>`; }).join('');
   let tiles = AKTEN.map((a,i)=>{
     const open=akteOpen(i), st=AS(a.id), tl=tasksFor(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
-    let s = !open ? 'Gesperrt – erst die vorige Akte lösen' : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
+    let s = !open ? (i>0&&AS(AKTEN[i-1].id).quiz.done&&!endOk(i)?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen') : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
   }).join('');
@@ -3082,7 +3208,7 @@ function viewTask(aid,tid){
 }
 function viewSteps(aid,t){
   const ts=TS(aid,t.id);
-  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
+  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${t.zeit?`<b>${t.zeit[s]}:</b> `:''}${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
   if(!T.steps || T.stepsFor!==aid+t.id){ T.steps=[]; T.pool=shuffle(t.items.map((_,i)=>i)); T.stepsFor=aid+t.id; T.stepFb=''; }
   const placed = T.steps.map((k,n)=>`<button class="card placed" data-act="unstep" data-arg="${n}"><span class="num">${n+1}</span><span>${t.items[k]}</span></button>`).join('');
   const pool = T.pool.filter(k=>!T.steps.includes(k)).map(k=>`<button class="card" data-act="step" data-arg="${k}">${t.items[k]}</button>`).join('');

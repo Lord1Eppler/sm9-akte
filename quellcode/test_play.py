@@ -117,6 +117,10 @@ def run(w, h, tag, q=''):
                     nt = pg.locator('[data-act=tick]').count()
                     for i in range(nt): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')
+                elif typ == 'endverdacht':
+                    click('[data-act=endAsk]'); click('[data-act=suspect][data-arg=chloe]')
+                    pg.fill('#endtxt', 'Testtext: Ich habe mich für diese Person entschieden, weil es mehrere Indizien gibt (S. 1).'); shot(f'{aid}_{tid}_start')
+                    click('[data-act=endAsk]'); shot(f'{aid}_{tid}_frage'); click('[data-act=endOk]'); shot(f'{aid}_{tid}_done')
                 elif typ == 'char':
                     shot(f'{aid}_{tid}_start')
                     for i in range(6): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
