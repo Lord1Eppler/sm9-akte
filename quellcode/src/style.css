@@ -82,3 +82,6 @@ input.codein::placeholder{font-size:20px;letter-spacing:.04em;text-transform:non
 .glossrow{margin:20px 0 0;color:var(--muted)}
 textarea.txt{width:100%;box-sizing:border-box;font:inherit;font-size:19px;line-height:1.5;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--text);resize:vertical;margin-top:8px}
 textarea.txt:focus{outline:none;border-color:var(--acc)}
+.modal.warn{background:rgba(0,0,0,.85);z-index:20}
+.modal.warn .panel{border:4px solid var(--bad);max-width:620px}
+.modal.warn .tel{font-size:21px;margin:8px 0}

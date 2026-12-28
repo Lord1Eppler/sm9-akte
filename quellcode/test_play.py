@@ -1,4 +1,6 @@
-import sys, pathlib
+import sys, os, pathlib
+CODE = os.environ.get('SM9_CODE', '')  # Code für die verschlossenen Akten
+NUR = bool(os.environ.get('NUR_NEU'))  # nur die verschlossenen Akten testen
 from playwright.sync_api import sync_playwright
 URL = (pathlib.Path(__file__).resolve().parent/'dist'/'index.html').as_uri()
 OUT = pathlib.Path('/tmp/sm9-shots'); OUT.mkdir(exist_ok=True)
@@ -19,7 +21,7 @@ def run(w, h, tag, q=''):
             pg.locator(sel).first.click()
         pg.fill('#codein', 'm417'); shot('login'); click('button[type=submit]')
         shot('intro'); click('[data-act=go][data-arg=howto]'); shot('howto'); click('[data-act=introDone]'); shot('hub')
-        for aid in pg.evaluate('AKTEN.map(a=>a.id).concat(EXTRA.map(a=>a.id))'):
+        def akte(aid):
             click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte')
             if not pg.evaluate(f'!!A("{aid}").noQuiz'):
                 if pg.locator(f'[data-arg="kurz:{aid}"]').count():
@@ -38,7 +40,11 @@ def run(w, h, tag, q=''):
                     click(f'[data-act=answer][data-arg="{aid}:0"]')
                     if i == 0: shot(f'{aid}_q_right')
                     click('[data-act=nextQ]')
-                shot(f'{aid}_quizend'); click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte_open')
+                shot(f'{aid}_quizend')
+                if pg.locator('[data-act=hinweisOk]').count():
+                    assert pg.evaluate("document.elementFromPoint(30,30).closest('.warn')!==null"); click('[data-act=hinweisOk]')
+                    click(f'[data-arg="akte:{aid}"]'); click('[data-act=hinweisZeigen]'); shot(f'{aid}_hinweis'); click('[data-act=hinweisOk]'); click('[data-arg=hub]')
+                click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte_open')
             tasks = pg.evaluate(f'tasksFor("{aid}").map(t=>[t.id,t.type])')
             for tid, typ in tasks:
                 click(f'[data-arg="task:{aid}:{tid}"]')
@@ -68,6 +74,10 @@ def run(w, h, tag, q=''):
                             if pg.evaluate(f'T.cz.pools[{gi}][T.cz.sel[{gi}]]') == g: break
                             click(f'[data-act=gapTap][data-arg="{gi}"]')
                     click('[data-act=checkCloze]'); shot(f'{aid}_{tid}_ok'); click('[data-act=summaryDone]')
+                elif typ == 'blatt':
+                    shot(f'{aid}_{tid}_start')
+                    for i in range(pg.locator('[data-act=tick]').count()): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
+                    click('[data-act=summaryDone]')
                 elif typ == 'summary':
                     shot(f'{aid}_{tid}_start')
                     for i in range(5): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
@@ -184,8 +194,19 @@ def run(w, h, tag, q=''):
                     shot(f'{aid}_{tid}_done')
                 click(f'[data-arg="akte:{aid}"]')
             shot(f'{aid}_akte_end'); click('[data-arg=hub]')
+        ids = pg.evaluate('AKTEN.map(a=>a.id).concat(EXTRA.map(a=>a.id))')
+        if NUR: pg.evaluate("AKTEN.forEach(a=>{const x=AS(a.id);x.quiz.done=x.kurz=true}); S.seenIndiz=true; TS('a41','e41').done=true; S.verdacht={p:'chloe',log:[],end:{p:'chloe',txt:'Testtext'}}; S.clues.unbekannt=[{t:'x',a:'Akte 0',p:'S. 7'}]; save(); render()"); ids = []
+        for aid in ids + ['CODE']:
+            if aid == 'CODE':
+                if not CODE: break
+                click('[data-arg=code]'); pg.fill('#keyin', 'falsch-1111'); click('button[type=submit]'); pg.wait_for_selector('.fb.no'); shot('code_falsch')
+                pg.fill('#keyin', CODE.lower()); click('button[type=submit]'); pg.wait_for_function('OFFEN'); pg.wait_for_selector('[data-arg="akte:a42"]'); shot('code_offen')
+                for z in pg.evaluate("AKTEN.slice(42).concat(EXTRA.slice(1)).map(a=>a.id)"): akte(z)
+                break
+            akte(aid)
         shot('hub_end')
-        click('[data-arg=verdacht]'); click('[data-act=suspect][data-arg=chloe]'); shot('verdacht'); click('[data-arg=hub]'); click('[data-arg=verhoer]'); shot('verhoerraum'); click('[data-arg=hub]')
+        click('[data-arg=verdacht]'); click('[data-act=suspect][data-arg=chloe]'); shot('verdacht'); click('[data-arg=hub]')
+        if not NUR: click('[data-arg=verhoer]'); shot('verhoerraum'); click('[data-arg=hub]')
         click('[data-arg=board]'); shot('board'); click('[data-arg=hub]')
         click('[data-arg=figs]'); shot('figs')
         pg.locator('[data-act=figInfo][data-arg=kassidy]').click(); shot('figinfo'); click('[data-act=closeModal]')

@@ -54,8 +54,33 @@ function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().t
 function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done && endOk(i)); }
 // Nach einer Akte mit „endverdacht“ öffnet sich die nächste erst, wenn der Verdacht festgelegt ist
 function endOk(i){ const v=i>0&&AKTEN[i-1]; return !v || v.tasks.filter(t=>t.type==='endverdacht').every(t=>TS(v.id,t.id).done); }
+// ---------- Verschlossene Akten: Inhalt liegt nur verschlüsselt in GEHEIM, der Code kommt von der Lehrkraft ----------
+let OFFEN=false;
+function codeOpen(){ const n=AKTEN.length; return PV() || (AS(AKTEN[n-1].id).quiz.done && endOk(n)); }
+async function aufschliessen(code){
+  const c=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,''), b=x=>Uint8Array.from(atob(x),y=>y.charCodeAt(0));
+  if(!c) return false;
+  try{
+    const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
+    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(GEHEIM.s),iterations:GEHEIM.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+    const g=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(GEHEIM.i)},k,b(GEHEIM.c)))).daten;
+    if(OFFEN) return true;
+    g.akten.forEach(a=>{ if(a.merk==='PERSPEKTIVE') a.merk=MERK_PERSPEKTIVE; AKTEN.push(a); });
+    g.extra.forEach(a=>EXTRA.push(a)); Object.assign(LEVELS,g.levels);
+    Object.keys(g.gloss).forEach(x=>{ GLOSSAR[x]=Object.assign({},g.gloss[x],{re:new RegExp(g.gloss[x].re)}); });
+    OFFEN=true; lsSet('sm9schluessel',c); return true;
+  }catch(e){ return false; }
+}
+function viewCode(){
+  return topBar()+back('hub','Alle Akten')+`<div style="max-width:560px;margin:20px auto;text-align:center"><h1>Verschlossen</h1><div class="panel"><p>Für die letzten Akten brauchst du einen Code.<br><span class="muted">Du bekommst ihn von deiner Lehrkraft.</span></p>
+  <form data-form="code" class="row" style="justify-content:center"><input class="codein" id="keyin" style="width:260px" maxlength="16" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code eintippen" aria-label="Code"><button class="btn" type="submit">Öffnen</button></form>${T.codeErr?`<div class="fb no">${T.codeErr}</div>`:''}</div></div>`;
+}
+// Wichtiger Hinweis nach dem Lesecheck (rot umrandet, verschwindet nur mit „Weiter“)
+function hinweisBox(a){ const h=level()==='av'?a.hinweis.av:a.hinweis;
+  return `<div class="modal warn"><div class="panel" role="alertdialog" aria-label="${h.h}"><h2>${h.h}</h2>${h.p.map(x=>`<p>${x}</p>`).join('')}${h.tel.map(x=>`<p class="tel">${x}</p>`).join('')}<p>${h.ende}</p>${level()==='av'?`<p>${uebersetzen([h.h,...h.p,...h.tel,h.ende])}</p>`:''}<button class="btn" data-act="hinweisOk" data-arg="${a.id}">Weiter</button></div></div>`; }
+function hinweisOffen(){ if(!S) return ''; const a=AKTEN.find(x=>x.hinweis&&AS(x.id).quiz.done&&(!AS(x.id).hinweis||T.hinweis===x.id)&&V.split(':')[1]===x.id); return a?hinweisBox(a):''; }
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function knownPersons(){ const set=[]; AKTEN.forEach((a,i)=>{ if(akteOpen(i)) a.persons.forEach(p=>{ if(!set.includes(p)) set.push(p); }); }); return set; }
+function knownPersons(){ const set=[]; AKTEN.forEach((a,i)=>{ if(akteOpen(i)) a.persons.forEach(p=>{ if(!set.includes(p)&&!(S.weg||[]).includes(p)) set.push(p); }); }); return set; }
 function buildable(){ const list=[]; AKTEN.forEach(a=>{ if(!AS(a.id).quiz.done) return; tasksFor(a.id).filter(t=>t.type==='build').forEach(t=>t.persons.forEach(p=>list.push({p,aid:a.id,tid:t.id}))); }); return list; }
 
 // ---------- Avatar ----------
@@ -130,14 +155,15 @@ function render(){
   else if(v==='kurz') h=viewKurz(a1);
   else if(v==='verdacht') h=viewVerdachtRoom();
   else if(v==='verhoer') h=viewVerhoerRoom();
-  app().innerHTML = h + (T.modal||'');
+  else if(v==='code') h=viewCode();
+  app().innerHTML = h + (T.modal||'') + hinweisOffen();
   addGloss(v);
   window.scrollTo(0,0);
 }
 // Unterstreicht Glossarwörter (einmal pro Kasten). In antippbaren Karten und Antworten geht das nicht,
 // weil ein Tipp dort die Karte auswählt. Dann steht das Wort unten in der Zeile „Worterklärung“.
 function addGloss(v){
-  if(['login','intro','howto','hub','akte'].includes(v)) return;
+  if(['login','intro','howto','hub','akte','code'].includes(v)) return;
   const root=app(), rest=[];
   Object.keys(GLOSSAR).forEach(k=>{
     const g=GLOSSAR[k], seen=new Set(); let linked=false, found=false, n;
@@ -175,7 +201,7 @@ function viewHub(){
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
   }).join('');
-  tiles += `<div class="tile locked"><span class="t">Akte ${AKTEN.length} · Kapitel ${AKTEN.length}</span><span class="s">Folgt bald</span></div>`;
+  if(!OFFEN){ const co=codeOpen(); tiles += `<button class="tile ${co?'next':'locked'}" ${co?'data-act="go" data-arg="code"':'disabled'}><span class="t">Akten 42–44</span><span class="s">${co?'Verschlossen. Du brauchst einen Code.':AS(AKTEN[AKTEN.length-1].id).quiz.done?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen'}</span></button>`; }
   const ex = `<button class="tile" data-act="go" data-arg="board"><span class="t">Indizienbrett</span><span class="s">${Object.values(S.clues).reduce((n,l)=>n+l.length,0)} Indizien gesichert</span></button>
   <button class="tile" data-act="go" data-arg="figs"><span class="t">Figurenkonstellation</span><span class="s">${S.rels.length} Beziehungen bekannt</span></button>
   <button class="tile" data-act="go" data-arg="timeline"><span class="t">Zeitleiste</span><span class="s">${S.timeline.length} Kapitel eingeordnet</span></button>
@@ -199,7 +225,7 @@ function viewAkte(aid){
     const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : (TK(aid,t.needs)||{}).store==='none' ? 'Gesperrt – erst die Aussagen zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
   });
-  return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+`<div class="grid">${tiles}</div>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+(a.hinweis&&st.hinweis?`<p><button class="btn ghost small" data-act="hinweisZeigen" data-arg="${aid}">Wichtiger Hinweis</button></p>`:'')+`<div class="grid">${tiles}</div>`;
 }
 
 // ---------- Lesecheck ----------
@@ -236,6 +262,7 @@ function viewTask(aid,tid){
   if(t.type==='verhoer') return head+viewVerhoer(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
   if(t.type==='endverdacht') return head+viewEnd(aid,t);
+  if(t.type==='blatt') return head+viewBlatt(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
   if(t.type==='clues') return head+viewClues(aid,t);
   if(t.type==='rels') return head+viewRels(aid,t);
@@ -305,6 +332,13 @@ function viewEnd(aid,t){
   <div class="panel"><h3>Begründe deinen Verdacht</h3><p>${av?'Schreibe zwei Sätze. Warum glaubst du das?':`Warum war es diese Person? Nenne das Motiv und ${L==='foerder'?'ein Indiz':'mindestens zwei Indizien'} mit Seitenzahl.`}</p>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}
   <textarea class="txt" id="endtxt" data-in="endTxt" data-arg="${aid}:${t.id}" rows="7" maxlength="1500" placeholder="Schreibe hier …" aria-label="Begründung">${esc(ts.txt||'')}</textarea>
   <p class="muted">Dein Text bleibt auf diesem iPad.</p></div>${T.endFb||''}<button class="btn" data-act="endAsk" data-arg="${aid}:${t.id}">Verdacht festlegen</button>`;
+}
+function viewBlatt(aid,t){
+  const ts=TS(aid,t.id), L=level(), s=L==='av'?t.av:L==='foerder'?t.foerder:null, e=S.verdacht&&S.verdacht.end; if(!ts.checks) ts.checks=[];
+  const vgl=!t.vergleich?'':(e?endBox(e):'<div class="panel"><h3>Dein endgültiger Verdacht</h3><p class="muted">Auf diesem iPad ist kein Verdacht gespeichert. Schau in deiner Mappe nach.</p></div>')+(e?`<div class="fb ok">${e.p===t.vergleich?t.ja:t.nein}</div>`:'')+`<div class="panel" style="border-color:var(--ok)"><h3>Die Lösung</h3>${t.loesung.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  return izzy(t.izzy)+vgl+`<div class="panel"><h3>${t.h}</h3><ul style="padding-left:22px">${t.aufg.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}<p class="muted">Lege das Blatt danach in deine Mappe.</p></div>
+  <div class="panel"><h3>Checkliste</h3>${t.hak.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===t.hak.length?'':'disabled'}>Fertig</button>`}`;
 }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function endBox(e){ return `<div class="panel"><h3>Dein endgültiger Verdacht</h3><span class="chip" style="display:inline-flex">${chip(e.p)}</span><p style="white-space:pre-wrap;margin:12px 0 0">${esc(e.txt)}</p></div>`; }
@@ -588,7 +622,10 @@ const ACT = {
     else { T.lwrong.push(+k); ts.fails++; }
     save(); render();
   },
-  linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length) ts.done=true; save(); render(); },
+  linkNext(arg){ const [aid,tid]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid); ts.i++; if(ts.i>=t.items.length){ ts.done=true; if(t.merge) ACT.zusammen(t.merge); } save(); render(); },
+  zusammen([von,nach]){ if((S.weg||[]).includes(von)) return; S.weg=[...(S.weg||[]),von]; S.clues[nach]=[...(S.clues[nach]||[]),...(S.clues[von]||[])]; delete S.clues[von]; },
+  hinweisOk(aid){ AS(aid).hinweis=true; T.hinweis=null; save(); render(); },
+  hinweisZeigen(aid){ T.hinweis=aid; render(); },
   gloss(k){ ACT.glossClose(); const g=GLOSSAR[k], d=document.createElement('div'); d.className='modal'; d.id='gloss'; d.dataset.act='glossBg';
     d.innerHTML=`<div class="panel" role="dialog" aria-label="Worterklärung"><h3 style="color:var(--info)">${g.w}</h3>${g.text.map(x=>`<p>${x}</p>`).join('')}<div class="row"><button class="btn small" data-act="glossClose">Schließen</button>${level()==='av'?uebersetzen(g.text):''}</div></div>`; document.body.appendChild(d); },
   glossClose(){ const d=document.getElementById('gloss'); if(d) d.remove(); },
@@ -662,6 +699,13 @@ document.addEventListener('click', e=>{
   const fn=ACT[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset.arg||''); }
 });
 document.addEventListener('input', e=>{ if(e.target.dataset.in!=='endTxt') return; const [aid,tid]=e.target.dataset.arg.split(':'); TS(aid,tid).txt=e.target.value; save(); });
+document.addEventListener('submit', async e=>{
+  if(e.target.dataset.form!=='code') return; e.preventDefault();
+  const b=e.target.querySelector('button'); b.disabled=true; b.textContent='Moment …';
+  if(await aufschliessen(document.getElementById('keyin').value)){ T.codeErr=''; if(PV()) startPreview(); V='hub'; }
+  else T.codeErr='<b>Der Code stimmt nicht.</b> Prüfe jeden Buchstaben und jede Zahl.';
+  render();
+});
 document.addEventListener('submit', e=>{
   if(e.target.dataset.form!=='login') return; e.preventDefault();
   let c=(document.getElementById('codein').value||'').toUpperCase().replace(/\s/g,'');
@@ -678,3 +722,4 @@ function startPreview(){
 }
 if(PV()) startPreview();
 render();
+if(lsGet('sm9schluessel')) aufschliessen(lsGet('sm9schluessel')).then(ok=>{ if(ok){ if(PV()) startPreview(); if(['login','hub'].includes(V)&&!(document.activeElement&&document.activeElement.id==='codein'&&document.activeElement.value)) render(); } });
