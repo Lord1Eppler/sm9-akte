@@ -2,7 +2,7 @@
 const TEAM_L=[['regel','Regel'],['foerder','Förder'],['av','AV']];
 function teamStart(){
   const code='TEAM-'+level(); let st=null; try{ st=JSON.parse(lsGet(KEY+code)||'null'); }catch(e){}
-  if(st){ S=fixState(st); return; }
+  if(st){ S=fixState(st); AKTEN.slice(0,20).forEach(a=>tasksFor(a.id).forEach(t=>{ if(t.type==='schreib'&&!TS(a.id,t.id).done) Object.assign(TS(a.id,t.id),{done:true,checks:[0,1,2,3]}); })); save(); return; }
   S=newState(code); S.intro=true; allesLoesen(21); save(); // Akte 0 bis 19 und Fallbesprechung 1
 }
 function teamBoot(){ teamStart(); V=URLP('stufe')?'akte:a20':S.eingewiesen?'hub':'team:1'; render(); }

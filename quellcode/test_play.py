@@ -84,6 +84,14 @@ def run(w, h, tag, stufe='regel'):
                             if pg.evaluate(f'T.cz.pools[{gi}][T.cz.sel[{gi}]]') == g: break
                             click(f'[data-act=gapTap][data-arg="{gi}"]')
                     click('[data-act=checkCloze]'); shot(f'{aid}_{tid}_ok'); click('[data-act=summaryDone]')
+                elif typ == 'schreib':
+                    if pg.locator('[data-act=schreibWahl]').count():
+                        shot(f'{aid}_{tid}_wahl'); pg.locator('[data-act=schreibWahl]').last.click(); shot(f'{aid}_{tid}_zweite'); pg.locator('[data-act=schreibWahl]').first.click()
+                    shot(f'{aid}_{tid}_start')
+                    while pg.locator('[data-act=hilfe]:not([disabled])').count(): pg.locator('[data-act=hilfe]:not([disabled])').first.click()
+                    shot(f'{aid}_{tid}_hilfen')
+                    for i in range(pg.locator('[data-act=tick]').count()): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
+                    click('[data-act=summaryDone]')
                 elif typ == 'blatt':
                     shot(f'{aid}_{tid}_start')
                     for i in range(pg.locator('[data-act=tick]').count()): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')

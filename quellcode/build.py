@@ -46,6 +46,7 @@ html = f"""<!doctype html>
 const GEHEIM = {geheim(src)};
 const API_URL = '{API}';
 {(src/'app.js').read_text()}
+{(src/'schreiben.js').read_text()}
 {(src/'konto.js').read_text()}
 {(src/'fertig.js').read_text()}
 boot();
@@ -88,6 +89,7 @@ window.ADMIN = true;
 const GEHEIM = {geheim(src)};
 const API_URL = '{API}';
 {L('app.js')}
+{L('schreiben.js')}
 {L('konto.js')}
 {L('fertig.js')}
 {L('admin.js')}

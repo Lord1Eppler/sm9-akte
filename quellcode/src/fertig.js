@@ -26,7 +26,8 @@ function allesLoesen(bis){
       else if(t.type==='build') t.persons.forEach(p=>{ const r=REQ(p,a.id,t.id).req; T.draft=Object.assign({skin:'s2',hairColor:'braun',style:'kurz',top:'grau',pants:'jeans',shoes:'schwarz'},S.avatars[p]||{}); Object.keys(r).forEach(g=>{ T.draft[g]=Array.isArray(r[g])?r[g][0]:r[g]; }); ACT.finishAv(p+':'+k); });
       else if(t.type==='verdacht'){ ACT.suspect(a.id==='a13'?'fergus':a.id==='a24'?'ellison':'chloe'); ts.checks=[0,1,2,3,4,5]; }
       else if(t.type==='endverdacht'){ ACT.suspect('chloe'); ts.txt=BEISPIEL_VERDACHT[level()]; ACT.endOk(k); }
-      if(['summary','bericht','blatt','char'].includes(t.type)) ts.checks=[0,1,2,3,4,5,6,7];
+      if(t.type==='schreib'&&t.wahl.length>1) ts.w=t.wahl[0];
+      if(['summary','bericht','blatt','char','schreib'].includes(t.type)) ts.checks=[0,1,2,3,4,5,6,7];
       ts.done=true; }); });
   T={}; STILL=false; V='hub';
 }

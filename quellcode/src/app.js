@@ -34,7 +34,7 @@ function qKey(aid,i){ const L=level(), lv=LEVELS[aid]||{}; return L==='av'&&lv.a
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'||t.type==='endverdacht'); const c=a.tasks.find(t=>t.type==='clues'&&!t.store); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:lv.av.aussagenText||'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'||t.type==='endverdacht'||t.type==='schreib'); const c=a.tasks.find(t=>t.type==='clues'&&!t.store); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:lv.av.aussagenText||'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); const x=out.findIndex(t=>t.type==='schreib'); if(x>=0) out.push(out.splice(x,1)[0]); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -51,8 +51,8 @@ function tasksFor(aid){
     return t;
   });
 }
-// Nach Klassenarbeit 1 (ab Akte 14) sind einzelne Inhaltsangaben freiwillig; Pflicht sind dann die Ermittlungsberichte
-function frei(t){ return /^w\d+$/.test(t.id) && +t.id.slice(1)>13; }
+// Pflicht sind nur die Inhaltsangaben aus PFLICHT_W (schreiben.js), nach Klassenarbeit 1 dann die Ermittlungsberichte
+function frei(t){ return /^w\d+$/.test(t.id) && !PFLICHT_W.includes(+t.id.slice(1)); }
 function pflicht(aid){ return tasksFor(aid).filter(t=>!frei(t)); }
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
@@ -268,6 +268,7 @@ function viewTask1(aid,tid){
   if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verhoer') return head+viewVerhoer(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
+  if(t.type==='schreib') return head+viewSchreib(aid,t);
   if(t.type==='endverdacht') return head+viewEnd(aid,t);
   if(t.type==='blatt') return head+viewBlatt(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
@@ -295,10 +296,10 @@ function viewSummary(aid,t){
   const ts=TS(aid,t.id), steps=TK(aid,t.needs);
   const checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Die wichtigsten Ereignisse in der richtigen Reihenfolge','Im Präsens geschrieben','Keine wörtliche Rede','Keine eigene Meinung'];
   if(!ts.checks) ts.checks=[];
-  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die '+steps.items.length+' Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+
+  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die '+steps.items.length+' Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+schwerpunkt(aid,t)+
   merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>In '+A(aid).sub+' des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
-  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${starthilfeW(aid,t)}<div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
 }
 function viewBericht(aid,t){
@@ -445,7 +446,7 @@ function viewRels(aid,t){
   if(!T.rorder || T.ri!==aid+t.id+ts.i){ T.rorder=shuffle(item.o.map((_,k)=>k)); T.ri=aid+t.id+ts.i; T.rwrong=[]; T.rsolved=false; T.hide=[]; T.helpNote=''; }
   const opts=T.rorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.rsolved&&k===0?'right':(T.rwrong.includes(k)?'wrong':'')}" ${T.rsolved||T.rwrong.includes(k)?'disabled':`data-act="relAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
   let fb='';
-  if(T.rsolved) fb=`<div class="fb ok"><b>Richtig.</b> Die Beziehung ist jetzt in der Figurenkonstellation.</div><button class="btn" data-act="relNext" data-arg="${aid}:${t.id}">Weiter</button>`;
+  if(T.rsolved) fb=`<div class="fb ok"><b>Richtig.</b> Die Beziehung ist jetzt in der Figurenkonstellation. Die Linie ist ${({g:'grün: gute Beziehung',y:'gelb: weder gut noch schlecht',r:'rot: schlechte Beziehung'})[ampel(item.a,item.b,item.l)]}.</div><button class="btn" data-act="relNext" data-arg="${aid}:${t.id}">Weiter</button>`;
   else if(T.rwrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> Lies ${item.p} noch einmal.</div>`;
   if(T.helpNote&&!T.rsolved) fb+=helpNoteBox();
   return (T.rsolved?'':helpBtn(`opt:${aid}:rel:${t.id}`))+izzy(t.izzy)+`<div class="prog">Beziehung ${ts.i+1} von ${t.items.length}</div><div class="chips"><span class="chip">${chip(item.a)}</span><span class="chip">${chip(item.b)}</span></div><p class="q">${item.q}</p><div class="opts">${opts}</div>${fb}`;
@@ -544,10 +545,9 @@ function viewFigs(){
   const W=900,H=690;
   const pos={kassidy:[90,360],marlowe:[125,130],izzy:[450,70],ellison:[775,130],fergus:[810,360],blaine:[640,570],chloe:[260,570],unbekannt:[660,235]};
   const lab={'marlowe-blaine':.68,'izzy-blaine':.3,'izzy-kassidy':.35,'fergus-kassidy':.46};
-  const colr={g:'#3ddc84',y:'#ffd23d',r:'#ff5d6a'};
-  const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c9d1db" stroke-width="5" stroke-linecap="round"/><text x="${x1+(x2-x1)*(lab[r.a+'-'+r.b]||.5)}" y="${y1+(y2-y1)*(lab[r.a+'-'+r.b]||.5)-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
+  const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${AMPEL[ampel(r.a,r.b,r.l)][0]}" stroke-dasharray="${AMPEL[ampel(r.a,r.b,r.l)][1]}" stroke-width="6" stroke-linecap="round"/><text x="${x1+(x2-x1)*(lab[r.a+'-'+r.b]||.5)}" y="${y1+(y2-y1)*(lab[r.a+'-'+r.b]||.5)-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
   const nodes=[...ps, ...(knownPersons().includes('unbekannt')?['unbekannt']:[])].map(p=>{ const [x,y]=pos[p]; return `<g data-act="figInfo" data-arg="${p}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="#22262e" stroke="${PERSONS[p].color}" stroke-width="3" ${p==='unbekannt'?'stroke-dasharray="6 6"':''}/><svg x="${x-40}" y="${y-40}" width="80" height="80">${avatarSVG(p,true)}</svg><text x="${x}" y="${y+66}" text-anchor="middle" font-size="19" font-weight="800" fill="#e9edf2" letter-spacing="1.5" stroke="#1b1e25" stroke-width="7" paint-order="stroke">${PERSONS[p].name.toUpperCase()}</text></g>`; }).join('');
-  return topBar()+back('hub','Alle Akten')+`<h1>Figurenkonstellation</h1><p class="muted">Die Linien zeigen, wie die Personen zueinander stehen. Die Farben (gut, mittel, schlecht) legt ihr später gemeinsam fest.</p><svg class="figsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figurenkonstellation">${edges}${nodes}</svg><p class="muted">Tippe eine Person an, um ihre Indizien zu sehen.</p>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>Figurenkonstellation</h1><p class="muted">Die Linien zeigen, wie die Personen zueinander stehen. Eine Beziehung kann sich im Lauf des Buches ändern. Dann ändert sich auch die Farbe.</p><div class="row" style="gap:22px;margin-bottom:10px">${Object.values(AMPEL).map(([c,d,n])=>`<span style="display:inline-flex;align-items:center;gap:10px"><svg width="64" height="10" aria-hidden="true"><line x1="4" y1="5" x2="60" y2="5" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${d}"/></svg>${n}</span>`).join('')}</div><svg class="figsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figurenkonstellation">${edges}${nodes}</svg><p class="muted">Tippe eine Person an, um ihre Indizien zu sehen.</p>`;
 }
 
 // ---------- Aktionen ----------

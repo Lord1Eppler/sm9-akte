@@ -3012,7 +3012,7 @@ function qKey(aid,i){ const L=level(), lv=LEVELS[aid]||{}; return L==='av'&&lv.a
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
-  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'||t.type==='endverdacht'); const c=a.tasks.find(t=>t.type==='clues'&&!t.store); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:lv.av.aussagenText||'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); return out; }
+  if(L==='av'){ const out=a.tasks.filter(t=>t.type==='build'||t.type==='endverdacht'||t.type==='schreib'); const c=a.tasks.find(t=>t.type==='clues'&&!t.store); if(c && lv.av && lv.av.clues) out.push(Object.assign({},c,{items:lv.av.clues, izzy:'Tippe ein Indiz an. Tippe dann die Person an.'})); if(lv.av && lv.av.motive) a.tasks.forEach(t=>{ if(t.store==='motive') out.push(Object.assign({},t,{items:lv.av.motive, izzy:'Ein Motiv ist ein Grund. Wer hatte einen Grund, wütend auf Blaine zu sein? Tippe eine Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du? Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.verh) a.tasks.forEach(t=>{ const w=lv.av.verh[t.id]; if(w) out.push(Object.assign({},t,w,{easy:true})); }); if(lv.av && lv.av.aussagen) a.tasks.forEach(t=>{ if(t.type==='clues' && t.store==='none') out.push(Object.assign({},t,{items:lv.av.aussagen, izzy:lv.av.aussagenText||'Lies die Karte. Wer hat das zur Polizei gesagt? Tippe die Karte an. Tippe dann die Person an.'})); if(t.type==='verdacht') out.push(Object.assign({},t,{izzy:'Wer war es? Was glaubst du jetzt? Du darfst deine Meinung ändern. Es gibt noch kein Richtig oder Falsch.'})); }); if(lv.av && lv.av.steck) out.push({type:'cloze', id:'k'+aid.slice(1), title:'Steckbrief: '+PERSONS[lv.av.steck.person].name, cloze:lv.av.steck}); const x=out.findIndex(t=>t.type==='schreib'); if(x>=0) out.push(out.splice(x,1)[0]); return out; }
   if(L!=='foerder' || !lv.f) return a.tasks;
   const f=lv.f, pick=(t,ids)=>ids?Object.assign({},t,{items:ids.map(i=>t.items[i])}):t;
   return a.tasks.map(t=>{
@@ -3029,8 +3029,8 @@ function tasksFor(aid){
     return t;
   });
 }
-// Nach Klassenarbeit 1 (ab Akte 14) sind einzelne Inhaltsangaben freiwillig; Pflicht sind dann die Ermittlungsberichte
-function frei(t){ return /^w\d+$/.test(t.id) && +t.id.slice(1)>13; }
+// Pflicht sind nur die Inhaltsangaben aus PFLICHT_W (schreiben.js), nach Klassenarbeit 1 dann die Ermittlungsberichte
+function frei(t){ return /^w\d+$/.test(t.id) && !PFLICHT_W.includes(+t.id.slice(1)); }
 function pflicht(aid){ return tasksFor(aid).filter(t=>!frei(t)); }
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
@@ -3246,6 +3246,7 @@ function viewTask1(aid,tid){
   if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verhoer') return head+viewVerhoer(aid,t);
   if(t.type==='verdacht') return head+viewVerdacht(aid,t);
+  if(t.type==='schreib') return head+viewSchreib(aid,t);
   if(t.type==='endverdacht') return head+viewEnd(aid,t);
   if(t.type==='blatt') return head+viewBlatt(aid,t);
   if(t.type==='char') return head+viewChar(aid,t);
@@ -3273,10 +3274,10 @@ function viewSummary(aid,t){
   const ts=TS(aid,t.id), steps=TK(aid,t.needs);
   const checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Die wichtigsten Ereignisse in der richtigen Reihenfolge','Im Präsens geschrieben','Keine wörtliche Rede','Keine eigene Meinung'];
   if(!ts.checks) ts.checks=[];
-  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die '+steps.items.length+' Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+
+  return izzy('Jetzt bist du dran. Nimm dir ein Inhaltsangabe-Blatt und schreibe eine Inhaltsangabe zu diesem Kapitel. Nutze die '+steps.items.length+' Handlungsschritte als Orientierung. Danach kommt das Blatt in deine Mappe.')+schwerpunkt(aid,t)+
   merkBox({title:'Merkkasten: Inhaltsangabe schreiben', items:['<b>Einleitung:</b> Titel, Autorin, Kapitel und worum es geht. <em>In '+A(aid).sub+' des Romans „Suddenly a Murder“ von Lauren Muñoz geht es um …</em>','<b>Hauptteil:</b> Erzähle das Wichtigste in der richtigen Reihenfolge, mit eigenen Worten.','Schreibe im <b>Präsens</b>: <em>Izzy fährt</em>, nicht <em>Izzy fuhr</em>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.','Hilfreiche Satzanfänge: <em>Zuerst … · Danach … · Als …, … · Währenddessen … · Am Ende …</em>']})+
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
-  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${starthilfeW(aid,t)}<div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
 }
 function viewBericht(aid,t){
@@ -3423,7 +3424,7 @@ function viewRels(aid,t){
   if(!T.rorder || T.ri!==aid+t.id+ts.i){ T.rorder=shuffle(item.o.map((_,k)=>k)); T.ri=aid+t.id+ts.i; T.rwrong=[]; T.rsolved=false; T.hide=[]; T.helpNote=''; }
   const opts=T.rorder.filter(k=>!T.hide.includes(k)).map(k=>`<button class="opt ${T.rsolved&&k===0?'right':(T.rwrong.includes(k)?'wrong':'')}" ${T.rsolved||T.rwrong.includes(k)?'disabled':`data-act="relAns" data-arg="${aid}:${t.id}:${k}"`}>${item.o[k]}</button>`).join('');
   let fb='';
-  if(T.rsolved) fb=`<div class="fb ok"><b>Richtig.</b> Die Beziehung ist jetzt in der Figurenkonstellation.</div><button class="btn" data-act="relNext" data-arg="${aid}:${t.id}">Weiter</button>`;
+  if(T.rsolved) fb=`<div class="fb ok"><b>Richtig.</b> Die Beziehung ist jetzt in der Figurenkonstellation. Die Linie ist ${({g:'grün: gute Beziehung',y:'gelb: weder gut noch schlecht',r:'rot: schlechte Beziehung'})[ampel(item.a,item.b,item.l)]}.</div><button class="btn" data-act="relNext" data-arg="${aid}:${t.id}">Weiter</button>`;
   else if(T.rwrong.length) fb=`<div class="fb no"><b>Noch nicht.</b> Lies ${item.p} noch einmal.</div>`;
   if(T.helpNote&&!T.rsolved) fb+=helpNoteBox();
   return (T.rsolved?'':helpBtn(`opt:${aid}:rel:${t.id}`))+izzy(t.izzy)+`<div class="prog">Beziehung ${ts.i+1} von ${t.items.length}</div><div class="chips"><span class="chip">${chip(item.a)}</span><span class="chip">${chip(item.b)}</span></div><p class="q">${item.q}</p><div class="opts">${opts}</div>${fb}`;
@@ -3522,10 +3523,9 @@ function viewFigs(){
   const W=900,H=690;
   const pos={kassidy:[90,360],marlowe:[125,130],izzy:[450,70],ellison:[775,130],fergus:[810,360],blaine:[640,570],chloe:[260,570],unbekannt:[660,235]};
   const lab={'marlowe-blaine':.68,'izzy-blaine':.3,'izzy-kassidy':.35,'fergus-kassidy':.46};
-  const colr={g:'#3ddc84',y:'#ffd23d',r:'#ff5d6a'};
-  const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c9d1db" stroke-width="5" stroke-linecap="round"/><text x="${x1+(x2-x1)*(lab[r.a+'-'+r.b]||.5)}" y="${y1+(y2-y1)*(lab[r.a+'-'+r.b]||.5)-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
+  const edges=S.rels.filter(r=>pos[r.a]&&pos[r.b]).map(r=>{ const [x1,y1]=pos[r.a],[x2,y2]=pos[r.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${AMPEL[ampel(r.a,r.b,r.l)][0]}" stroke-dasharray="${AMPEL[ampel(r.a,r.b,r.l)][1]}" stroke-width="6" stroke-linecap="round"/><text x="${x1+(x2-x1)*(lab[r.a+'-'+r.b]||.5)}" y="${y1+(y2-y1)*(lab[r.a+'-'+r.b]||.5)-8}" text-anchor="middle" font-size="17" fill="#e9edf2" stroke="#1b1e25" stroke-width="5" paint-order="stroke">${r.l}</text>`; }).join('');
   const nodes=[...ps, ...(knownPersons().includes('unbekannt')?['unbekannt']:[])].map(p=>{ const [x,y]=pos[p]; return `<g data-act="figInfo" data-arg="${p}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="44" fill="#22262e" stroke="${PERSONS[p].color}" stroke-width="3" ${p==='unbekannt'?'stroke-dasharray="6 6"':''}/><svg x="${x-40}" y="${y-40}" width="80" height="80">${avatarSVG(p,true)}</svg><text x="${x}" y="${y+66}" text-anchor="middle" font-size="19" font-weight="800" fill="#e9edf2" letter-spacing="1.5" stroke="#1b1e25" stroke-width="7" paint-order="stroke">${PERSONS[p].name.toUpperCase()}</text></g>`; }).join('');
-  return topBar()+back('hub','Alle Akten')+`<h1>Figurenkonstellation</h1><p class="muted">Die Linien zeigen, wie die Personen zueinander stehen. Die Farben (gut, mittel, schlecht) legt ihr später gemeinsam fest.</p><svg class="figsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figurenkonstellation">${edges}${nodes}</svg><p class="muted">Tippe eine Person an, um ihre Indizien zu sehen.</p>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>Figurenkonstellation</h1><p class="muted">Die Linien zeigen, wie die Personen zueinander stehen. Eine Beziehung kann sich im Lauf des Buches ändern. Dann ändert sich auch die Farbe.</p><div class="row" style="gap:22px;margin-bottom:10px">${Object.values(AMPEL).map(([c,d,n])=>`<span style="display:inline-flex;align-items:center;gap:10px"><svg width="64" height="10" aria-hidden="true"><line x1="4" y1="5" x2="60" y2="5" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${d}"/></svg>${n}</span>`).join('')}</div><svg class="figsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figurenkonstellation">${edges}${nodes}</svg><p class="muted">Tippe eine Person an, um ihre Indizien zu sehen.</p>`;
 }
 
 // ---------- Aktionen ----------
@@ -3701,6 +3701,99 @@ document.addEventListener('submit', async e=>{
   render();
 });
 
+// ===== Schreibaufträge (Typ „schreib“), Schwerpunkte und Starthilfen für die Pflicht-Inhaltsangaben =====
+const PFLICHT_W=[1,4,7,8,12]; // diese Inhaltsangaben sind Pflicht, alle anderen freiwillig
+const IN=(k,t)=>'In Kapitel '+k+' des Romans „Suddenly a Murder“ von Lauren Muñoz'+t;
+const SCHWERPUNKT={
+  1:{h:'Der Reihe nach',t:'Schreibe die Ereignisse in der richtigen Reihenfolge auf. Verbinde deine Sätze mit <em>zuerst, danach, dann</em> und <em>am Ende</em>.',start:IN(1,' geht es um eine Gruppe von Jugendlichen, die mit einer Yacht zu einer Insel fährt. Zuerst lästert Kassidy über …')},
+  4:{h:'Aus „ich“ wird „Izzy“',t:'Izzy erzählt in der Ich-Form. Du schreibst in der Er/Sie-Form. Lass Einzelheiten zum Haus weg.',start:IN(4,' geht es um die Ankunft in Ashwood Manor. Zuerst betritt die Gruppe das Haus. Danach erzählt Kassidy …')},
+  7:{h:'Rückblende',t:'Dieses Kapitel spielt neun Monate früher. Schreibe das in deine Einleitung. Bleibe trotzdem im Präsens.',start:IN(7,' geht es um eine Begegnung zwischen Marlowe und Izzy. Das Kapitel spielt neun Monate vor der Reise. Zuerst kommt Marlowe …')},
+  8:{h:'Gespräche zusammenfassen',t:'Hier wird viel geredet und gestritten. Schreibe keine wörtliche Rede. Beispiel: <em>Izzy belauscht, wie Fergus und Blaine streiten.</em>',start:IN(8,' geht es um ein Tennisspiel und einen heimlichen Streit. Am Morgen ist Kassidys Bett leer. Beim Frühstück schlägt sie vor, …')},
+  12:{h:'Kürzen',t:'Hier passiert sehr viel. Schreibe höchstens zehn Sätze. Überlege bei jedem Ereignis: Ist das wichtig für den Fall?',start:IN(12,' geht es um einen gefährlichen Tag auf der Insel. Zuerst gerät Kassidy im Meer …')}
+};
+const FORM={
+  monolog:{n:'Innerer Monolog',merk:['Du bist die Figur. Schreibe in der <b>Ich-Form</b>.','Schreibe auf, was die Figur <b>denkt und fühlt</b>.','Die Figur spricht nur mit sich selbst. Fragen und kurze Sätze sind erlaubt: <em>Was soll ich nur tun?</em>'],hak:['Ich schreibe in der Ich-Form.','Alle drei Fragen sind beantwortet.','Man erfährt Gedanken und Gefühle.','Mein Text passt zum Buch.']},
+  tagebuch:{n:'Tagebucheintrag',merk:['Du bist die Figur. Schreibe in der <b>Ich-Form</b>.','Beginne mit <b>Liebes Tagebuch</b>.','Erzähle, was passiert ist und wie du dich <b>fühlst</b>. Im Tagebuch darf die Figur ganz ehrlich sein.'],hak:['Mein Text beginnt mit „Liebes Tagebuch“.','Ich schreibe in der Ich-Form.','Alle drei Fragen sind beantwortet.','Man erfährt Gedanken und Gefühle.']},
+  weiter:{n:'Weiterschreiben',merk:['Schreibe aus Izzys Sicht in der <b>Ich-Form</b> und im <b>Präsens</b>.','Die Figuren <b>verhalten sich wie im Buch</b>.','Benutze <b>wörtliche Rede</b>: <em>„Woher weißt du das?“, fragt er.</em>','Löse den Mordfall <b>nicht</b> auf.'],hak:['Ich schreibe in der Ich-Form und im Präsens.','Es gibt wörtliche Rede mit Anführungszeichen.','Die Figuren verhalten sich wie im Buch.','Der Mordfall ist nicht aufgelöst.']}
+};
+const AUFTRAG={
+  marlowe13:{form:'monolog',wer:'Marlowe',sit:'Blaine ist tot. Marlowe hat die Polizei gerufen und steht allein im Flur. Was geht ihm durch den Kopf?',
+    fr:['Was hast du für Blaine empfunden?','Du hast gesehen, wie Izzy aus Blaines Zimmer kam. Was denkst du darüber?','Wirst du es der Polizei sagen?'],an:'Er ist wirklich tot. Und ich …',
+    f:['Ich habe Blaine gehasst, weil …','Als Izzy aus dem Zimmer kam, …','Der Polizei sage ich …'],av:['Blaine ist …','Ich fühle …','Izzy war …'],
+    start:'Er ist wirklich tot. Und ich stehe hier und weiß nicht, was ich fühlen soll. Eben habe ich die Polizei gerufen. Eigentlich müsste ich traurig sein, aber …',
+    plan:[['Einleitung','Was ist gerade passiert?'],['1. Absatz · Blaine','Was hast du für ihn empfunden?'],['2. Absatz · Izzy','Was hast du gesehen? Was denkst du darüber?'],['3. Absatz · Die Polizei','Was sagst du ihr, was verschweigst du?'],['Schluss','Was nimmst du dir vor?']],
+    wort:['erleichtert','schuldig','verwirrt','wütend','misstrauisch','Einerseits … andererseits …','Was ist, wenn …?','Ich darf nicht …']},
+  chloe17:{form:'tagebuch',wer:'Chloe',sit:'Chloe liegt abends im Bett. Ihre Mutter hat sie gewarnt.',
+    fr:['Was bedeutet dir Blaine?','Warum hast du deine Mutter belogen?','Worauf hoffst du auf der Insel?'],an:'Liebes Tagebuch, Mama ahnt etwas …',
+    f:['Ich mag Blaine, weil …','Ich habe gelogen, weil …','Auf der Insel möchte ich …'],av:['Ich mag …','Meine Mutter sagt …','Ich hoffe …'],
+    start:'Liebes Tagebuch, Mama ahnt etwas. Sie ist spät von der Arbeit gekommen, und wir haben über Blaine geredet. Ich habe gesagt, dass wir nur befreundet sind. In Wahrheit …',
+    plan:[['Einleitung','Was ist heute Abend passiert?'],['1. Absatz · Blaine','Was bedeutet er dir?'],['2. Absatz · Meine Lüge','Warum sagst du deiner Mutter nicht die Wahrheit?'],['3. Absatz · Die Insel','Was hat Blaine dir versprochen? Worauf hoffst du?'],['Schluss','Welche Frage lässt dich nicht einschlafen?']],
+    wort:['verliebt','heimlich','nervös','hoffnungsvoll','peinlich','Hoffentlich …','Ich wünsche mir, dass …','Niemand darf wissen, dass …']},
+  ellison19:{form:'monolog',wer:'Ellison',sit:'Ellison ist nach dem Streit mit seiner Mutter allein.',
+    fr:['Wie fühlst du dich, wenn deine Mutter über dich bestimmt?','Wofür schämst du dich?','Was soll sich ändern?'],an:'Für sie bin ich nur ein Bankkonto …',
+    f:['Meine Mutter will immer …','Ich schäme mich, weil …','In Zukunft will ich …'],av:['Meine Mutter ist …','Ich bin wütend, weil …','Ich will …'],
+    start:'Für sie bin ich nur ein Bankkonto. Heute hat sie schon wieder bestimmt, wer mich trainieren soll. Hat sie mich überhaupt gefragt? Ich …',
+    plan:[['Einleitung','Was ist gerade im Restaurant passiert?'],['1. Absatz · Meine Mutter','Wie behandelt sie dich? Wie fühlt sich das an?'],['2. Absatz · Meine Scham','Was hast du getan? Warum schämst du dich?'],['3. Absatz · Meine Zukunft','Was soll sich ändern?'],['Schluss','Was versprichst du dir selbst?']],
+    wort:['enttäuscht','unter Druck','wütend','beschämt','entschlossen','Immer muss ich …','Warum kann sie nicht …?','Ab jetzt …']},
+  weiter30:{form:'weiter',wer:'Izzy',sit:'Izzy hat Marlowe im Flur zugeflüstert, dass die Polizei seinen Manschettenknopf hat. Marlowe muss gleich zum Verhör. Wie geht es weiter? Lies nicht weiter, bevor du fertig bist!',
+    fr:['Wie reagiert Marlowe?','Was erklärt er, und glaubst du ihm?','Wie endet das Gespräch?'],an:null,
+    f:['Marlowe bleibt stehen und …','„Woher …?“, fragt er.','Ich glaube ihm (nicht), weil …'],av:['Marlowe sagt: „…“','Izzy fragt: „…“','Dann …'],
+    start:'Marlowes Lächeln verschwindet. Er sieht schnell zur Tür der Bibliothek. „Wo haben sie ihn gefunden?“, flüstert er. Ich …',
+    plan:[['Anfang','Wie reagiert Marlowe auf die Nachricht?'],['1. Absatz · Das Gespräch','Was fragst du? Was antwortet er?'],['2. Absatz · Seine Erklärung','Wie kam der Knopf in Blaines Zimmer?'],['3. Absatz · Meine Gedanken','Glaubst du ihm?'],['Schluss','Marlowe muss ins Verhör. Wie geht ihr auseinander?']],
+    wort:['flüstern','zögern','erschrecken','ausweichen','misstrauisch','„…“, antwortet er leise.','Mein Herz klopft.','Plötzlich …']},
+  izzy40:{form:'tagebuch',wer:'Izzy',sit:'Izzy hat von Pilar die Wahrheit über ihren Vater erfahren.',
+    fr:['Was hast du bisher über deinen Vater gedacht?','Was fühlst du jetzt?','Was möchtest du deiner Mutter sagen?'],an:'Liebes Tagebuch, acht Jahre lang habe ich geglaubt …',
+    f:['Ich habe immer gedacht, …','Jetzt bin ich …','Mama, warum …'],av:['Mein Vater ist …','Ich bin …','Meine Mutter hat …'],
+    start:'Liebes Tagebuch, acht Jahre lang habe ich geglaubt, dass mein Vater nichts mehr von uns wissen will. Heute hat mir Pilar die Wahrheit gesagt. Er …',
+    plan:[['Einleitung','Was hast du heute von Pilar erfahren?'],['1. Absatz · Mein Vater','Was hast du früher über ihn gedacht?'],['2. Absatz · Meine Gefühle','Was fühlst du jetzt?'],['3. Absatz · Meine Mutter','Was möchtest du ihr sagen oder sie fragen?'],['Schluss','Was gibt dir Hoffnung?']],
+    wort:['traurig','fassungslos','wütend','allein','getröstet','Ich hätte so gern …','Warum hat sie …?','Trotzdem …']},
+  marlowe39:{form:'tagebuch',wer:'Marlowe',sit:'Marlowe und Izzy haben sich versöhnt. Schreibe seinen Tagebucheintrag.',
+    fr:['Warum hast du dich entschuldigt?','Was bedeutet dir Izzy?','Wovor hast du Angst?'],an:'Liebes Tagebuch, heute war ich endlich ehrlich zu ihr …',
+    f:['Ich habe mich entschuldigt, weil …','Izzy ist für mich …','Ich habe Angst, dass …'],av:['Izzy ist …','Ich fühle …','Ich habe Angst …'],
+    start:'Liebes Tagebuch, heute war ich endlich ehrlich zu ihr. Gestern Abend habe ich über Izzy geurteilt wie ein Richter. Das war falsch, weil …',
+    plan:[['Einleitung','Was ist heute zwischen dir und Izzy passiert?'],['1. Absatz · Meine Entschuldigung','Was tut dir leid?'],['2. Absatz · Izzy','Was bedeutet sie dir?'],['3. Absatz · Meine Angst','Was macht dir Sorgen?'],['Schluss','Was wünschst du dir für euch beide?']],
+    wort:['erleichtert','glücklich','besorgt','ehrlich','verliebt','Es tut mir leid, dass …','Zum ersten Mal …','Hoffentlich …']}
+};
+const SCHREIB=[['a13','marlowe13'],['a17','chloe17'],['a19','ellison19'],['a30','weiter30'],['a40','izzy40','marlowe39']];
+SCHREIB.forEach(([a,...k])=>AKTEN.find(x=>x.id===a).tasks.push({type:'schreib',id:'x'+a.slice(1),title:'Schreibauftrag: '+FORM[AUFTRAG[k[0]].form].n,wahl:k}));
+
+// Hilfen zum Antippen. Was geöffnet wurde, bleibt offen und erscheint im Profil des Admin-Bereichs.
+const HILFEN={start:'Starthilfe',plan:'Schreibplan',wort:'Wörterkiste'};
+function hilfen(aid,t,x){
+  const ts=TS(aid,t.id), h=ts.hilf||{}, da=Object.keys(HILFEN).filter(k=>x[k]);
+  const inhalt={start:()=>`<p class="muted">So kann dein Text anfangen. Schreibe den Anfang ab und dann selbst weiter.</p><p style="margin:0;font-style:italic">${x.start}</p>`,
+    plan:()=>`<p class="muted">So kannst du deinen Text aufbauen.</p>${x.plan.map(([a,b])=>`<div class="card" style="margin-bottom:8px"><b>${a}</b><br>${b}</div>`).join('')}`,
+    wort:()=>`<p class="muted">${x.start?'Diese Wörter und Satzanfänge':'Diese Wörter'} kannst du benutzen.</p><div class="row">${x.wort.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`};
+  return `<div class="panel"><h3>Du kommst nicht weiter?</h3><div class="row">${da.map(k=>`<button class="btn small ${h[k]?'':'ghost'}" ${h[k]?'disabled':''} data-act="hilfe" data-arg="${aid}:${t.id}:${k}">${HILFEN[k]}${h[k]?' ✓':''}</button>`).join('')}</div>${da.filter(k=>h[k]).map(k=>`<div style="margin-top:18px;border-left:4px solid var(--info);padding-left:16px"><h3>${HILFEN[k]}</h3>${inhalt[k]()}</div>`).join('')}</div>`;
+}
+function schwerpunkt(aid,t){ const n=+t.id.slice(1), s=PFLICHT_W.includes(n)&&SCHWERPUNKT[n]; return s?`<div class="panel" style="border-color:var(--acc)"><h3>Darauf kommt es heute an: ${s.h}</h3><p style="margin:0">${s.t}</p></div>`:''; }
+function starthilfeW(aid,t){ const n=+t.id.slice(1), s=PFLICHT_W.includes(n)&&SCHWERPUNKT[n]; return s?hilfen(aid,t,{start:s.start}):''; }
+function viewSchreib(aid,t){
+  const ts=TS(aid,t.id), L=level(), k=t.wahl.length>1?ts.w:t.wahl[0]; if(!ts.checks) ts.checks=[];
+  const ka=t.wahl.length>1?`<div class="panel"><h3>Wähle eine Aufgabe</h3><div class="row">${t.wahl.map(w=>`<button class="btn ${k===w?'':'ghost'}" data-act="schreibWahl" data-arg="${aid}:${t.id}:${w}" ${ts.done?'disabled':''}>Tagebuch von ${AUFTRAG[w].wer}</button>`).join('')}</div></div>`:'';
+  if(!k) return ka;
+  const x=AUFTRAG[k], F=FORM[x.form], av=L==='av', saetze=av?x.av:L==='foerder'?x.f:null, hak=av?['Ich habe drei Sätze geschrieben.','Jeder Satz hat einen Punkt am Ende.']:F.hak;
+  return ka+`<div class="panel"><h3>${F.n}: ${x.wer}</h3><p>${x.sit}</p>${av?'':`<ul style="padding-left:22px">${x.fr.map(q=>`<li style="margin-bottom:6px">${q}</li>`).join('')}</ul>`}
+  <p>${av?'Schreibe die drei Sätze auf ein Blatt und ergänze sie.':L==='foerder'?'Schreibe etwa eine halbe Seite. Diese Satzanfänge helfen dir:':'Schreibe etwa eine Seite.'+(x.an?' So beginnt dein Text:':'')}</p>${saetze?saetze.map(s=>`<div class="card" style="margin-bottom:8px">${s}</div>`).join(''):x.an?`<div class="card">${x.an}</div>`:''}<p class="muted" style="margin:12px 0 0">Schreibe auf Papier. Lege das Blatt danach in deine Mappe.</p></div>`+
+  (av?hilfen(aid,t,{wort:x.wort.filter(w=>!/…/.test(w))}):merkBox({title:'Merkkasten: '+F.n,items:F.merk})+hilfen(aid,t,x))+
+  `<div class="panel"><h3>Checkliste</h3>${hak.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${hak.every((_,i)=>ts.checks.includes(i))?'':'disabled'}>Text fertig</button>`}`;
+}
+Object.assign(ACT,{
+  hilfe(arg){ const [a,t,k]=arg.split(':'), ts=TS(a,t); (ts.hilf=ts.hilf||{})[k]=1; save(); render(); },
+  schreibWahl(arg){ const [a,t,w]=arg.split(':'), ts=TS(a,t); if(ts.w!==w){ ts.w=w; ts.hilf={}; ts.checks=[]; } save(); render(); }
+});
+
+// ---------- Ampelfarben der Figurenkonstellation ----------
+const AMPEL={g:['#3ddc84','','gute Beziehung'],y:['#ffd23d','18 10','dazwischen'],r:['#ff5d6a','3 12','schlechte Beziehung']};
+function ampel(a,b,l){
+  const p=a+'-'+b;
+  if(p==='chloe-blaine') return /beendet/.test(l)?'r':'y';
+  if(p==='fergus-ellison') return /Streit/.test(l)?'r':'g';
+  if(p==='izzy-chloe') return /versöhnt/.test(l)?'g':'r';
+  return {'izzy-kassidy':'g','izzy-marlowe':'g','kassidy-blaine':'y','fergus-blaine':'y','fergus-kassidy':'y','kassidy-chloe':'y','izzy-ellison':'y','izzy-blaine':'r','marlowe-blaine':'r','blaine-ellison':'r','kassidy-marlowe':'r','fergus-marlowe':'r'}[p];
+}
+
 // ===== Konto: Login, eigenes Passwort, Speichern in der Google-Tabelle, Abmelden, Online-Zeit =====
 let STILL=false;                       // true: nichts zeichnen und nichts speichern (Vorschau „alles gelöst“ wird aufgebaut)
 let ME=null;                           // {token, id} der angemeldeten Person
@@ -3752,7 +3845,7 @@ function zusammenfassung(){
   return {st:level(), sec:Math.round(S.sec||0), fort:Math.round(S.fort||0), tage:S.tage, ak, fq, map, v:v.p||null, end:v.end?v.end.p:null, h:S.help.length};
 }
 // Aufgaben, bei denen am Ende ein Blatt in die Mappe kommt
-function papier(t){ return ['summary','bericht','blatt','char','verhoer','verdacht','cloze'].includes(t.type); }
+function papier(t){ return ['summary','bericht','blatt','char','verhoer','verdacht','cloze','schreib'].includes(t.type); }
 
 // Stufe kommt von der Lehrkraft. Bei einem Wechsel bleibt alles Fertige; Angefangenes beginnt neu, weil die Karten andere Nummern haben.
 function setzeStufe(st){
@@ -3881,7 +3974,8 @@ function allesLoesen(bis){
       else if(t.type==='build') t.persons.forEach(p=>{ const r=REQ(p,a.id,t.id).req; T.draft=Object.assign({skin:'s2',hairColor:'braun',style:'kurz',top:'grau',pants:'jeans',shoes:'schwarz'},S.avatars[p]||{}); Object.keys(r).forEach(g=>{ T.draft[g]=Array.isArray(r[g])?r[g][0]:r[g]; }); ACT.finishAv(p+':'+k); });
       else if(t.type==='verdacht'){ ACT.suspect(a.id==='a13'?'fergus':a.id==='a24'?'ellison':'chloe'); ts.checks=[0,1,2,3,4,5]; }
       else if(t.type==='endverdacht'){ ACT.suspect('chloe'); ts.txt=BEISPIEL_VERDACHT[level()]; ACT.endOk(k); }
-      if(['summary','bericht','blatt','char'].includes(t.type)) ts.checks=[0,1,2,3,4,5,6,7];
+      if(t.type==='schreib'&&t.wahl.length>1) ts.w=t.wahl[0];
+      if(['summary','bericht','blatt','char','schreib'].includes(t.type)) ts.checks=[0,1,2,3,4,5,6,7];
       ts.done=true; }); });
   T={}; STILL=false; V='hub';
 }
@@ -3902,7 +3996,7 @@ function ergebnis(aid,t){
 const TEAM_L=[['regel','Regel'],['foerder','Förder'],['av','AV']];
 function teamStart(){
   const code='TEAM-'+level(); let st=null; try{ st=JSON.parse(lsGet(KEY+code)||'null'); }catch(e){}
-  if(st){ S=fixState(st); return; }
+  if(st){ S=fixState(st); AKTEN.slice(0,20).forEach(a=>tasksFor(a.id).forEach(t=>{ if(t.type==='schreib'&&!TS(a.id,t.id).done) Object.assign(TS(a.id,t.id),{done:true,checks:[0,1,2,3]}); })); save(); return; }
   S=newState(code); S.intro=true; allesLoesen(21); save(); // Akte 0 bis 19 und Fallbesprechung 1
 }
 function teamBoot(){ teamStart(); V=URLP('stufe')?'akte:a20':S.eingewiesen?'hub':'team:1'; render(); }

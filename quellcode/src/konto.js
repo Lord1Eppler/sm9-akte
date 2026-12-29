@@ -49,7 +49,7 @@ function zusammenfassung(){
   return {st:level(), sec:Math.round(S.sec||0), fort:Math.round(S.fort||0), tage:S.tage, ak, fq, map, v:v.p||null, end:v.end?v.end.p:null, h:S.help.length};
 }
 // Aufgaben, bei denen am Ende ein Blatt in die Mappe kommt
-function papier(t){ return ['summary','bericht','blatt','char','verhoer','verdacht','cloze'].includes(t.type); }
+function papier(t){ return ['summary','bericht','blatt','char','verhoer','verdacht','cloze','schreib'].includes(t.type); }
 
 // Stufe kommt von der Lehrkraft. Bei einem Wechsel bleibt alles Fertige; Angefangenes beginnt neu, weil die Karten andere Nummern haben.
 function setzeStufe(st){
