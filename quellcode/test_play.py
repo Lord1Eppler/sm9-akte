@@ -60,7 +60,7 @@ def run(w, h, tag, q=''):
                     shot(f'{aid}_{tid}_help')
                     for k in range(2, cnt): click(f'[data-act=step][data-arg="{k}"]')
                     click('[data-act=checkSteps]'); shot(f'{aid}_{tid}_done')
-                    pg.locator('.cards ~ button.btn').last.click()  # Weiter-Knopf muss eine gültige Seite öffnen
+                    pg.locator('.cards ~ button.btn, .cards ~ .row button.btn').last.click()  # Weiter-Knopf muss eine gültige Seite öffnen
                     assert pg.locator('h1').inner_text().lower() != 'handlungsschritte ordnen', 'Weiter-Knopf defekt'
                     pg.evaluate(f'V="akte:{aid}"; render()'); continue
                 elif typ == 'cloze':
@@ -78,7 +78,7 @@ def run(w, h, tag, q=''):
                     shot(f'{aid}_{tid}_start')
                     for i in range(pg.locator('[data-act=tick]').count()): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]')
-                elif typ == 'summary':
+                elif typ in ('summary', 'bericht'):
                     shot(f'{aid}_{tid}_start')
                     for i in range(5): click(f'[data-act=tick][data-arg="{aid}:{tid}:{i}"]')
                     click('[data-act=summaryDone]'); shot(f'{aid}_{tid}_done')

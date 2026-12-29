@@ -1290,7 +1290,9 @@ const AKTEN = [
     items:[
      {src:'Kapitel 26, S. 225', q:'Chloes Hand zuckt, als Izzy nach der Ampulle fragt.', o:['Kapitel 3: Chloe reißt Izzy die rote Ampulle aus der Hand.','Kapitel 12: Chloe weint auf der Treppe.','Kapitel 21: Chloe wartet im Auto.'], x:'Chloe verheimlicht seit dem ersten Tag, was in der Ampulle ist. Wir wissen es noch nicht.'},
      {src:'Kapitel 26, S. 224', q:'Kassidys Vater wird von der Polizei verhört.', o:['Kapitel 23: Kassidys Vater ist blass und sieht erschöpft aus.','Kapitel 4: Kassidy erzählt die Geschichte von Cara Ashwood.','Kapitel 12: Kassidy gerät im Meer in Gefahr.'], x:'Jetzt verstehen wir, warum der Vater schon an Weihnachten so schlecht aussah.'}
-    ]}
+    ]},
+   {type:'bericht', id:'eb26', title:"Ermittlungsbericht: Die ersten Verhöre", kap:"Die Kapitel 16, 18, 20, 22, 24 und 26", um:"den ersten Verhören", punkte:[[16, ["Kassidy erzählt der Polizei, wie sie Blaine gefunden hat.", "Izzy lügt, wann sie Blaine zuletzt gesehen hat."]], [18, ["Izzy belauscht die Ermittler aus dem Geheimgang.", "Marlowe nennt Blaine einen Drogendealer."]], [20, ["Fergus sagt, dass Blaine mit Kassidy Schluss machen wollte."]], [22, ["Ellison sagt, dass Blaine etwas mit Izzy hatte."]], [24, ["Chloe sagt, dass sie Fergus verdächtigt."]], [26, ["Izzy findet nachts ein Tütchen mit Pillen neben Kassidy.", "Izzy schreibt heimlich eine Liste. Die Polizei soll die anderen verdächtigen."]]],
+    foerder:{text:"Die Kapitel 16, 18, 20, 22, 24 und 26 des Romans „Suddenly a Murder“ von Lauren Muñoz handeln von den ersten {0}. Zuerst erzählt Kassidy, wie sie {1} gefunden hat. Izzy sagt der Polizei nicht die {2}. Danach versteckt sie sich im {3} und hört zu. Marlowe sagt, dass Blaine ein {4} war. Fergus sagt, dass Blaine mit Kassidy {5} machen wollte. Ellison sagt, dass Blaine etwas mit {6} hatte. Am Ende schreibt Izzy heimlich eine {7} für die Polizei.", gaps:["Verhören", "Blaine", "Wahrheit", "Geheimgang", "Drogendealer", "Schluss", "Izzy", "Liste"], wrong:["Ferien", "Fergus", "Adresse", "Auto", "Rennfahrer", "Urlaub", "Pilar", "Rede"]}}
   ]},
  {id:'a27', title:'Akte 27', sub:'Kapitel 27', pages:'S. 229–233', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
   pilar:['Zwei Wochen vor der Tat. Eine Party in Blaines Haus am See.','Merke dir gut, was an der Haustür passiert. Du wirst es noch brauchen.'],
@@ -1639,7 +1641,9 @@ const AKTEN = [
    {type:'link', id:'l35', title:'Spuren verbinden', izzy:'Eine Spur ist auch ein Hinweis. Manche Spuren aus verschiedenen Kapiteln gehören zusammen. Finde sie.',
     items:[
      {src:'Kapitel 35, S. 282', q:'Kassidy lädt Marlowe ein. Izzy soll noch nichts davon wissen.', o:['Kapitel 2: Kassidy verrät Izzy, dass Marlowe mitkommt.','Kapitel 6: Marlowe fragt nach Isadora.','Kapitel 23: Kassidys Vater erlaubt nur, dass Izzy mitkommt.'], x:'Elf Tage nach der Party verrät Kassidy ihr Geheimnis.'}
-    ]}
+    ]},
+   {type:'bericht', id:'eb35', title:"Ermittlungsbericht: Die Party am See", kap:"Die Kapitel 27, 29, 31, 33 und 35", um:"einer Party in Blaines Haus am See", punkte:[[27, ["Izzy und Kassidy fahren zusammen zur Party am See.", "Izzy weicht Blaines Umarmung aus."]], [29, ["Kassidy entdeckt Chloe auf der Party und wird wütend.", "Kassidy fragt sich, was Blaine diesmal getan hat."]], [31, ["Marlowe kommt zur Party, weil er Blaine zur Rede stellen will.", "Kassidy verrät Marlowe, dass Izzy ihn mag."]], [33, ["Ellison sieht am Pool, wie Chloe Blaine etwas ins Ohr flüstert."]], [35, ["Kassidy lädt Marlowe nach Ashwood Manor ein.", "Marlowe verlässt das Haus und fühlt Hoffnung."]]],
+    foerder:{text:"Die Kapitel 27, 29, 31, 33 und 35 des Romans „Suddenly a Murder“ von Lauren Muñoz handeln von einer {0} am See. Izzy weicht {1} aus, als er sie umarmen will. Kassidy sieht {2} in der Küche und wird wütend. Marlowe will Blaine zur Rede stellen. Das hat er seinem toten {3} versprochen. Kassidy verrät ihm, dass {4} ihn mag. Ellison sitzt mit Fergus am {5}. Am Ende lädt Kassidy Marlowe auf die {6} ein.", gaps:["Party", "Blaine", "Chloe", "Bruder", "Izzy", "Feuer", "Insel"], wrong:["Hochzeit", "Nestor", "Caye", "Onkel", "Chloe", "Klavier", "Baustelle"]}}
   ]},
  {id:'a36', title:'Akte 36', sub:'Kapitel 36', pages:'S. 284–292', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
   pilar:['Ein Sturm kommt. Bis Freitag kann niemand die Insel verlassen. Auch wir nicht.','Zeit für eine Pause. Und dann ordnen wir, was wir schon wissen.'],
@@ -1726,7 +1730,9 @@ const AKTEN = [
      {t:'Hat früher in Chicago gewohnt', a:'leben', p:'S. 298'},
      {t:'Versteckt sich schnell hinter einem Vorhang', a:'verhalten', p:'S. 294'},
      {t:'Hat starke Schuldgefühle', a:'innen', p:'S. 297'}
-    ]}
+    ]},
+   {type:'bericht', id:'eb37', title:"Ermittlungsbericht: Die zweiten Verhöre", kap:"Die Kapitel 28, 30, 32, 34, 36 und 37", um:"dem vierten Tag und den zweiten Verhören", punkte:[[28, ["Izzy und Marlowe geben zu, dass sie oft aneinander gedacht haben.", "Marlowe sagt, dass er vom Geheimgang weiß."]], [30, ["Fergus gibt zu, dass er etwas mit Ellison hatte.", "Izzy erfindet eine Erklärung für ihre Fingerabdrücke."]], [32, ["Marlowe gibt zu, dass er nachts in Blaines Zimmer war.", "Chloe gibt zu, dass sie eine Beziehung mit Blaine hatte."]], [34, ["Detective Cates fragt nach Blaines zweitem Handy."]], [36, ["Izzy küsst Marlowe am Strand."]], [37, ["Izzy sucht im Haus nach Blaines Handy.", "Izzy und Marlowe streiten, und Marlowe lässt sie allein."]]],
+    foerder:{text:"Die Kapitel 28, 30, 32, 34, 36 und 37 des Romans „Suddenly a Murder“ von Lauren Muñoz handeln vom vierten Tag auf der Insel. Izzy trifft {0} im Rosengarten. Die beiden merken, dass sie sich {1}. Dann verhört die {2} alle noch einmal. Marlowe gibt zu, dass er nachts in Blaines {3} war. Chloe gibt zu, dass sie eine {4} mit Blaine hatte. Am Strand {5} Izzy Marlowe. Am Abend {6} die beiden.", gaps:["Marlowe", "mögen", "Polizei", "Zimmer", "Beziehung", "küsst", "streiten"], wrong:["Nestor", "hassen", "Feuerwehr", "Auto", "Wette", "schlägt", "tanzen"]}}
   ]},
  {id:'a38', title:'Akte 38', sub:'Kapitel 38', pages:'S. 306–315', persons:['izzy','kassidy','blaine','chloe','fergus','ellison','marlowe','unbekannt'], by:'pilar',
   pilar:['Wir haben Ergebnisse aus dem Labor. Und wir haben neue Fragen.','Diesmal geht es um etwas Kleines, das glitzert.'],
@@ -1900,7 +1906,9 @@ const AKTEN = [
      {t:'Kann ihre Mutter trotz der Lüge nicht hassen', a:'innen', p:'S. 339'},
      {t:'Rennt plötzlich die Treppe hinauf', a:'verhalten', p:'S. 345'}
     ]},
-   {type:'endverdacht', id:'e41', title:'Mein endgültiger Verdacht', izzy:['Gleich beginnt das letzte Treffen. Lies noch nicht weiter! Lege dich zuerst fest: Wer hat Blaine getötet?','Izzy hat sich an etwas erinnert. Du auch?'], persons:['izzy','kassidy','chloe','fergus','ellison','marlowe']}
+   {type:'endverdacht', id:'e41', title:'Mein endgültiger Verdacht', izzy:['Gleich beginnt das letzte Treffen. Lies noch nicht weiter! Lege dich zuerst fest: Wer hat Blaine getötet?','Izzy hat sich an etwas erinnert. Du auch?'], persons:['izzy','kassidy','chloe','fergus','ellison','marlowe']},
+   {type:'bericht', id:'eb41', title:"Ermittlungsbericht: Die Spur der Diamanten", kap:"Die Kapitel 38 bis 41", um:"dem fünften Tag und der Spur der Diamanten", punkte:[[38, ["Die Polizei fragt alle nach Diamanten.", "Kassidy erfährt vom Diamanten in der Wunde."]], [39, ["Marlowe entschuldigt sich bei Izzy.", "Marlowe wird nach seinem Diamanten gefragt."]], [40, ["Izzy erzählt Pilar, wie der Tag des Mordes abgelaufen ist.", "Izzy erfährt, dass ihre Mutter gelogen hat und dass ihr Vater tot ist."]], [41, ["Die sechs essen zum letzten Mal zusammen.", "Ein Glitzern weckt eine Erinnerung in Izzy.", "Izzy rennt nach oben und öffnet die Schublade."]]],
+    foerder:{text:"Die Kapitel 38 bis 41 des Romans „Suddenly a Murder“ von Lauren Muñoz handeln vom fünften Tag auf der Insel. Die Polizei fragt alle nach {0}. Marlowe {1} sich bei Izzy. Danach spricht Izzy lange mit {2}. Sie erfährt, dass ihr {3} tot ist. Am Abend essen alle zum letzten Mal {4}. Ein {5} weckt eine Erinnerung in Izzy. Sie rennt nach oben und öffnet eine {6}.", gaps:["Diamanten", "entschuldigt", "Pilar", "Vater", "zusammen", "Glitzern", "Schublade"], wrong:["Schuhen", "bewirbt", "June", "Hund", "allein", "Lied", "Flasche"]}}
   ]}
 ];
 

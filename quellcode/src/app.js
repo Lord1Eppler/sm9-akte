@@ -42,12 +42,16 @@ function tasksFor(aid){
     if(f.items && f.items[t.id]) return pick(t,f.items[t.id]);
     if(t.type==='steps') return pick(t,f.steps);
     if(t.type==='summary' && f.cloze) return Object.assign({},t,{type:'cloze',cloze:f.cloze});
+    if(t.type==='bericht') return Object.assign({},t,{type:'cloze',cloze:Object.assign({sheet:'Schreibe diesen Bericht jetzt auf ein Blatt. Lege das Blatt danach in deine Mappe.',doneLabel:'Bericht fertig'},t.foerder)});
     if(t.type==='clues') return pick(t,f.clues);
     if(t.type==='traits') return pick(t,f.traits);
     if(t.type==='link') return pick(t,f.links);
     return t;
   });
 }
+// Nach Klassenarbeit 1 (ab Akte 14) sind einzelne Inhaltsangaben freiwillig; Pflicht sind dann die Ermittlungsberichte
+function frei(t){ return /^w\d+$/.test(t.id) && +t.id.slice(1)>13; }
+function pflicht(aid){ return tasksFor(aid).filter(t=>!frei(t)); }
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
 function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
@@ -196,7 +200,7 @@ function viewHowto(){
 function viewHub(){
   const extra=id=>EXTRA.filter(x=>x.after===id).map(x=>{ const op=AS(id).quiz.done, tl=tasksFor(x.id), d=tl.filter(t=>TS(x.id,t.id).done).length; return `<button class="tile ${!op?'locked':(d===tl.length?'done':'next')}" style="border-style:dashed" ${op?`data-act="go" data-arg="akte:${x.id}"`:'disabled'}><span class="t">${x.title}</span><span class="s">${x.sub} · Pflicht · ${!op?'Gesperrt':(d===tl.length?'Abgeschlossen ✓':`Aufgaben ${d}/${tl.length}`)}</span></button>`; }).join('');
   let tiles = AKTEN.map((a,i)=>{
-    const open=akteOpen(i), st=AS(a.id), tl=tasksFor(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
+    const open=akteOpen(i), st=AS(a.id), tl=pflicht(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
     let s = !open ? (i>0&&AS(AKTEN[i-1].id).quiz.done&&!endOk(i)?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen') : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
@@ -223,7 +227,7 @@ function viewAkte(aid){
     const ts=TS(aid,t.id);
     const locked = (!a.noQuiz && !st.quiz.done) || (t.needs && !PV() && !TS(aid,t.needs).done);
     const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : (TK(aid,t.needs)||{}).store==='none' ? 'Gesperrt – erst die Aussagen zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
-    tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':'Offen')}</span></button>`;
+    tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':frei(t)?'Freiwillig':'Offen')}</span></button>`;
   });
   return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+(a.hinweis&&st.hinweis?`<p><button class="btn ghost small" data-act="hinweisZeigen" data-arg="${aid}">Wichtiger Hinweis</button></p>`:'')+`<div class="grid">${tiles}</div>`;
 }
@@ -254,9 +258,10 @@ function viewQuiz(aid){
 // ---------- Aufgaben ----------
 function viewTask(aid,tid){
   const a=A(aid), t=TK(aid,tid);
-  const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`;
+  const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`+(frei(t)?'<p class="muted">Diese Aufgabe ist freiwillig.</p>':'');
   if(t.type==='steps') return head+viewSteps(aid,t);
   if(t.type==='summary') return head+viewSummary(aid,t);
+  if(t.type==='bericht') return head+viewBericht(aid,t);
   if(t.type==='mc') return head+viewMc(aid,t);
   if(t.type==='fehler') return head+viewFehler(aid,t);
   if(t.type==='verhoer') return head+viewVerhoer(aid,t);
@@ -275,7 +280,7 @@ function viewTask(aid,tid){
 }
 function viewSteps(aid,t){
   const ts=TS(aid,t.id);
-  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${t.zeit?`<b>${t.zeit[s]}:</b> `:''}${s}</span></div>`).join('')}</div><p></p>${(n=>n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
+  if(ts.done) return `<div class="fb ok">Richtig geordnet.</div><div class="cards">${t.items.map((s,i)=>`<div class="card placed"><span class="num">${i+1}</span><span>${t.zeit?`<b>${t.zeit[s]}:</b> `:''}${s}</span></div>`).join('')}</div><p></p>${(n=>n&&frei(n)?`<div class="row"><button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button><button class="btn ghost" data-act="go" data-arg="task:${aid}:${n.id}">Freiwillig: Inhaltsangabe</button></div>`:n?`<button class="btn" data-act="go" data-arg="task:${aid}:${n.id}">Weiter zur Inhaltsangabe</button>`:`<button class="btn" data-act="go" data-arg="akte:${aid}">Zurück zur Akte</button>`)(tasksFor(aid).find(x=>x.needs===t.id))}`;
   if(!T.steps || T.stepsFor!==aid+t.id){ T.steps=[]; T.pool=shuffle(t.items.map((_,i)=>i)); T.stepsFor=aid+t.id; T.stepFb=''; }
   const placed = T.steps.map((k,n)=>`<button class="card placed" data-act="unstep" data-arg="${n}"><span class="num">${n+1}</span><span>${t.items[k]}</span></button>`).join('');
   const pool = T.pool.filter(k=>!T.steps.includes(k)).map(k=>`<button class="card" data-act="step" data-arg="${k}">${t.items[k]}</button>`).join('');
@@ -293,6 +298,15 @@ function viewSummary(aid,t){
   `<div class="panel"><h3>Deine Handlungsschritte</h3>${steps.items.map((s,i)=>`<div class="card placed" style="margin-bottom:8px"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div>
   <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn deine Inhaltsangabe das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Inhaltsangabe fertig</button>`}`;
+}
+function viewBericht(aid,t){
+  const ts=TS(aid,t.id), checks=['Einleitung: Titel, Autorin, Kapitel und worum es geht','Das Wichtigste aus allen Kapiteln in der richtigen Reihenfolge','8 bis 10 Sätze','Im Präsens geschrieben','Keine wörtliche Rede und keine eigene Meinung'];
+  if(!ts.checks) ts.checks=[];
+  return izzy(['Die Akte braucht einen Bericht. Nimm dir ein Blatt und fasse mehrere Kapitel in einem Text zusammen.','Die Punkte unten helfen dir. Danach kommt das Blatt in deine Mappe.'])+
+  merkBox({title:'Merkkasten: Ermittlungsbericht', items:['<b>Einleitung:</b> <em>'+t.kap+' des Romans „Suddenly a Murder“ von Lauren Muñoz handeln von '+t.um+'.</em>','<b>Hauptteil:</b> Schreibe 8 bis 10 Sätze mit eigenen Worten.','Verbinde die Kapitel zu <b>einem</b> Text: <em>Zuerst … · Danach … · Später … · Am Ende …</em>','Schreibe im <b>Präsens</b>.','<b>Keine</b> wörtliche Rede, <b>keine</b> eigene Meinung.']})+
+  `<div class="panel"><h3>Das Wichtigste aus den Kapiteln</h3>${t.punkte.map(([k,l])=>`<p class="muted" style="margin:14px 0 6px">Kapitel ${k}</p>${l.map(x=>`<div class="card placed" style="margin-bottom:8px"><span>${x}</span></div>`).join('')}`).join('')}</div>
+  <div class="panel"><h3>Checkliste</h3><p class="muted">Hake ab, wenn dein Bericht das erfüllt.</p>${checks.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
+  ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===checks.length?'':'disabled'}>Bericht fertig</button>`}`;
 }
 function tipRow(help,merk){ return `<div class="row" style="justify-content:flex-end;margin-bottom:10px">${help?`<button class="btn ghost small" data-act="askHelp" data-arg="${help}">Hilfekarte</button>`:''}${merk?`<button class="btn ghost small" data-act="tipMerk" data-arg="${merk}">Tipp</button>`:''}</div>`; }
 function viewMc(aid,t){
