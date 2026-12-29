@@ -23,6 +23,8 @@ def geheim(src):
         if alt != paket: enc.write_text(json.dumps(verschluesseln(json.dumps(paket, ensure_ascii=False), key.read_text())))
     return enc.read_text()
 src = pathlib.Path(__file__).parent / 'src'
+# Web-App-Adresse des Google-Programms „Lernseiten“ (gemeinsam mit LEG). Zum Testen: SM9_API=http://localhost:8787
+API = os.environ.get('SM9_API', 'https://script.google.com/macros/s/AKfycbwXgFzMAL31Oh3fuXOeD7X4KddDASlGTq9EcEtrV-FH93TTJzayR-d7EdF3JHysKRx8/exec')
 out = pathlib.Path(__file__).parent / 'dist' / 'index.html'
 out.parent.mkdir(exist_ok=True)
 html = f"""<!doctype html>
@@ -42,10 +44,51 @@ html = f"""<!doctype html>
 {(src/'data.js').read_text()}
 {(src/'levels.js').read_text()}
 const GEHEIM = {geheim(src)};
+const API_URL = '{API}';
 {(src/'app.js').read_text()}
+{(src/'konto.js').read_text()}
+{(src/'fertig.js').read_text()}
+boot();
 </script>
 </body>
 </html>
 """
 out.write_text(html)
 print(out, len(html))
+
+# ---------- Admin-Bereich (eigene Seite unter /admin/) ----------
+L = lambda n: (src/n).read_text()
+adm = f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fallakte – Admin</title>
+<style>
+{L('admin.css')}
+</style>
+</head>
+<body>
+<div id="app" hidden></div><div id="root"></div>
+<script>
+window.ADMIN = true;
+{L('qr.js')}
+</script>
+<script>
+{L('data.js')}
+{L('levels.js')}
+const GEHEIM = {geheim(src)};
+const API_URL = '{API}';
+{L('app.js')}
+{L('konto.js')}
+{L('fertig.js')}
+{L('admin.js')}
+</script>
+</body>
+</html>
+"""
+out2 = out.parent / 'admin' / 'index.html'
+out2.parent.mkdir(exist_ok=True)
+out2.write_text(adm)
+print(out2, len(adm))

@@ -1,25 +1,35 @@
 import sys, os, pathlib
 CODE = os.environ.get('SM9_CODE', '')  # Code für die verschlossenen Akten
 NUR = bool(os.environ.get('NUR_NEU'))  # nur die verschlossenen Akten testen
+# Vorher bauen mit: SM9_API=http://localhost:8787 python3 build.py   und starten: node backend/mock.js
+import json, urllib.request
 from playwright.sync_api import sync_playwright
+API = os.environ.get('SM9_API', 'http://localhost:8787')
+def api(**q): return json.load(urllib.request.urlopen(API, json.dumps(dict(q, project='murder')).encode()))
 URL = (pathlib.Path(__file__).resolve().parent/'dist'/'index.html').as_uri()
 OUT = pathlib.Path('/tmp/sm9-shots'); OUT.mkdir(exist_ok=True)
 
-def run(w, h, tag, q=''):
+def run(w, h, tag, stufe='regel'):
     errs = []
+    at = api(a='aLogin', pw='lehrer2026')['at']; api(a='aKlasse', at=at, name='Test', kuerzel='T')
+    kind = api(a='aAdd', at=at, klasse='T', anzahl=1)['neu'][0]; api(a='aStufe', at=at, id=kind['id'], stufe=stufe)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': w, 'height': h})
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        pg.goto(URL+q)
+        pg.goto(URL)
         n = [0]
         def shot(name):
             n[0] += 1
             pg.screenshot(path=str(OUT / f'{tag}_{n[0]:02d}_{name}.png'), full_page=True)
         def click(sel):
             pg.locator(sel).first.click()
-        pg.fill('#codein', 'm417'); shot('login'); click('button[type=submit]')
+        def login(seite, pw):
+            seite.fill('#lid', kind['id'].lower()); seite.fill('#lpw', pw); seite.click('button[type=submit]')
+        login(pg, 'falsch'); pg.wait_for_selector('.fb.no'); shot('login')
+        login(pg, kind['einmal']); pg.wait_for_selector('#npw'); shot('passwort'); pg.fill('#npw', 'abc'); click('button[type=submit]'); pg.wait_for_selector('.fb.no')
+        pg.fill('#npw', 'fuchs7'); click('button[type=submit]'); pg.wait_for_selector('[data-act=notiert]'); shot('notieren'); click('[data-act=notiert]')
         shot('intro'); click('[data-act=go][data-arg=howto]'); shot('howto'); click('[data-act=introDone]'); shot('hub')
         def akte(aid):
             click(f'[data-arg="akte:{aid}"]'); shot(f'{aid}_akte')
@@ -213,11 +223,27 @@ def run(w, h, tag, q=''):
         click('[data-arg=hub]'); click('[data-arg=avatars]'); shot('avatars')
         click('[data-arg=hub]'); click('[data-arg=timeline]'); shot('timeline')
         click('[data-arg=hub]'); click('[data-arg=mappe]'); shot('mappe')
-        # Reload: Stand bleibt?
-        pg.reload(); pg.fill('#codein', 'M-417'); click('button[type=submit]'); shot('reload_hub')
-        state = pg.evaluate('JSON.stringify({q0:S.akten.a0.quiz, q1:S.akten.a1.quiz, av:Object.keys(S.avatars), cl:Object.keys(S.clues)})')
-        print(tag, state)
-        click('[data-act=askReset]'); shot('reset_modal'); click('[data-act=doReset]'); shot('after_reset')
+        # Neu laden: Anmeldung und Stand bleiben
+        FELDER = "['clues','rels','links','timeline','motive','traits','verhoer','avatars','weg']"
+        bild = f"JSON.stringify(Object.fromEntries({FELDER}.map(k=>[k,S[k]])))"
+        vorher = pg.evaluate(bild); pg.reload(); pg.wait_for_selector('[data-arg="akte:a0"]'); assert pg.evaluate(bild) == vorher
+        click('[data-act=abmelden]'); pg.wait_for_selector('#lid'); shot('abgemeldet')
+        assert pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('sm9')).length") == 0, 'Reste auf dem iPad'
+        # anderes iPad: gleicher Stand
+        c2 = b.new_context(); p2 = c2.new_page(); p2.on('pageerror', lambda e: errs.append('iPad2 '+str(e))); p2.goto(URL); login(p2, 'fuchs7'); p2.wait_for_selector('[data-arg="akte:a0"]')
+        assert p2.evaluate(bild) == vorher
+        if CODE: assert p2.locator('[data-arg="akte:a44"]').count()
+        z = [x for x in api(a='aOverview', at=at)['schueler'] if x['id'] == kind['id']][0]['z']
+        print(tag, 'Stand', p2.evaluate('JSON.stringify(S).length'), 'Kurzfassung', len(json.dumps(z)), 'Zeit', z['sec'])
+        # Vorschau „Alles gelöst“ ergibt dasselbe wie das echte Durchspielen
+        if CODE and not NUR:
+            p3 = c2.new_page(); p3.on('pageerror', lambda e: errs.append('Vorschau '+str(e))); p3.goto(URL+'?vorschau=fertig&stufe='+stufe)
+            p3.evaluate("c=>aufschliessen(c).then(()=>startPreview())", CODE)
+            for k in ['clues','rels','links','timeline','motive','traits','verhoer','weg']:
+                norm = "k=>{const f=x=>Array.isArray(x)?x.map(f).map(y=>JSON.stringify(y)).sort():x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(q=>[q,f(x[q])])):x; return JSON.stringify(f(S[k]))}"
+                if p2.evaluate(norm, k) != p3.evaluate(norm, k): errs.append('Vorschau weicht ab: '+k)
+            offen = p3.evaluate("AKTEN.concat(EXTRA).flatMap(a=>tasksFor(a.id).filter(t=>!TS(a.id,t.id).done).map(t=>a.id+t.id))")
+            if offen: errs.append('Vorschau offen: '+str(offen))
         b.close()
     print(tag, 'ERRORS:', errs)
 
@@ -226,4 +252,4 @@ mode=sys.argv[1] if len(sys.argv)>1 else 'regel'
 if mode=='regel':
     run(1180, 820, 'quer'); run(820, 1180, 'hoch')
 else:
-    run(1180, 820, mode+'_quer', '?stufe='+mode); run(820, 1180, mode+'_hoch', '?stufe='+mode)
+    run(1180, 820, mode+'_quer', mode); run(820, 1180, mode+'_hoch', mode)

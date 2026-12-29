@@ -1,6 +1,5 @@
 // ===== Logik =====
 const KEY = 'sm9akte:';
-const SYNC_URL = ''; // Google-Apps-Skript-Adresse, wird später eingetragen
 let S = null;          // gespeicherter Stand
 let V = 'login';       // aktuelle Ansicht
 let T = {};            // vorübergehender Zustand (nicht gespeichert)
@@ -10,25 +9,26 @@ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; 
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, motive:{}, verhoer:{}, verdacht:null, help:[], updated:null}; }
+function newState(code){ return {code, intro:false, akten:{}, avatars:{}, clues:{}, rels:[], timeline:[], links:[], traits:{}, motive:{}, verhoer:{}, verdacht:null, help:[], n:0, sec:0, fort:0, tage:{}, updated:null}; }
 function fixState(st){ ['akten','avatars','clues','traits','motive','verhoer'].forEach(k=>{ if(!st[k]) st[k]={}; }); ['rels','timeline','links','help'].forEach(k=>{ if(!st[k]) st[k]=[]; }); return st; }
-function save(){ S.updated = new Date().toISOString(); lsSet(KEY+S.code, JSON.stringify(S)); lsSet(KEY+'last', S.code); sync(); }
-function sync(){
-  if(!SYNC_URL || PV()) return;
-  try{ fetch(SYNC_URL,{method:'POST',body:JSON.stringify({project:'murder',code:S.code,state:S})}).catch(()=>{}); }catch(e){}
-}
+// Hängt einen Eintrag nur an, wenn es ihn noch nicht gibt (z. B. nach einem Wechsel der Stufe)
+function einmal(liste,x){ if(!liste.some(y=>(y.t||y.q)===(x.t||x.q)&&y.p===x.p)) liste.push(x); }
 function A(id){ return AKTEN.find(a=>a.id===id) || EXTRA.find(a=>a.id===id); }
 function AS(id){ if(!S.akten[id]) S.akten[id]={quiz:{i:0,done:false,score:0,fails:0}, tasks:{}}; return S.akten[id]; }
 function TS(aid,tid){ const a=AS(aid); if(!a.tasks[tid]) a.tasks[tid]={done:false,fails:0}; return a.tasks[tid]; }
-// Lehrer-Vorschau: ?vorschau=offen öffnet alle Akten, eigener Speicherstand
-function PV(){ try{ return new URLSearchParams(location.search).get('vorschau')==='offen'; }catch(e){ return false; } }
-function level(){ let u=null; try{ u=new URLSearchParams(location.search).get('stufe'); }catch(e){} if(u==='foerder'||u==='av') return u; return (S&&S.level)||'regel'; }
+// Lehrer-Vorschau ohne Login: ?vorschau=offen (alle Akten offen) und ?vorschau=fertig (alles gelöst), dazu &stufe=foerder oder av
+function URLP(k){ try{ return new URLSearchParams(location.search).get(k); }catch(e){ return null; } }
+function PV(){ return !window.ADMIN && ['offen','fertig'].includes(URLP('vorschau')); }
+function FERTIG(){ return PV() && URLP('vorschau')==='fertig'; }
+function level(){ if(PV()){ const u=URLP('stufe'); return u==='foerder'||u==='av'?u:'regel'; } return (S&&S.level)||'regel'; }
 function quizItems(a){
   const L=level(), lv=LEVELS[a.id]||{};
   if(L==='av' && lv.av) return lv.av.quiz;
   if(L==='foerder' && lv.f && lv.f.quiz) return lv.f.quiz.map(i=>Object.assign({},a.quiz[i],{q:a.quiz[i].q+' ('+a.quiz[i].p+')', o:a.quiz[i].o.slice(0,2)}));
   return a.quiz;
 }
+// Schlüssel einer Lesecheck-Frage: Nummer der Regel-Frage, bei AV „v“ + Nummer
+function qKey(aid,i){ const L=level(), lv=LEVELS[aid]||{}; return L==='av'&&lv.av?'v'+i:L==='foerder'&&lv.f&&lv.f.quiz?String(lv.f.quiz[i]):String(i); }
 function tasksFor(aid){
   const a=A(aid), L=level(), lv=LEVELS[aid]||{};
   if(L==='av' && lv.av && lv.av.tasks) return lv.av.tasks;
@@ -68,11 +68,11 @@ async function aufschliessen(code){
     const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
     const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(GEHEIM.s),iterations:GEHEIM.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
     const g=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(GEHEIM.i)},k,b(GEHEIM.c)))).daten;
-    if(OFFEN) return true;
+    if(OFFEN) return c;
     g.akten.forEach(a=>{ if(a.merk==='PERSPEKTIVE') a.merk=MERK_PERSPEKTIVE; AKTEN.push(a); });
     g.extra.forEach(a=>EXTRA.push(a)); Object.assign(LEVELS,g.levels);
     Object.keys(g.gloss).forEach(x=>{ GLOSSAR[x]=Object.assign({},g.gloss[x],{re:new RegExp(g.gloss[x].re)}); });
-    OFFEN=true; lsSet('sm9schluessel',c); return true;
+    OFFEN=true; return c;
   }catch(e){ return false; }
 }
 function viewCode(){
@@ -120,8 +120,8 @@ function avatarSVG(pid, headOnly, draft){
 
 // ---------- Bausteine der Oberfläche ----------
 function topBar(){
-  const L=level(); const pv=(L!=='regel')?`<div class="fb" style="background:#2a2440;border:1px solid #5b4a8a;margin:0 0 12px">Vorschau für die Lehrkraft: ${L==='foerder'?'Gruppe 2 (Förder)':'Gruppe 3 (AV)'}</div>`:'';
-  return pv+(PV()?`<div class="fb" style="background:#2a2440;border:1px solid #5b4a8a;margin:0 0 12px">Lehrer-Vorschau: Alle Akten sind offen.</div>`:'')+`<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">Code ${S.code}</span><button class="btn ghost small" data-act="askReset">Neu starten</button></div></div>`;
+  if(PV()) return pvLeiste()+`<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row">${FERTIG()?'':'<button class="btn ghost small" data-act="askReset">Neu starten</button>'}</div></div>`;
+  return `<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">${esc(S.code)} · <span id="syncinfo">${syncText()}</span></span><button class="btn ghost small" data-act="abmelden">Abmelden</button></div></div>`;
 }
 const MERIN_SVG='<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true"><path d="M40 10 L64 19 V40 C64 56 53 66 40 72 C27 66 16 56 16 40 V19 Z" fill="#1f3a6b" stroke="#3dd6f5" stroke-width="3"/><path d="M40 24 L44.7 34.5 L56 35.8 L47.6 43.5 L49.9 54.7 L40 49 L30.1 54.7 L32.4 43.5 L24 35.8 L35.3 34.5 Z" fill="#ffd23d"/></svg>';
 // Wer spricht? Ab Akte 13 (nach dem Lesecheck) übernimmt die Polizei.
@@ -141,9 +141,13 @@ function chip(pid){ return `<span class="mini">${avatarSVG(pid,true)}</span>${PE
 
 // ---------- Ansichten ----------
 function render(){
+  if(STILL) return;
   let h='';
   const [v,a1,a2,a3] = V.split(':');
   if(v==='login') h=viewLogin();
+  else if(v==='passwort') h=viewPasswort();
+  else if(v==='notieren') h=viewNotieren();
+  else if(v==='warten') h=loginRahmen('<p style="margin:0">Einen Moment …</p>');
   else if(v==='intro') h=viewIntro();
   else if(v==='howto') h=viewHowto();
   else if(v==='hub') h=viewHub();
@@ -167,7 +171,7 @@ function render(){
 // Unterstreicht Glossarwörter (einmal pro Kasten). In antippbaren Karten und Antworten geht das nicht,
 // weil ein Tipp dort die Karte auswählt. Dann steht das Wort unten in der Zeile „Worterklärung“.
 function addGloss(v){
-  if(['login','intro','howto','hub','akte','code'].includes(v)) return;
+  if(['login','passwort','notieren','warten','intro','howto','hub','akte','code'].includes(v)) return;
   const root=app(), rest=[];
   Object.keys(GLOSSAR).forEach(k=>{
     const g=GLOSSAR[k], seen=new Set(); let linked=false, found=false, n;
@@ -185,14 +189,6 @@ function addGloss(v){
   if(rest.length){ const d=document.createElement('p'); d.className='glossrow'; d.innerHTML='Worterklärung: '+rest.map(k=>`<button type="button" class="gloss" data-act="gloss" data-arg="${k}">${GLOSSAR[k].w}</button>`).join(' · '); root.appendChild(d); }
 }
 
-function viewLogin(){
-  return `<div style="max-width:560px;margin:60px auto;text-align:center">
-  <p class="muted" style="letter-spacing:.2em;font-weight:800">FALLAKTE · ASHWOOD MANOR</p>
-  <h1>Suddenly a Murder</h1>
-  <div class="panel" style="margin-top:28px"><p>Gib deinen Decknamen-Code ein.<br><span class="muted">Er besteht aus einem Buchstaben und drei Zahlen.</span></p>
-  <form data-form="login" class="row" style="justify-content:center"><input class="codein" id="codein" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code eintippen" value=""><button class="btn" type="submit">Start</button></form>
-  ${T.loginErr?`<div class="fb no">${T.loginErr}</div>`:''}</div></div>`;
-}
 function viewIntro(){ return topBar()+izzy(INTRO)+`<button class="btn" data-act="go" data-arg="howto">Weiter</button>`; }
 function viewHowto(){
   return topBar()+`<div class="panel"><h2>So funktioniert's</h2><ul>${HOWTO.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul></div><button class="btn" data-act="introDone">Verstanden – los geht's</button>`;
@@ -236,7 +232,7 @@ function viewAkte(aid){
 function viewQuiz(aid){
   const a=A(aid), q=AS(aid).quiz;
   const QS=quizItems(a);
-  if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+`<div class="fb ok">Lesecheck geschafft.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
+  if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+(FERTIG()?`<h1>Lesecheck</h1>`+ergebnisListe(QS):'')+`<div class="fb ok">Lesecheck geschafft.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
   if(T.quizEnd){ return topBar()+`<h2>Lesecheck geschafft</h2><div class="fb ok">Du hast alle Fragen geschafft. ${a.title} ist jetzt offen.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Zu den Aufgaben</button>`; }
   if(a.merkRepeat && T.merkSeen!==aid) T.merkSeen=aid;
   if(!T.merkSeen || T.merkSeen!==aid) return topBar()+back('akte:'+aid,a.title)+merkBox(a.merk)+`<button class="btn" data-act="merkOk" data-arg="${aid}">Verstanden – los geht's</button>`;
@@ -256,7 +252,8 @@ function viewQuiz(aid){
 }
 
 // ---------- Aufgaben ----------
-function viewTask(aid,tid){
+function viewTask(aid,tid){ return viewTask1(aid,tid)+(FERTIG()?ergebnis(aid,TK(aid,tid)):''); }
+function viewTask1(aid,tid){
   const a=A(aid), t=TK(aid,tid);
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`+(frei(t)?'<p class="muted">Diese Aufgabe ist freiwillig.</p>':'');
   if(t.type==='steps') return head+viewSteps(aid,t);
@@ -345,11 +342,11 @@ function viewEnd(aid,t){
   return izzy(t.izzy)+`<div class="grid" style="margin-bottom:16px">${suspectCards(t.persons)}</div>
   <div class="panel"><h3>Begründe deinen Verdacht</h3><p>${av?'Schreibe zwei Sätze. Warum glaubst du das?':`Warum war es diese Person? Nenne das Motiv und ${L==='foerder'?'ein Indiz':'mindestens zwei Indizien'} mit Seitenzahl.`}</p>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}
   <textarea class="txt" id="endtxt" data-in="endTxt" data-arg="${aid}:${t.id}" rows="7" maxlength="1500" placeholder="Schreibe hier …" aria-label="Begründung">${esc(ts.txt||'')}</textarea>
-  <p class="muted">Dein Text bleibt auf diesem iPad.</p></div>${T.endFb||''}<button class="btn" data-act="endAsk" data-arg="${aid}:${t.id}">Verdacht festlegen</button>`;
+  <p class="muted">Deine Lehrkraft kann deinen Text lesen. Schreibe keine Namen von echten Personen hinein.</p></div>${T.endFb||''}<button class="btn" data-act="endAsk" data-arg="${aid}:${t.id}">Verdacht festlegen</button>`;
 }
 function viewBlatt(aid,t){
   const ts=TS(aid,t.id), L=level(), s=L==='av'?t.av:L==='foerder'?t.foerder:null, e=S.verdacht&&S.verdacht.end; if(!ts.checks) ts.checks=[];
-  const vgl=!t.vergleich?'':(e?endBox(e):'<div class="panel"><h3>Dein endgültiger Verdacht</h3><p class="muted">Auf diesem iPad ist kein Verdacht gespeichert. Schau in deiner Mappe nach.</p></div>')+(e?`<div class="fb ok">${e.p===t.vergleich?t.ja:t.nein}</div>`:'')+`<div class="panel" style="border-color:var(--ok)"><h3>Die Lösung</h3>${t.loesung.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  const vgl=!t.vergleich?'':(e?endBox(e):'<div class="panel"><h3>Dein endgültiger Verdacht</h3><p class="muted">Es ist kein Verdacht gespeichert. Schau in deiner Mappe nach.</p></div>')+(e?`<div class="fb ok">${e.p===t.vergleich?t.ja:t.nein}</div>`:'')+`<div class="panel" style="border-color:var(--ok)"><h3>Die Lösung</h3>${t.loesung.map(x=>`<p>${x}</p>`).join('')}</div>`;
   return izzy(t.izzy)+vgl+`<div class="panel"><h3>${t.h}</h3><ul style="padding-left:22px">${t.aufg.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ul>${s?s.map(x=>`<div class="card" style="margin-bottom:8px">${x}</div>`).join(''):''}<p class="muted">Lege das Blatt danach in deine Mappe.</p></div>
   <div class="panel"><h3>Checkliste</h3>${t.hak.map((c,i)=>`<button class="check ${ts.checks.includes(i)?'on':''}" data-act="tick" data-arg="${aid}:${t.id}:${i}"><span class="box">${ts.checks.includes(i)?'✓':''}</span><span>${c}</span></button>`).join('')}</div>
   ${ts.done?'<div class="fb ok">Erledigt. Lege das Blatt in deine Mappe.</div>':`<button class="btn" data-act="summaryDone" data-arg="${aid}:${t.id}" ${ts.checks.length===t.hak.length?'':'disabled'}>Fertig</button>`}`;
@@ -552,9 +549,8 @@ function viewFigs(){
 const ACT = {
   go(arg){ if(!arg.startsWith('quiz')) T.quizEnd=false; T.clueFb=''; T.clueSel=null; if(!arg.startsWith('build')) T.draftFor=null; V=arg; render(); },
   introDone(){ S.intro=true; save(); V='hub'; render(); },
-  askReset(){ T.modal=`<div class="modal"><div class="panel"><h2>Neu starten?</h2><p>Dein gesamter Fortschritt auf diesem Gerät wird gelöscht. Das ist nur nötig, wenn ein anderes Kind dieses iPad benutzt.</p><div class="row"><button class="btn" data-act="doReset">Ja, alles löschen</button><button class="btn ghost" data-act="closeModal">Abbrechen</button></div></div></div>`; render(); },
-  doReset(){ lsDel(KEY+S.code); lsDel(KEY+'last'); S=null; T={}; V='login'; if(PV()) startPreview(); render(); },
-  logout(){ S=null; T={}; V='login'; render(); },
+  askReset(){ T.modal=`<div class="modal"><div class="panel"><h2>Neu starten?</h2><p>Alle Eingaben in dieser Vorschau werden gelöscht.</p><div class="row"><button class="btn" data-act="doReset">Ja, alles löschen</button><button class="btn ghost" data-act="closeModal">Abbrechen</button></div></div></div>`; render(); },
+  doReset(){ lsDel(KEY+S.code); T={}; startPreview(); render(); },
   closeModal(){ T.modal=''; render(); },
   merkOk(aid){ T.merkSeen=aid; render(); },
   tip(aid){ T.modal=`<div class="modal"><div class="panel">${merkBox(A(aid).merk)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
@@ -562,7 +558,7 @@ const ACT = {
   answer(arg){
     const [aid,k]=arg.split(':'); const q=AS(aid).quiz;
     if(+k===0){ T.solved=true; }
-    else { T.tries++; T.wrong.push(+k); if(!T.practice){ q.fails++; save(); } }
+    else { T.tries++; T.wrong.push(+k); if(!T.practice){ q.fails++; const f=q.f=q.f||{}, i=qKey(aid,q.i); f[i]=(f[i]||0)+1; save(); } }
     render();
   },
   nextQ(aid){
@@ -608,12 +604,12 @@ const ACT = {
     save(); render(); },
   vBeleg(arg){ const [aid,tid,k]=arg.split(':'); if(+k===0) ACT.vSave(aid,tid); else { T.vwrong.push(+k); TS(aid,tid).fails++; } save(); render(); },
   vSave(aid,tid){ const t=TK(aid,tid), ts=TS(aid,tid), x=t.items[T.vq], p=t.person; T.vStep='end'; if(ts.got.includes(T.vq)) return; ts.got.push(T.vq);
-    (S.verhoer[p]=S.verhoer[p]||[]).push({q:x.q,ans:x.ans,ok:!!x.ok,offen:!!x.offen,weg:!!x.weg,anders:!!x.anders,x:x.x,p:x.p,a:A(aid).title}); if(x.c) (S.clues[p]=S.clues[p]||[]).push({t:x.c,a:A(aid).title,p:x.cp}); },
+    einmal(S.verhoer[p]=S.verhoer[p]||[],{q:x.q,ans:x.ans,ok:!!x.ok,offen:!!x.offen,weg:!!x.weg,anders:!!x.anders,x:x.x,p:x.p,a:A(aid).title}); if(x.c) einmal(S.clues[p]=S.clues[p]||[],{t:x.c,a:A(aid).title,p:x.cp}); },
   vNext(){ T.vq=null; render(); },
   pickClue(i){ T.clueSel=+i; T.clueFb=''; T.chipHide=[]; render(); },
   assign(arg){
     const [aid,tid,p]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
-    if(item.a===p){ ts.got.push(T.clueSel); if(t.store==='motive') (S.motive[p]=S.motive[p]||[]).push({t:item.t,p:item.p,k:item.k}); else if(!t.store) (S.clues[p]=S.clues[p]||[]).push({t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>${t.store?'Richtig':'Gesichert'}:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
+    if(item.a===p){ ts.got.push(T.clueSel); if(t.store==='motive') einmal(S.motive[p]=S.motive[p]||[],{t:item.t,p:item.p,k:item.k}); else if(!t.store) einmal(S.clues[p]=S.clues[p]||[],{t:item.t,a:A(aid).title,p:item.p}); T.clueFb=`<div class="fb ok"><b>${t.store?'Richtig':'Gesichert'}:</b> ${item.t} → ${PERSONS[p].name}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
     else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Lies ${item.p} noch einmal. Wer ist hier gemeint?</div>`; }
     save(); render();
   },
@@ -650,7 +646,7 @@ const ACT = {
   assignTrait(arg){
     const [aid,tid,k]=arg.split(':'); const t=TK(aid,tid), ts=TS(aid,tid), item=t.items[T.clueSel];
     const lbl=TRAIT_CATS.find(c=>c[0]===item.a)[1];
-    if(item.a===k){ ts.got.push(T.clueSel); const m=(S.traits[t.person]=S.traits[t.person]||{}); (m[k]=m[k]||[]).push({t:item.t,p:item.p}); T.clueFb=`<div class="fb ok"><b>Richtig:</b> ${item.t} → ${lbl}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
+    if(item.a===k){ ts.got.push(T.clueSel); const m=(S.traits[t.person]=S.traits[t.person]||{}); einmal(m[k]=m[k]||[],{t:item.t,p:item.p}); T.clueFb=`<div class="fb ok"><b>Richtig:</b> ${item.t} → ${lbl}</div>`; T.clueSel=null; T.chipHide=[]; if(ts.got.length===t.items.length) ts.done=true; }
     else { ts.fails++; T.clueFb=`<div class="fb no"><b>Passt nicht.</b> Schau in den Merkkasten (Tipp): Zu welchem Bereich gehört diese Textstelle?</div>`; }
     save(); render();
   },
@@ -716,24 +712,8 @@ document.addEventListener('input', e=>{ if(e.target.dataset.in!=='endTxt') retur
 document.addEventListener('submit', async e=>{
   if(e.target.dataset.form!=='code') return; e.preventDefault();
   const b=e.target.querySelector('button'); b.disabled=true; b.textContent='Moment …';
-  if(await aufschliessen(document.getElementById('keyin').value)){ T.codeErr=''; if(PV()) startPreview(); V='hub'; }
+  const c=await aufschliessen(document.getElementById('keyin').value);
+  if(c){ T.codeErr=''; if(PV()){ ssSet('sm9schluessel',c); startPreview(); } else { S.schluessel=c; save(); } V='hub'; }
   else T.codeErr='<b>Der Code stimmt nicht.</b> Prüfe jeden Buchstaben und jede Zahl.';
   render();
 });
-document.addEventListener('submit', e=>{
-  if(e.target.dataset.form!=='login') return; e.preventDefault();
-  let c=(document.getElementById('codein').value||'').toUpperCase().replace(/\s/g,'');
-  const m=c.match(/^([A-Z])-?(\d{3})$/);
-  if(!m){ T.loginErr='Der Code sieht so aus: M-417. Frag deine Lehrkraft.'; render(); return; }
-  c=m[1]+'-'+m[2]; T={};
-  let st=null; try{ st=JSON.parse(lsGet(KEY+c)||'null'); }catch(err){}
-  S=st?fixState(st):newState(c); save(); V=S.intro?'hub':'intro'; render();
-});
-function startPreview(){
-  let st=null; try{ st=JSON.parse(lsGet(KEY+'VORSCHAU')||'null'); }catch(err){}
-  S=st?fixState(st):newState('VORSCHAU'); S.intro=true;
-  AKTEN.forEach(a=>{ const x=AS(a.id); x.quiz.done=true; x.kurz=true; }); save(); V='hub';
-}
-if(PV()) startPreview();
-render();
-if(lsGet('sm9schluessel')) aufschliessen(lsGet('sm9schluessel')).then(ok=>{ if(ok){ if(PV()) startPreview(); if(['login','hub'].includes(V)&&!(document.activeElement&&document.activeElement.id==='codein'&&document.activeElement.value)) render(); } });
