@@ -1,4 +1,4 @@
-import pathlib, json, os, re, subprocess, base64
+import pathlib, json, os, re, subprocess, base64, shutil
 # Die letzten Akten liegen nur verschlüsselt im Repo (src/geheim.enc).
 # Zum Bearbeiten: `python3 geheim.py auf` (braucht schluessel.txt mit dem Code). build.py verschlüsselt danach neu.
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -55,6 +55,13 @@ boot();
 """
 out.write_text(html)
 print(out, len(html))
+
+# ---------- „Neu im Ermittlungsteam“ für Kolleginnen (eigene Seite unter /team/) ----------
+team = html.replace('<title>Fallakte</title>', '<title>Fallakte – Neu im Ermittlungsteam</title>').replace('<div id="app"></div>\n<script>\n', '<div id="app"></div>\n<script>\nwindow.TEAM_SEITE = true;\n').replace('\nboot();\n</script>', '\n' + (src/'team.js').read_text() + '\nteamBoot();\n</script>')
+assert 'TEAM_SEITE = true' in team and 'teamBoot();' in team
+(out.parent/'team').mkdir(exist_ok=True)
+(out.parent/'team'/'index.html').write_text(team)
+shutil.copytree(src/'team-bilder', out.parent/'team'/'bilder', dirs_exist_ok=True)
 
 # ---------- Admin-Bereich (eigene Seite unter /admin/) ----------
 L = lambda n: (src/n).read_text()

@@ -2997,7 +2997,9 @@ function TS(aid,tid){ const a=AS(aid); if(!a.tasks[tid]) a.tasks[tid]={done:fals
 function URLP(k){ try{ return new URLSearchParams(location.search).get(k); }catch(e){ return null; } }
 function PV(){ return !window.ADMIN && ['offen','fertig'].includes(URLP('vorschau')); }
 function FERTIG(){ return PV() && URLP('vorschau')==='fertig'; }
-function level(){ if(PV()){ const u=URLP('stufe'); return u==='foerder'||u==='av'?u:'regel'; } return (S&&S.level)||'regel'; }
+function TEAM(){ return !!window.TEAM_SEITE; } // Seite /team/ für Kolleginnen: „Neu im Ermittlungsteam“
+function ZEIG(aid){ return FERTIG() || (TEAM() && aid!=='a20'); } // hier sind die Lösungen sichtbar
+function level(){ if(PV()||TEAM()){ const u=URLP('stufe'); return u==='foerder'||u==='av'?u:'regel'; } return (S&&S.level)||'regel'; }
 function quizItems(a){
   const L=level(), lv=LEVELS[a.id]||{};
   if(L==='av' && lv.av) return lv.av.quiz;
@@ -3032,7 +3034,7 @@ function pflicht(aid){ return tasksFor(aid).filter(t=>!frei(t)); }
 function REQ(pid,aid,tid){ const t=aid?TK(aid,tid):null; return (t&&t.req&&t.req[pid])||AV_REQ[pid]; }
 function TK(aid,tid){ return tasksFor(aid).find(x=>x.id===tid); }
 function logHelp(aid,ctx){ (S.help=S.help||[]).push({a:aid,t:ctx,at:new Date().toISOString()}); save(); }
-function akteOpen(i){ return PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done && endOk(i)); }
+function akteOpen(i){ return TEAM() ? i<=20 : PV() || i===0 || (AS(AKTEN[i-1].id).quiz.done && endOk(i)); }
 // Nach einer Akte mit „endverdacht“ öffnet sich die nächste erst, wenn der Verdacht festgelegt ist
 function endOk(i){ const v=i>0&&AKTEN[i-1]; return !v || v.tasks.filter(t=>t.type==='endverdacht').every(t=>TS(v.id,t.id).done); }
 // ---------- Verschlossene Akten: Inhalt liegt nur verschlüsselt in GEHEIM, der Code kommt von der Lehrkraft ----------
@@ -3097,6 +3099,7 @@ function avatarSVG(pid, headOnly, draft){
 
 // ---------- Bausteine der Oberfläche ----------
 function topBar(){
+  if(TEAM()) return teamLeiste();
   if(PV()) return pvLeiste()+`<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row">${FERTIG()?'':'<button class="btn ghost small" data-act="askReset">Neu starten</button>'}</div></div>`;
   return `<div class="top"><div class="brand"><b>FALLAKTE</b> · ASHWOOD MANOR</div><div class="row"><span class="code">${esc(S.code)} · <span id="syncinfo">${syncText()}</span></span><button class="btn ghost small" data-act="abmelden">Abmelden</button></div></div>`;
 }
@@ -3141,6 +3144,7 @@ function render(){
   else if(v==='verdacht') h=viewVerdachtRoom();
   else if(v==='verhoer') h=viewVerhoerRoom();
   else if(v==='code') h=viewCode();
+  else if(v==='team') h=viewTeam(a1);
   app().innerHTML = h + (T.modal||'') + hinweisOffen();
   addGloss(v);
   window.scrollTo(0,0);
@@ -3148,7 +3152,7 @@ function render(){
 // Unterstreicht Glossarwörter (einmal pro Kasten). In antippbaren Karten und Antworten geht das nicht,
 // weil ein Tipp dort die Karte auswählt. Dann steht das Wort unten in der Zeile „Worterklärung“.
 function addGloss(v){
-  if(['login','passwort','notieren','warten','intro','howto','hub','akte','code'].includes(v)) return;
+  if(['login','passwort','notieren','warten','intro','howto','hub','akte','code','team'].includes(v)) return;
   const root=app(), rest=[];
   Object.keys(GLOSSAR).forEach(k=>{
     const g=GLOSSAR[k], seen=new Set(); let linked=false, found=false, n;
@@ -3172,13 +3176,14 @@ function viewHowto(){
 }
 function viewHub(){
   const extra=id=>EXTRA.filter(x=>x.after===id).map(x=>{ const op=AS(id).quiz.done, tl=tasksFor(x.id), d=tl.filter(t=>TS(x.id,t.id).done).length; return `<button class="tile ${!op?'locked':(d===tl.length?'done':'next')}" style="border-style:dashed" ${op?`data-act="go" data-arg="akte:${x.id}"`:'disabled'}><span class="t">${x.title}</span><span class="s">${x.sub} · Pflicht · ${!op?'Gesperrt':(d===tl.length?'Abgeschlossen ✓':`Aufgaben ${d}/${tl.length}`)}</span></button>`; }).join('');
-  let tiles = AKTEN.map((a,i)=>{
+  let tiles = (TEAM()?AKTEN.slice(0,21):AKTEN).map((a,i)=>{
     const open=akteOpen(i), st=AS(a.id), tl=pflicht(a.id), tot=tl.length, d=tl.filter(t=>TS(a.id,t.id).done).length;
     let s = !open ? (i>0&&AS(AKTEN[i-1].id).quiz.done&&!endOk(i)?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen') : (!st.quiz.done ? 'Lesecheck offen' : (d===tot?'Abgeschlossen ✓':`Lesecheck ✓ · Aufgaben ${d}/${tot}`));
     const cls = !open?'locked':(st.quiz.done&&d===tot?'done':'next');
     return `<button class="tile ${cls}" ${open?`data-act="go" data-arg="akte:${a.id}"`:'disabled'}><span class="t">${a.title} · ${a.sub}</span><span class="s">${a.pages} · ${s}</span></button>`+extra(a.id);
   }).join('');
-  if(!OFFEN){ const co=codeOpen(); tiles += `<button class="tile ${co?'next':'locked'}" ${co?'data-act="go" data-arg="code"':'disabled'}><span class="t">Akten 42–44</span><span class="s">${co?'Verschlossen. Du brauchst einen Code.':AS(AKTEN[AKTEN.length-1].id).quiz.done?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen'}</span></button>`; }
+  if(TEAM()) tiles += '<button class="tile locked" disabled><span class="t">Akten 21–44</span><span class="s">Hier ermittelt später deine Klasse weiter.</span></button>';
+  else if(!OFFEN){ const co=codeOpen(); tiles += `<button class="tile ${co?'next':'locked'}" ${co?'data-act="go" data-arg="code"':'disabled'}><span class="t">Akten 42–44</span><span class="s">${co?'Verschlossen. Du brauchst einen Code.':AS(AKTEN[AKTEN.length-1].id).quiz.done?'Gesperrt – erst den endgültigen Verdacht festlegen':'Gesperrt – erst die vorige Akte lösen'}</span></button>`; }
   const ex = `<button class="tile" data-act="go" data-arg="board"><span class="t">Indizienbrett</span><span class="s">${Object.values(S.clues).reduce((n,l)=>n+l.length,0)} Indizien gesichert</span></button>
   <button class="tile" data-act="go" data-arg="figs"><span class="t">Figurenkonstellation</span><span class="s">${S.rels.length} Beziehungen bekannt</span></button>
   <button class="tile" data-act="go" data-arg="timeline"><span class="t">Zeitleiste</span><span class="s">${S.timeline.length} Kapitel eingeordnet</span></button>
@@ -3187,7 +3192,7 @@ function viewHub(){
   const vo=verdachtOpen(), nv=Object.keys(S.verhoer).length;
   const ex2=`<button class="tile ${vo?'':'locked'}" ${vo?'data-act="go" data-arg="verdacht"':'disabled'}><span class="t">Mein Verdacht</span><span class="s">${!vo?'Öffnet sich in Akte 13':(S.verdacht?PERSONS[S.verdacht.p].name+' · jederzeit änderbar':'Noch niemand ausgewählt')}</span></button>
   <button class="tile ${nv?'':'locked'}" ${nv?'data-act="go" data-arg="verhoer"':'disabled'}><span class="t">Verhörraum</span><span class="s">${nv?(nv===1?'1 Protokoll':nv+' Protokolle'):'Öffnet sich in Akte 16'}</span></button>`;
-  return topBar()+`<h2>Akten</h2><div class="grid" style="margin-bottom:26px">${tiles}</div><h2>Ermittlung</h2><div class="grid">${ex}${ex2}</div>`;
+  return topBar()+(TEAM()?teamAuftrag():'')+`<h2>Akten</h2><div class="grid" style="margin-bottom:26px">${tiles}</div><h2>Ermittlung</h2><div class="grid">${ex}${ex2}</div>`;
 }
 function viewAkte(aid){
   const a=A(aid), st=AS(aid);
@@ -3202,14 +3207,14 @@ function viewAkte(aid){
     const why = !a.noQuiz && !st.quiz.done ? 'Gesperrt – erst den Lesecheck lösen' : (TK(aid,t.needs)||{}).type==='traits' ? 'Gesperrt – erst die Figurenmappe füllen' : (TK(aid,t.needs)||{}).store==='motive' ? 'Gesperrt – erst die Motive zuordnen' : (TK(aid,t.needs)||{}).store==='none' ? 'Gesperrt – erst die Aussagen zuordnen' : 'Gesperrt – erst die Handlungsschritte ordnen';
     tiles += `<button class="tile ${locked?'locked':(ts.done?'done':'')}" ${locked?'disabled':`data-act="go" data-arg="task:${aid}:${t.id}"`}><span class="t">${i+n0+1} · ${t.title}</span><span class="s">${locked?why:(ts.done?'Erledigt ✓':frei(t)?'Freiwillig':'Offen')}</span></button>`;
   });
-  return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+(a.hinweis&&st.hinweis?`<p><button class="btn ghost small" data-act="hinweisZeigen" data-arg="${aid}">Wichtiger Hinweis</button></p>`:'')+`<div class="grid">${tiles}</div>`;
+  return topBar()+back('hub','Alle Akten')+`<h1>${a.title} · ${a.sub}</h1><p class="muted">${a.pages}</p>`+izzy(a[speaker()])+(a.hinweis&&st.hinweis?`<p><button class="btn ghost small" data-act="hinweisZeigen" data-arg="${aid}">Wichtiger Hinweis</button></p>`:'')+`<div class="grid">${tiles}</div>`+(TEAM()&&aid==='a20'&&a20Fertig()?`<div class="fb ok" style="margin-top:22px">Akte 20 ist gelöst.</div><button class="btn" data-act="go" data-arg="team:ende">Fall übergeben</button>`:'');
 }
 
 // ---------- Lesecheck ----------
 function viewQuiz(aid){
   const a=A(aid), q=AS(aid).quiz;
   const QS=quizItems(a);
-  if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+(FERTIG()?`<h1>Lesecheck</h1>`+ergebnisListe(QS):'')+`<div class="fb ok">Lesecheck geschafft.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
+  if(q.done && !T.quizEnd && !T.practice) return topBar()+back('akte:'+aid,a.title)+(ZEIG(aid)?`<h1>Lesecheck</h1>`+ergebnisListe(QS):'')+`<div class="fb ok">Lesecheck geschafft.</div><button class="btn" data-act="redoQuiz" data-arg="${aid}">Noch einmal üben</button>`;
   if(T.quizEnd){ return topBar()+`<h2>Lesecheck geschafft</h2><div class="fb ok">Du hast alle Fragen geschafft. ${a.title} ist jetzt offen.</div><button class="btn" data-act="go" data-arg="akte:${aid}">Zu den Aufgaben</button>`; }
   if(a.merkRepeat && T.merkSeen!==aid) T.merkSeen=aid;
   if(!T.merkSeen || T.merkSeen!==aid) return topBar()+back('akte:'+aid,a.title)+merkBox(a.merk)+`<button class="btn" data-act="merkOk" data-arg="${aid}">Verstanden – los geht's</button>`;
@@ -3229,7 +3234,7 @@ function viewQuiz(aid){
 }
 
 // ---------- Aufgaben ----------
-function viewTask(aid,tid){ return viewTask1(aid,tid)+(FERTIG()?ergebnis(aid,TK(aid,tid)):''); }
+function viewTask(aid,tid){ return viewTask1(aid,tid)+(ZEIG(aid)?ergebnis(aid,TK(aid,tid)):''); }
 function viewTask1(aid,tid){
   const a=A(aid), t=TK(aid,tid);
   const head = topBar()+back('akte:'+aid,a.title)+`<h1>${t.title}</h1>`+(frei(t)?'<p class="muted">Diese Aufgabe ist freiwillig.</p>':'');
@@ -3527,7 +3532,7 @@ const ACT = {
   go(arg){ if(!arg.startsWith('quiz')) T.quizEnd=false; T.clueFb=''; T.clueSel=null; if(!arg.startsWith('build')) T.draftFor=null; V=arg; render(); },
   introDone(){ S.intro=true; save(); V='hub'; render(); },
   askReset(){ T.modal=`<div class="modal"><div class="panel"><h2>Neu starten?</h2><p>Alle Eingaben in dieser Vorschau werden gelöscht.</p><div class="row"><button class="btn" data-act="doReset">Ja, alles löschen</button><button class="btn ghost" data-act="closeModal">Abbrechen</button></div></div></div>`; render(); },
-  doReset(){ lsDel(KEY+S.code); T={}; startPreview(); render(); },
+  doReset(){ lsDel(KEY+S.code); T={}; if(TEAM()) teamStart(); else startPreview(); render(); },
   closeModal(){ T.modal=''; render(); },
   merkOk(aid){ T.merkSeen=aid; render(); },
   tip(aid){ T.modal=`<div class="modal"><div class="panel">${merkBox(A(aid).merk)}<button class="btn" data-act="closeModal">Schließen</button></div></div>`; render(); },
